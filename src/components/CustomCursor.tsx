@@ -5,6 +5,7 @@ export function CustomCursor() {
   const ringRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     let mouseX = window.innerWidth / 2;
     let mouseY = window.innerHeight / 2;
     let ringX = mouseX;
@@ -15,6 +16,7 @@ export function CustomCursor() {
     const setVisible = (v: boolean) => {
       if (v === visible) return;
       visible = v;
+      document.documentElement.classList.toggle('custom-cursor-active', v);
       const op = v ? '1' : '0';
       if (dotRef.current) dotRef.current.style.opacity = op;
       if (ringRef.current) ringRef.current.style.opacity = op;
@@ -23,11 +25,17 @@ export function CustomCursor() {
     const onMove = (e: MouseEvent) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
+      // Position both elements before replacing the native cursor.
+      if (!visible) {
+        ringX = mouseX;
+        ringY = mouseY;
+        if (dotRef.current) dotRef.current.style.transform = `translate(${mouseX}px,${mouseY}px)`;
+        if (ringRef.current) ringRef.current.style.transform = `translate(${ringX}px,${ringY}px)`;
+      }
       setVisible(true);
     };
 
     const onLeave = () => setVisible(false);
-    const onEnter = () => setVisible(true);
 
     const onOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
@@ -49,14 +57,13 @@ export function CustomCursor() {
 
     document.addEventListener('mousemove', onMove);
     document.addEventListener('mouseleave', onLeave);
-    document.addEventListener('mouseenter', onEnter);
     document.addEventListener('mouseover', onOver);
     rafId = requestAnimationFrame(animate);
 
     return () => {
+      document.documentElement.classList.remove('custom-cursor-active');
       document.removeEventListener('mousemove', onMove);
       document.removeEventListener('mouseleave', onLeave);
-      document.removeEventListener('mouseenter', onEnter);
       document.removeEventListener('mouseover', onOver);
       cancelAnimationFrame(rafId);
     };
