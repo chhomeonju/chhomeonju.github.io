@@ -13,7 +13,7 @@ const tagOrder = [
 type ProjectType = 'Research' | 'Development';
 
 export function ProjectsSection({ navigate }: { navigate: Navigate }) {
-  const [activeType, setActiveType] = useState<ProjectType | null>(null);
+  const [activeType, setActiveType] = useState<ProjectType | null>('Research');
   const [active, setActive] = useState<string | null>(null);
 
   const typeFiltered = activeType

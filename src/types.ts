@@ -7,7 +7,7 @@ export interface Presentation {
   status: string; title: string; authors: string; venue: string; location: string;
 }
 export interface Project {
-  id: string; type?: 'Research' | 'Development'; category: string; name: string; subtitle: string; date: string;
+  id: string; type?: 'Research' | 'Development'; url?: string; liveUrl?: string; category: string; name: string; subtitle: string; date: string;
   teaser: string; tags: string[]; goal: string; contributionLabel?: string;
   cardHighlights?: string[]; contributions?: string[]; steps: string[]; code: string | null;
   relatedPublication: { title: string; venue: string; url?: string } | null;

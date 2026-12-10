@@ -24,7 +24,7 @@ const homeMetadata = `
 const homeTemplate = html.replace('</head>', `${homeMetadata}</head>`);
 writeFileSync('dist/index.html', render(renderToString(<App />), homeTemplate));
 mkdirSync('dist/projects', { recursive: true });
-for (const project of portfolio.projects) {
+for (const project of portfolio.projects.filter(p => !p.url)) {
   const title = `${project.name} | Myeongju Cho`;
   const template = html.replace('<head>', '<head><base href="../" />').replace(/<title>.*?<\/title>/, `<title>${title}</title>`);
   writeFileSync(`dist/${projectHref(project)}`, render(renderToString(<App projectId={project.id} />), template));

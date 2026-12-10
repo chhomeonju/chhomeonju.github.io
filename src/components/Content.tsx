@@ -259,6 +259,7 @@ function ProjectContribution({ text, emphasis }: { text: string; emphasis?: stri
 }
 
 export function projectHref(project: Project) {
+  if (project.url) return project.url;
   return `projects/${project.id.replace(/^project-/, '')}.html`;
 }
 
@@ -280,7 +281,7 @@ export function ProjectCard({ project: p, navigate }: { project: Project; naviga
         {img.caption && <figcaption>{img.caption}</figcaption>}
       </figure>; })()}
     </div>
-    <div className="project-card-footer"><span className="project-read-more" aria-hidden="true">View project <span>→</span></span><div className="project-resources">{p.code && <ExternalLink href={p.code}>GitHub ↗</ExternalLink>}{p.relatedPublication && (p.relatedPublication.url ? <ExternalLink href={p.relatedPublication.url}>Paper ↗</ExternalLink> : <a href="#publications" onClick={e => navigate(e, 'publications')}>Paper ↑</a>)}</div></div>
+    <div className="project-card-footer"><span className="project-read-more" aria-hidden="true">View project <span>→</span></span><div className="project-resources">{p.liveUrl && <ExternalLink href={p.liveUrl}>Visit site ↗</ExternalLink>}{p.code && <ExternalLink href={p.code}>GitHub ↗</ExternalLink>}{p.relatedPublication && (p.relatedPublication.url ? <ExternalLink href={p.relatedPublication.url}>Paper ↗</ExternalLink> : <a href="#publications" onClick={e => navigate(e, 'publications')}>Paper ↑</a>)}</div></div>
   </article>;
 }
 

@@ -432,12 +432,7 @@ export const portfolio: PortfolioData = {
         "BeautifulSoup",
         "React"
       ],
-      "image": { "src": "/images/essenti/pipeline.png", "alt": "ESSENTI system pipeline: financial news sources → database → preprocessing → BERT sentiment model and KoBART summarisation → web platform", "caption": "End-to-end system pipeline — from news collection to sentiment-aware web delivery." },
-      "cardImages": [
-        { "src": "/images/essenti/pipeline.png", "alt": "ESSENTI system pipeline" },
-        { "src": "/images/essenti/model_bert.png", "alt": "Sentiment classifier: BERT fine-tuning" },
-        { "src": "/images/essenti/model_kobart.png", "alt": "Summarisation model: KoBART fine-tuning" }
-      ]
+      "image": { "src": "/images/essenti/pipeline.png", "alt": "ESSENTI system pipeline: financial news sources → database → preprocessing → BERT sentiment model and KoBART summarisation → web platform", "caption": "End-to-end system pipeline — from news collection to sentiment-aware web delivery." }
     },
     {
       "id": "project-eeg-llm",
@@ -625,6 +620,146 @@ export const portfolio: PortfolioData = {
           }
         }
       ]
+    },
+    {
+      "id": "project-paperseason",
+      "type": "Development",
+      "liveUrl": "https://openprojectarchive.github.io/PaperSeason/",
+      "category": "Research productivity",
+      "name": "PaperSeason",
+      "subtitle": "Conference Deadline Tracker for Researchers",
+      "date": "",
+      "teaser": "A deadline tracking site for 28 AI/ML conferences — covering submission, review, and meeting dates across four views: schedule board, venue finder, calendar, and 90-day timeline.",
+      "cardHighlights": [
+        "Four views: schedule board, venue finder, calendar, and 90-day timeline — all synced to official dates.",
+        "Save venues to build a personalized prep order and submission checklist. No sign-up required."
+      ],
+      "tags": ["Web"],
+      "goal": "Tracking submission deadlines across multiple AI/ML conferences requires checking dozens of separate pages, each with different date formats and time zones. PaperSeason consolidates official schedules for 28 conferences into one place, with four view modes — a schedule board filtered by submission stage, a venue finder by research field, a monthly calendar, and a 90-day rolling timeline. Saved venues generate a personalized prep guide sorted by upcoming deadlines.",
+      "contributionLabel": "Key features",
+      "contributions": [
+        "Schedule board — filter by event type (submissions, reviews & decisions, meetings) and event status; sort by nearest deadline",
+        "Venue finder — browse conferences by research field (ML, CV, NLP, Speech, Robotics, Neuroscience, AI for Science, General AI)",
+        "Calendar and 90-day timeline views for planning across multiple venues at once",
+        "Saved venues & prep guide — star conferences to get a prioritized preparation order with D-day countdown",
+        "Workshops tab for satellite events; timezone toggle between Korea (KST), AoE, and official time",
+        "Automated schedule sync via GitHub Actions; bilingual Korean / English"
+      ],
+      "steps": [
+        "Official conference schedules are manually curated and stored as JSON, then synced automatically via GitHub Actions",
+        "Four interchangeable view modes share the same filter state: event type, field, sort order, and timezone",
+        "Saved venues are stored in localStorage — no backend, no sign-up",
+        "The prep guide sorts starred venues by their nearest upcoming deadline and generates a step-by-step checklist"
+      ],
+      "code": "https://github.com/OpenProjectArchive/PaperSeason",
+      "relatedPublication": null,
+      "stack": ["JavaScript", "HTML", "CSS", "GitHub Actions"],
+      "image": { "src": "/images/dev-projects/paperseason.jpg", "alt": "PaperSeason — conference schedule board showing upcoming AI/ML conference deadlines in English", "caption": "PaperSeason · Schedule board (English)" }
+    },
+    {
+      "id": "project-paperly",
+      "type": "Development",
+      "liveUrl": "https://openprojectarchive.github.io/Paperly/",
+      "category": "Research productivity",
+      "name": "Paperly",
+      "subtitle": "AI Conference Paper Archive",
+      "date": "",
+      "teaser": "Browse 20,000+ accepted papers from 10 major AI conferences (NeurIPS, ICLR, ICML, AAAI, CVPR, ICCV, ECCV, ACL, EMNLP, NAACL) — filtered by topic, track, and year, with CSV export.",
+      "cardHighlights": [
+        "20,945 papers from 10 venues (2020–2026), updated twice daily via GitHub Actions.",
+        "Topic filters: LLM, VLM, Speech & Audio, NeuroAI, Multimodal, Robotics, AI for Science, and more."
+      ],
+      "tags": ["NLP", "Web"],
+      "goal": "Official conference paper lists are scattered across individual venue pages with inconsistent formats, making it hard to compare what was accepted where or find papers in a specific topic area. Paperly aggregates 20,000+ accepted papers from 10 AI/ML/CV/NLP venues into a single searchable archive, updated twice daily. Papers can be filtered by venue, year, track (main conference, findings, workshop, industry, etc.), and topic — and exported as CSV for further analysis.",
+      "contributionLabel": "Key features",
+      "contributions": [
+        "Paper archive — 20,945 papers from NeurIPS, ICLR, ICML, AAAI, CVPR, ICCV, ECCV, ACL, EMNLP, NAACL (2020–2026)",
+        "Filter by topic (LLM, VLM, Speech & Audio, NeuroAI, Multimodal, Learning & Optimization, Robotics, AI for Science), conference, year, and track",
+        "Track breakdown: main conference, findings, workshop, industry, demo, tutorial, student abstract",
+        "arXiv discovery tab — browse recent preprints alongside accepted papers",
+        "Save papers to follow across sessions; export any filtered view as CSV",
+        "Twice-daily automated collection via GitHub Actions; bilingual Korean / English"
+      ],
+      "steps": [
+        "Python scrapers collect accepted paper metadata from official conference proceedings pages",
+        "Data is stored as JSON and committed to the repository via GitHub Actions on a twice-daily schedule",
+        "The frontend filters and sorts entirely in-browser — no server required",
+        "Saved papers and followed topics are stored in localStorage; CSV export is generated client-side"
+      ],
+      "code": "https://github.com/OpenProjectArchive/Paperly",
+      "relatedPublication": null,
+      "stack": ["Python", "JavaScript", "HTML", "CSS", "GitHub Actions"],
+      "image": { "src": "/images/dev-projects/paperly.jpg", "alt": "Paperly — conference paper archive showing search filters and paper list", "caption": "Paperly · Conference archive" }
+    },
+    {
+      "id": "project-neurodatahub",
+      "type": "Development",
+      "liveUrl": "https://openprojectarchive.github.io/NeuroDataHub/",
+      "category": "Research infrastructure",
+      "name": "NeuroDataHub",
+      "subtitle": "Neural & Biosignal Dataset Catalog",
+      "date": "",
+      "teaser": "A searchable catalog of 52 neural and biosignal datasets across 13 modalities (EEG, fMRI, MEG, ECG, EMG, and more) — with access conditions, benchmark listings, and foundation model sources.",
+      "cardHighlights": [
+        "52 datasets across 13 modalities — filter by signal type, research field, and foundation model use.",
+        "Covers benchmarks, 7 foundation model sources, and repositories including OpenNeuro and PhysioNet."
+      ],
+      "tags": ["EEG", "fMRI", "Web"],
+      "goal": "Public neural datasets are scattered across repositories like OpenNeuro, PhysioNet, and individual lab pages — each with different access models, license terms, and coverage. NeuroDataHub brings 52 datasets together in one searchable catalog, organized by modality (EEG, fMRI, MEG, ECG, EMG, and more) and research field (BCI, sleep, language, emotion, clinical, etc.). The library also covers benchmarks, foundation model training sources, and major data repositories, so researchers can find both raw data and community baselines in one place.",
+      "contributionLabel": "Key features",
+      "contributions": [
+        "Dataset catalog — 52 entries across 13 modalities, searchable by name, disease, or research task",
+        "Filter by modality (EEG, fMRI, MEG, ECG, EMG, iEEG, ECoG, MEG, PPG, RESP, …), research field, and foundation model use (pre-training / downstream evaluation)",
+        "Each entry includes access conditions, license type, and a direct link to the source",
+        "Benchmark section — NeuralBench, MOABB, and other community evaluation standards",
+        "Foundation model sources — 7 sources used in published neural foundation models",
+        "Data repository directory — OpenNeuro, PhysioNet, BNCI Horizon 2020, and more; CSV export for the full catalog"
+      ],
+      "steps": [
+        "Dataset metadata is curated manually and stored as structured JSON, rebuilt via Python scripts",
+        "The catalog is a static site — all filtering runs in-browser with no server dependency",
+        "Access conditions and license information are sourced directly from each dataset's official page",
+        "GitHub Actions triggers a rebuild whenever the dataset JSON is updated"
+      ],
+      "code": "https://github.com/OpenProjectArchive/NeuroDataHub",
+      "relatedPublication": null,
+      "stack": ["Python", "JavaScript", "HTML", "CSS", "GitHub Actions"],
+      "image": { "src": "/images/dev-projects/neurodatahub.jpg", "alt": "NeuroDataHub — neural dataset catalog showing dataset list with modality filters", "caption": "NeuroDataHub · Dataset catalog" }
+    },
+    {
+      "id": "project-gradflow",
+      "type": "Development",
+      "liveUrl": "https://openprojectarchive.github.io/GradFlow/",
+      "category": "Student tools",
+      "name": "GradFlow",
+      "subtitle": "Korean Graduate School Admission Planner",
+      "date": "",
+      "teaser": "An admissions planner for Korean AI, neuroscience, and computer science graduate programs — with a D-day timeline, university comparison, preparation checklist, and application tracker.",
+      "cardHighlights": [
+        "Horizontal admissions timeline across 44+ Korean universities — application, interview, and final results on one timeline.",
+        "Preparation planner and application tracker, all stored locally — no sign-up required."
+      ],
+      "tags": ["Web"],
+      "goal": "Korean graduate school applicants in AI and brain science need to track dozens of programs simultaneously, each with different application, interview, and result dates. GradFlow presents all admission schedules on a shared horizontal timeline with D-day countdowns, filtered by field (AI/CS, Neuroscience/Brain Engineering, Biomedical) and university. A preparation planner generates a checklist from selected programs, and an application tracker lets users log their progress — all saved locally in the browser.",
+      "contributionLabel": "Key features",
+      "contributions": [
+        "D-day countdown cards — shows the nearest upcoming deadline per program at the top of the page",
+        "Horizontal admissions timeline — application, interview, and final result dates for 44+ universities on one scrollable axis",
+        "Filter by field: AI / Computer Science / Data Science, Neuroscience / Brain Engineering / Cognitive Science, Biomedical / Medical Engineering",
+        "University filter — select any combination of 44 institutions including KAIST, POSTECH, SNU, Korea University, Yonsei, and more",
+        "Preparation planner — backward-plans from target deadlines and generates a document checklist per program",
+        "My applications tracker — log application status and notes per program; all data stored in localStorage, no sign-up required"
+      ],
+      "steps": [
+        "Admission schedule data is sourced from each university's official admissions notice and stored as structured JSON",
+        "The timeline renders all programs on a shared time axis using calculated date offsets in pure JavaScript",
+        "All user state (selected universities, saved plans, application notes) is persisted in localStorage",
+        "GitHub Actions is used to push schedule updates; bilingual Korean / English"
+      ],
+      "code": "https://github.com/OpenProjectArchive/GradFlow",
+      "relatedPublication": null,
+      "stack": ["JavaScript", "HTML", "CSS", "GitHub Actions"],
+      "image": { "src": "/images/dev-projects/gradflow.jpg", "alt": "GradFlow — Korean graduate admissions timeline showing D-day cards and university filters in English", "caption": "GradFlow · Admissions timeline (English)" }
     }
   ],
   "awards": [
