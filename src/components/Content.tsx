@@ -265,7 +265,7 @@ export function projectHref(project: Project) {
 export function ProjectCard({ project: p, navigate }: { project: Project; navigate: Navigate }) {
   const highlights = p.cardHighlights ?? p.contributions;
   return <article className="project-card" id={p.id} aria-labelledby={`${p.id}-title`}>
-    <div className="project-topline"><span className="project-category">{p.category}</span>{p.date && <span className="project-date">{p.date}</span>}</div>
+    <div className="project-topline"><span className="project-category">{p.category}</span><div className="project-topline-right">{p.type && <span className={`project-type-badge project-type-badge--${p.type.toLowerCase()}`}>{p.type}</span>}{p.date && <span className="project-date">{p.date}</span>}</div></div>
 <h3 id={`${p.id}-title`} className="project-title"><a className="project-title-link" href={projectHref(p)}><span className="project-name">{p.name}</span><span className="project-subtitle">{p.subtitle}</span></a></h3>
     <div className={`project-preview${(p.cardImages || (p.cardImage ?? p.image)) ? ' has-image' : ''}`}>
       <div className="project-copy">

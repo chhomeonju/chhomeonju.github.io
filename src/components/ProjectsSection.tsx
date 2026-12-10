@@ -10,22 +10,57 @@ const tagOrder = [
   'Echo State Network', 'GAN', 'NLP', 'BERT', 'KoBART', 'Web',
 ];
 
+type ProjectType = 'Research' | 'Development';
+
 export function ProjectsSection({ navigate }: { navigate: Navigate }) {
+  const [activeType, setActiveType] = useState<ProjectType | null>(null);
   const [active, setActive] = useState<string | null>(null);
 
-  const projectTags = new Set(portfolio.projects.flatMap(p => p.tags));
+  const typeFiltered = activeType
+    ? portfolio.projects.filter(p => p.type === activeType)
+    : portfolio.projects;
+
+  const projectTags = new Set(typeFiltered.flatMap(p => p.tags));
   const allTags = [
     ...tagOrder.filter(tag => projectTags.has(tag)),
     ...[...projectTags].filter(tag => !tagOrder.includes(tag)).sort(),
   ];
+
   const filtered = active
-    ? portfolio.projects.filter(p => p.tags.includes(active))
-    : portfolio.projects;
+    ? typeFiltered.filter(p => p.tags.includes(active))
+    : typeFiltered;
+
+  const handleTypeChange = (type: ProjectType | null) => {
+    setActiveType(type);
+    setActive(null);
+  };
+
+  const researchCount = portfolio.projects.filter(p => p.type === 'Research').length;
+  const devCount = portfolio.projects.filter(p => p.type === 'Development').length;
 
   return (
     <section id="projects">
       <div className="projects-heading">
-        <h2>Projects</h2>
+        <div className="projects-heading-top">
+          <h2>Projects</h2>
+          <div className="projects-type-filter" role="group" aria-label="Filter by type">
+            <button
+              className={`projects-type-btn${activeType === null ? ' active' : ''}`}
+              onClick={() => handleTypeChange(null)}
+              aria-pressed={activeType === null}
+            >All <span className="projects-type-count">{portfolio.projects.length}</span></button>
+            <button
+              className={`projects-type-btn${activeType === 'Research' ? ' active' : ''}`}
+              onClick={() => handleTypeChange('Research')}
+              aria-pressed={activeType === 'Research'}
+            >Research <span className="projects-type-count">{researchCount}</span></button>
+            <button
+              className={`projects-type-btn${activeType === 'Development' ? ' active' : ''}`}
+              onClick={() => handleTypeChange('Development')}
+              aria-pressed={activeType === 'Development'}
+            >Development <span className="projects-type-count">{devCount}</span></button>
+          </div>
+        </div>
         <p>Research and applied work, from neuroimaging research to applied language modeling.</p>
       </div>
       <div className="projects-filter" role="group" aria-label="Filter by keyword">

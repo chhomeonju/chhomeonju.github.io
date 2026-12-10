@@ -123,7 +123,7 @@ export const portfolio: PortfolioData = {
       "title": "Decoding electroencephalographic signals for inner speech words in brain-computer interface using echo state networks",
       "authors": "D.-H. Lim, M.-J. Cho, H. Park, Y. Cho, S.-H. Ko, and H.-H. Kim",
       "venue": "Society for Neuroscience (SfN 2023)",
-      "location": "Washington, DC, USA"
+      "location": "Washington, D.C., USA"
     },
     {
       "status": "Poster · Sep. 2023",
@@ -136,6 +136,7 @@ export const portfolio: PortfolioData = {
   "projects": [
     {
       "id": "project-blpm",
+      "type": "Research",
       "category": "EEG-Language Alignment · Multi-task Instruction Tuning",
       "name": "BLPM",
       "subtitle": "Brain Latent Predictive Model",
@@ -173,6 +174,7 @@ export const portfolio: PortfolioData = {
     },
     {
       "id": "project-celp",
+      "type": "Research",
       "category": "Self-supervised learning · Representation learning",
       "name": "CELP",
       "subtitle": "Continuous EEG Latent Predictive Encoder",
@@ -211,6 +213,7 @@ export const portfolio: PortfolioData = {
     },
     {
       "id": "project-tada",
+      "type": "Research",
       "name": "TADA",
       "category": "ECoG-to-text semantic decoding",
       "subtitle": "Multi-Scale Temporal Fusion & Encoding-Guided Re-ranking",
@@ -266,6 +269,7 @@ export const portfolio: PortfolioData = {
     },
     {
       "id": "project-neuralspeech",
+      "type": "Research",
       "category": "Neural speech reconstruction",
       "name": "NeuralSpeech",
       "subtitle": "Voice Reconstruction from EEG",
@@ -343,6 +347,7 @@ export const portfolio: PortfolioData = {
     },
     {
       "id": "project-essenti",
+      "type": "Development",
       "category": "Natural language processing",
       "name": "ESSENTI",
       "subtitle": "Financial News & Investor Sentiment",
@@ -436,6 +441,7 @@ export const portfolio: PortfolioData = {
     },
     {
       "id": "project-eeg-llm",
+      "type": "Research",
       "category": "EEG × language models",
       "name": "Fine-tuned LLM for EEG",
       "subtitle": "Motor Imagery Classification with a Fine-tuned LLM",
@@ -483,6 +489,7 @@ export const portfolio: PortfolioData = {
     },
     {
       "id": "project-neurodecoder",
+      "type": "Research",
       "cardHighlights": [
         "Designed and conducted imagined-speech EEG experiments with 40 participants using a 16-channel OpenBCI system.",
         "Built a decoding pipeline using CSP and an Echo State Network for 10 target words."
@@ -553,6 +560,7 @@ export const portfolio: PortfolioData = {
     },
     {
       "id": "project-inner-speech",
+      "type": "Research",
       "name": "Inner Speech EEG·fMRI",
       "category": "Multimodal inner speech analysis",
       "subtitle": "Decoding & Functional Connectivity with EEG and fMRI",
@@ -676,7 +684,7 @@ export const portfolio: PortfolioData = {
     { "date": "Nov. 2024", "category": "Award", "title": "Teamwork Award — Capstone Design Competition", "detail": "Department of Computer and Artificial Intelligence Engineering, Pukyong National University." },
     { "date": "Oct. 2024", "category": "Paper", "title": "Poster at IEEE CW 2024", "detail": "Classification of Non-Invasive EEG Signals During Motor Imagery Tasks Using a Large Language Model. Kofu, Japan." },
     { "date": "Feb. 2024", "category": "Award", "title": "Proud Student Award", "detail": "College of Information Technology and Convergence, Pukyong National University." },
-    { "date": "Nov. 2023", "category": "Paper", "title": "Poster at Society for Neuroscience (SfN 2023)", "detail": "Decoding electroencephalographic signals for inner speech words in brain-computer interface. Washington, DC, USA." },
+    { "date": "Nov. 2023", "category": "Paper", "title": "Poster at Society for Neuroscience (SfN 2023)", "detail": "Decoding electroencephalographic signals for inner speech words in brain-computer interface. Washington, D.C., USA." },
     { "date": "Sep. 2023", "category": "Award", "title": "Best Presentation Award — KSEE Annual Conference", "detail": "Korean Society for Engineering Education · Jeju, South Korea." },
     { "date": "Mar. 2023", "category": "Career", "title": "Joined BXAI Lab as Undergraduate Researcher", "detail": "Pukyong National University · Prof. Hoon-Hee Kim." }
   ],
