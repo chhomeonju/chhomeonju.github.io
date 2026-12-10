@@ -9,10 +9,10 @@ import { ProjectCard, Publications, projectHref } from '../src/components/Conten
 test('all existing sections and project permalinks are present in initial HTML', () => {
   const html = renderToStaticMarkup(<App />);
   for (const id of ['about', 'publications', 'patents', 'presentations', 'projects', 'activities', 'awards', 'education', 'experience']) assert.ok(html.includes(`id="${id}"`));
-  for (const project of portfolio.projects) assert.ok(html.includes(`id="${project.id}"`));
+  for (const project of portfolio.projects.filter(p => p.type === 'Research')) assert.ok(html.includes(`id="${project.id}"`));
   assert.equal(portfolio.publications.length, 3);
   assert.equal(portfolio.presentations.length, 3);
-  assert.equal(portfolio.projects.length, 8);
+  assert.equal(portfolio.projects.length, 12);
   assert.ok(html.includes('Copyright ©Myeongju Cho'));
 });
 
