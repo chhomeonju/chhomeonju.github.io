@@ -13,7 +13,21 @@ const symbols: Record<string, LucideIcon> = {
   TensorBoard: BarChart2,
 };
 
+const flags: Record<string, { code: string; file: string }> = {
+  Korean: { code: 'KR', file: 'kr.svg' },
+  English: { code: 'US', file: 'us.svg' },
+};
+
 export function SkillIcon({ skill }: { skill: string }) {
+  if (flags[skill]) {
+    const { code, file } = flags[skill];
+    return (
+      <span className="skill-flag-wrap" aria-hidden="true">
+        <img src={`/assets/icons/${file}`} alt="" className="skill-flag-img" />
+        <span className="skill-flag-code">{code}</span>
+      </span>
+    );
+  }
   if (skill === 'EEGLAB') return <span className="skill-icon eeglab-icon" aria-hidden="true"><img src="/assets/icons/eeglab.jpg" alt="" /></span>;
   const neuroLogos: Record<string, string> = { 'MNE-Python': 'mne-python.svg', SPM: 'spm.png', fMRIPrep: 'fmriprep.svg' };
   if (neuroLogos[skill]) return <img className={`skill-icon neuro-logo${skill === 'fMRIPrep' ? '' : ' neuro-wordmark'}`} src={`/assets/icons/${neuroLogos[skill]}`} alt="" aria-hidden="true" width={44} height={26} />;

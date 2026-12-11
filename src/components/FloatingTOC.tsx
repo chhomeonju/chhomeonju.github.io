@@ -7,7 +7,7 @@ const TOC_ITEMS = [
   { id: 'competencies', label: 'Competencies' },
   { id: 'experience', label: 'Experience' },
   { id: 'education', label: 'Education' },
-  { id: 'skills', label: 'Technical Skills' },
+  { id: 'skills', label: 'Technical Skills & Languages' },
 ];
 
 export function FloatingTOC() {

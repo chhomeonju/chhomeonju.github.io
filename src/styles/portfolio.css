@@ -843,6 +843,9 @@ section, header, .project-card { scroll-margin-top: var(--section-offset, 100px)
 .skills-group li:hover { border-color: var(--accent-muted); box-shadow: 0 1px 6px rgba(37,99,235,.1); }
 .skills-group li > span { overflow-wrap: anywhere; line-height: 1.4; }
 .skill-icon { width: 22px; height: 22px; flex: 0 0 22px; display: block; }
+.skill-flag-wrap { display: flex; flex-direction: column; align-items: center; gap: 2px; flex: 0 0 auto; }
+.skill-flag-img { width: 28px; height: 19px; object-fit: cover; border-radius: 2px; display: block; }
+.skill-flag-code { font-size: .6rem; font-weight: 600; letter-spacing: .04em; color: var(--muted); line-height: 1; }
 .skill-symbol { color: var(--accent); }
 .neuro-logo { object-fit: contain; width: 28px; height: 26px; flex-basis: 28px; }
 .neuro-wordmark { width: 48px; flex-basis: 48px; }

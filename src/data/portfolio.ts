@@ -28,6 +28,7 @@ export const portfolio: PortfolioData = {
     { category: 'GPU Computing & Distributed Training', skills: ['CUDA', 'Multi-GPU Training', 'Distributed Training'] },
     { category: 'Data Management & Experiment Tracking', skills: ['MySQL', 'LMDB', 'Weights & Biases', 'TensorBoard'] },
     { category: 'Development & Research Tools', skills: ['Git', 'Linux', 'Docker', 'LaTeX'] },
+    { category: 'Languages', skills: ['Korean', 'English'] },
   ],
   researchInterests: [
     {
