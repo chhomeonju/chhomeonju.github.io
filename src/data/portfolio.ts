@@ -25,7 +25,7 @@ export const portfolio: PortfolioData = {
     { category: 'Programming Languages', skills: ['Python', 'MATLAB', 'C', 'SQL', 'Bash'] },
     { category: 'Deep Learning Frameworks & Libraries', skills: ['PyTorch', 'TensorFlow', 'Scikit-learn', 'Hugging Face'] },
     { category: 'Neuroimaging & Signal Processing', skills: ['MNE-Python', 'EEGLAB', 'SPM', 'fMRIPrep', 'Nilearn'] },
-    { category: 'EEG Decoding & BCI', skills: ['Braindecode', 'MOABB', 'NeuralBench', 'EEGDash'] },
+    { category: 'EEG Decoding & BCI', skills: ['Braindecode', 'MOABB', 'NeuroAI', 'EEGDash'] },
     { category: 'GPU Computing & Distributed Training', skills: ['CUDA', 'Multi-GPU Training', 'Distributed Training'] },
     { category: 'Data Management & Experiment Tracking', skills: ['MySQL', 'LMDB', 'Weights & Biases', 'TensorBoard'] },
     { category: 'Development & Research Tools', skills: ['Git', 'Linux', 'Docker', 'LaTeX'] },

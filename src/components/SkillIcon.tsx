@@ -13,7 +13,7 @@ const symbols: Record<string, LucideIcon> = {
   SQL: Database, PEFT: Layers,
   'Multi-GPU Training': Cpu, 'Distributed Training': Network, LMDB: Database,
   TensorBoard: BarChart2,
-  NeuralBench: Brain, EEGDash: Activity,
+  NeuroAI: Brain, EEGDash: Activity,
 };
 
 const flags: Record<string, { code: string; file: string }> = {
