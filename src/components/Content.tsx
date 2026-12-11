@@ -137,11 +137,50 @@ export function GitHubCard() {
   </section>;
 }
 
+const skillUrls: Record<string, string> = {
+  Python: 'https://www.python.org/',
+  MATLAB: 'https://www.mathworks.com/products/matlab.html',
+  C: 'https://en.cppreference.com/w/c',
+  SQL: 'https://www.iso.org/standard/76583.html',
+  Bash: 'https://www.gnu.org/software/bash/',
+  PyTorch: 'https://pytorch.org/',
+  TensorFlow: 'https://www.tensorflow.org/',
+  'Scikit-learn': 'https://scikit-learn.org/',
+  'Hugging Face': 'https://huggingface.co/',
+  'MNE-Python': 'https://mne.tools/',
+  EEGLAB: 'https://eeglab.org/',
+  SPM: 'https://www.fil.ion.ucl.ac.uk/spm/',
+  fMRIPrep: 'https://fmriprep.org/',
+  Nilearn: 'https://nilearn.github.io/',
+  Braindecode: 'https://braindecode.org/',
+  MOABB: 'https://moabb.neurotechx.com/',
+  NeuralBench: 'https://facebookresearch.github.io/neuroai/neuralbench/index.html',
+  EEGDash: 'https://github.com/eegdash/eegdash',
+  CUDA: 'https://developer.nvidia.com/cuda-toolkit',
+  MySQL: 'https://www.mysql.com/',
+  LMDB: 'https://symas.com/lmdb/',
+  'Weights & Biases': 'https://wandb.ai/',
+  TensorBoard: 'https://www.tensorflow.org/tensorboard',
+  Git: 'https://git-scm.com/',
+  Linux: 'https://www.linux.org/',
+  Docker: 'https://www.docker.com/',
+  LaTeX: 'https://www.latex-project.org/',
+  JavaScript: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript',
+  TypeScript: 'https://www.typescriptlang.org/',
+  React: 'https://react.dev/',
+  HTML: 'https://developer.mozilla.org/en-US/docs/Web/HTML',
+  CSS: 'https://developer.mozilla.org/en-US/docs/Web/CSS',
+};
+
 export function TechnicalSkills() {
   return <section id="skills" className="technical-skills" aria-labelledby="technical-skills-heading">
     <h2 id="technical-skills-heading">Technical Skills & Languages</h2>
     <dl className="skills-list">{portfolio.technicalSkills.map(group =>
-      <div className="skills-group" key={group.category}><dt>{group.category}</dt><dd><ul>{group.skills.map(skill => <li key={skill}><SkillIcon skill={skill} /><span>{skill}</span></li>)}</ul></dd></div>
+      <div className="skills-group" key={group.category}><dt>{group.category}</dt><dd><ul>{group.skills.map(skill => {
+        const url = skillUrls[skill];
+        const inner = <><SkillIcon skill={skill} /><span>{skill}</span></>;
+        return <li key={skill}>{url ? <a href={url} target="_blank" rel="noopener noreferrer" className="skill-link">{inner}</a> : inner}</li>;
+      })}</ul></dd></div>
     )}</dl>
   </section>;
 }

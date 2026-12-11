@@ -841,10 +841,11 @@ section, header, .project-card { scroll-margin-top: var(--section-offset, 100px)
 .skills-group ul { display: flex; flex-wrap: wrap; gap: 9px; margin: 0; padding: 0; list-style: none; }
 .skills-group li { display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px; border: 1px solid var(--rule); border-radius: 6px; background: white; color: var(--ink); font-size: .84rem; font-weight: 500; min-height: 40px; max-width: 100%; transition: border-color .15s, box-shadow .15s; }
 .skills-group li:hover { border-color: var(--accent-muted); box-shadow: 0 1px 6px rgba(37,99,235,.1); }
+.skill-link { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: inherit; width: 100%; }
 .skills-group li > span { overflow-wrap: anywhere; line-height: 1.4; }
 .skill-icon { width: 22px; height: 22px; flex: 0 0 22px; display: block; }
-.skill-flag-wrap { display: flex; flex-direction: column; align-items: center; gap: 2px; flex: 0 0 auto; }
-.skill-flag-img { width: 28px; height: 19px; object-fit: cover; border-radius: 2px; display: block; }
+.skill-flag-wrap { display: flex; flex-direction: row; align-items: center; gap: 5px; flex: 0 0 auto; }
+.skill-flag-img { width: 24px; height: 16px; object-fit: cover; border-radius: 2px; display: block; }
 .skill-flag-code { font-size: .6rem; font-weight: 600; letter-spacing: .04em; color: var(--muted); line-height: 1; }
 .skill-symbol { color: var(--accent); }
 .neuro-logo { object-fit: contain; width: 28px; height: 26px; flex-basis: 28px; }
