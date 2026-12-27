@@ -68,7 +68,7 @@ export const portfolio: PortfolioData = {
     {
       "title": "Multi-Scale Temporal Fusion Network with Encoding-Guided Reciprocal Re-ranking for ECoG-to-Text Semantic Decoding",
       "authors": "M.-J. Cho, S.-H. Lee, and S.-W. Lee†",
-      "venue": "IEEE BCI 2027 · Planned submission",
+      "venue": "IEEE BCI 2027 · Accepted",
       "image": "/assets/images/tada-framework.webp",
       "imageAlt": "TADA framework: multi-scale temporal decoder and encoding-guided reciprocal re-ranking for ECoG-to-text decoding",
       "links": [
@@ -85,7 +85,7 @@ export const portfolio: PortfolioData = {
     {
       "title": "Continuous Latent Predictive Modeling with Predictive Semantic Alignment for EEG-Language Foundation Models",
       "authors": "M.-J. Cho, H.-B. Shin, S.-H. Lee, and S.-W. Lee†",
-      "venue": "ACL Rolling Review (October 2026 cycle) · Under review · Planned commitment to NAACL 2027",
+      "venue": "ACL Rolling Review (October 2026 cycle) · Under review · Committed to NAACL 2027",
       "image": "/assets/images/continuous-latent-framework.png",
       "imageAlt": "Continuous Latent Predictive Modeling 논문의 EEG 사전학습 및 예측 의미 정렬 구조도",
       "links": [
@@ -255,7 +255,7 @@ export const portfolio: PortfolioData = {
       "code": "https://github.com/Myeongjuuu/TADA",
       "relatedPublication": {
         "title": "Multi-Scale Temporal Fusion Network with Encoding-Guided Reciprocal Re-ranking for ECoG-to-Text Semantic Decoding",
-        "venue": "IEEE BCI 2027 · Planned submission"
+        "venue": "IEEE BCI 2027 · Accepted"
       },
       "stack": [
         "Python",
