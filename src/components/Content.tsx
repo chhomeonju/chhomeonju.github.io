@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import type { MouseEvent, ReactNode } from 'react';
 import { portfolio } from '../data/portfolio';
-import type { Presentation, Project, TimelineEntry } from '../types';
+import type { Award, Presentation, Project, TimelineEntry } from '../types';
 import { SkillIcon } from './SkillIcon';
-import { Mail, MapPin } from 'lucide-react';
+import { ChevronDown, Mail, MapPin } from 'lucide-react';
 import { ResearchInterestsBrain } from './ResearchInterestsBrain';
 export type Navigate = (event: MouseEvent<HTMLAnchorElement>, id: string) => void;
 
@@ -346,21 +346,29 @@ export function ProjectCard({ project: p, navigate }: { project: Project; naviga
   </article>;
 }
 
+function AwardEntry({ award, id }: { award: Award; id: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <li className={`award-entry${award.detail ? ' has-detail' : ''}${open ? ' is-open' : ''}`}>
+      <span className="award-date">{award.date}</span>
+      <div className="award-body">
+        <h3 className="award-title">{award.detail
+          ? <button type="button" className="award-toggle" aria-expanded={open} aria-controls={id} onClick={() => setOpen(o => !o)}>{award.title}</button>
+          : award.title}</h3>
+        <p className="award-org"><UniversityLinks>{award.organization}</UniversityLinks></p>
+        {award.detail && <div className="award-reveal" id={id}><div><p className="award-detail">{award.detail}</p></div></div>}
+      </div>
+      {award.detail && <ChevronDown className="award-chevron" size={17} aria-hidden="true" />}
+    </li>
+  );
+}
+
 export function Awards() {
   return (
     <section id="awards">
       <h2>Honors and Awards</h2>
       <ul className="award-list">
-        {portfolio.awards.map(award => (
-          <li key={award.title} className="award-entry">
-            <span className="award-date">{award.date}</span>
-            <div className="award-body">
-              <p className="award-title">{award.title}</p>
-              <p className="award-org"><UniversityLinks>{award.organization}</UniversityLinks></p>
-              {award.detail && <p className="award-detail">{award.detail}</p>}
-            </div>
-          </li>
-        ))}
+        {portfolio.awards.map((award, i) => <AwardEntry key={award.title} award={award} id={`award-detail-${i + 1}`} />)}
       </ul>
     </section>
   );

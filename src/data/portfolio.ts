@@ -740,19 +740,19 @@ export const portfolio: PortfolioData = {
       "date": "Nov. 2024",
       "title": "Teamwork Award",
       "organization": "2024 Capstone Design Competition · Department of Computer Engineering and Artificial Intelligence, Pukyong National University",
-      "detail": null
+      "detail": "Awarded for ESSENTI, a financial news analysis platform. Developed the sentiment analysis and news summarization models, collaborating with a teammate who developed the website."
     },
     {
       "date": "Feb. 2024",
       "title": "Proud Student Award",
       "organization": "College of Information Technology and Convergence, Pukyong National University",
-      "detail": null
+      "detail": "Dean's award recognizing outstanding achievements at external academic conferences and contributions to the college's reputation. Ten undergraduate students or teams are selected annually."
     },
     {
       "date": "Sep. 2023",
       "title": "Best Presentation Award",
       "organization": "2023 KSEE Annual Conference · Korean Society for Engineering Education",
-      "detail": null
+      "detail": "Awarded for NeuroDecoder, a brain–computer interface project that decodes imagined speech from non-invasive EEG signals for alternative communication in individuals with aphasia."
     }
   ],
   "education": [

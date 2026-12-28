@@ -4,7 +4,7 @@ import { existsSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import App from '../src/App';
 import { portfolio } from '../src/data/portfolio';
-import { posterHref, Presentations, ProjectCard, Publications, projectHref } from '../src/components/Content';
+import { Awards, posterHref, Presentations, ProjectCard, Publications, projectHref } from '../src/components/Content';
 
 test('all existing sections and project permalinks are present in initial HTML', () => {
   const html = renderToStaticMarkup(<App />);
@@ -77,6 +77,16 @@ test('poster cards open a detail page that shows the poster itself', () => {
     assert.ok(page.includes(`href="${pdf}"`));
     assert.ok(page.includes('href="index.html#presentations"'));
   }
+});
+
+test('every award carries its reason behind an accessible toggle', () => {
+  const html = renderToStaticMarkup(<Awards />);
+  assert.equal((html.match(/aria-expanded="false"/g) ?? []).length, portfolio.awards.length);
+  portfolio.awards.forEach((award, i) => {
+    assert.ok(award.detail);
+    assert.ok(html.includes(`aria-controls="award-detail-${i + 1}"`));
+    assert.ok(html.includes(`id="award-detail-${i + 1}"`));
+  });
 });
 
 test('university names link to their official sites', () => {

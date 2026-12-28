@@ -960,7 +960,28 @@ section, header, .project-card { scroll-margin-top: var(--section-offset, 100px)
 .award-body { flex: 1; min-width: 0; }
 .award-title { font-size: 1.02rem; font-weight: 700; color: var(--ink); line-height: 1.6; margin: 0 0 4px; }
 .award-org { font-size: .86rem; color: var(--muted); margin: 0 0 3px; }
-.award-detail { font-size: .82rem; color: var(--muted); margin: 0; }
+.award-detail { font-size: .86rem; line-height: 1.75; color: var(--ink); margin: 8px 0 0; padding: 2px 0 2px 14px; border-left: 2px solid var(--accent-border); max-width: 82ch; }
+/* The reason opens on hover, or on click and tap for touch and keyboard. */
+.award-entry.has-detail { position: relative; }
+.award-toggle { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: color .2s; }
+.award-toggle::after { content: ''; position: absolute; inset: 0; }
+.award-toggle:focus-visible { outline: 0; }
+.award-entry:has(.award-toggle:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+.award-reveal { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows .3s ease, opacity .25s ease, visibility .3s; }
+.award-reveal > div { min-height: 0; overflow: hidden; }
+.award-chevron { flex-shrink: 0; margin-top: 5px; color: var(--muted); transition: transform .3s ease, color .2s; }
+.award-entry.is-open .award-reveal { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+.award-entry.is-open .award-toggle, .award-entry.is-open .award-chevron { color: var(--accent); }
+.award-entry.is-open .award-chevron { transform: rotate(180deg); }
+@media (hover: hover) {
+  .award-entry.has-detail:hover .award-reveal { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+  .award-entry.has-detail:hover .award-toggle, .award-entry.has-detail:hover .award-chevron { color: var(--accent); }
+  .award-entry.has-detail:hover .award-chevron { transform: rotate(180deg); }
+}
+@media (max-width: 680px) {
+  .award-entry { flex-wrap: wrap; gap: 2px 12px; }
+  .award-date { width: 100%; }
+}
 /* Activities — center-spine alternating timeline */
 .act-alt-wrap { position: relative; padding: 8px 0 4px; }
 .act-alt-spine { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--rule); transform: translateX(-50%); }
