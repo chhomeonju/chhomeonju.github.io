@@ -8,7 +8,7 @@ const tagOrder = [
   'EEG', 'fMRI', 'ECoG',
   'Encoding', 'Decoding', 'Functional connectivity', 'BCI', 'Imagined Speech', 'Inner speech', 'Motor Imagery', 'Brain-to-Speech',
   'Foundation Model', 'Representation learning', 'Self-supervised learning', 'LLM fine-tuning',
-  'Echo State Network', 'GAN', 'NLP', 'BERT', 'KoBART', 'Imitation learning', 'Robotics', 'Web',
+  'Echo State Network', 'GAN', 'NLP', 'BERT', 'KoBART', 'Imitation learning', 'Robotics', 'Web', 'Mobile',
 ];
 
 export type ProjectView = 'cards' | 'list';

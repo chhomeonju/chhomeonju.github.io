@@ -682,7 +682,7 @@ export const portfolio: PortfolioData = {
         "Four views: schedule board, venue finder, calendar, and 90-day timeline — all synced to official dates.",
         "Save venues to build a personalized prep order and submission checklist. No sign-up required."
       ],
-      "tags": ["Web"],
+      "tags": ["Web", "Mobile"],
       "goal": "Tracking submission deadlines across multiple AI/ML conferences requires checking dozens of separate pages, each with different date formats and time zones. PaperSeason consolidates official schedules for 28 conferences into one place, with four view modes — a schedule board filtered by submission stage, a venue finder by research field, a monthly calendar, and a 90-day rolling timeline. Saved venues generate a personalized prep guide sorted by upcoming deadlines.",
       "contributionLabel": "Key features",
       "contributions": [
@@ -778,6 +778,117 @@ export const portfolio: PortfolioData = {
       "stack": ["TypeScript", "React", "Vite", "CSS", "GitHub Actions"],
       "image": { "src": "/images/dev-projects/academic-portfolio.webp", "alt": "Academic Portfolio template — publications section with sample papers, resource buttons, and an abstract toggle", "caption": "Academic Portfolio · Publications section with sample content" },
       "video": { "src": "/images/dev-projects/academic-portfolio.mp4", "poster": "/images/dev-projects/academic-portfolio-poster.webp", "label": "Tour of the Academic Portfolio template: landing page, about, a paper with its abstract opened, projects, and the dark theme", "caption": "Tour of the template with its sample content", "wide": true }
+    },
+    {
+      "id": "project-research-project-page-kit",
+      "type": "Development",
+      "liveUrl": "https://openprojectarchive.github.io/Research-Project-Page-Kit/",
+      "category": "Research productivity",
+      "name": "Research Project Page Kit",
+      "subtitle": "Project Page Builder for Papers",
+      "date": "",
+      "teaser": "A browser-based builder for academic project pages — pick one of 12 templates, add figures, results, and a citation in a visual editor, and export the finished page as HTML without writing code.",
+      "cardHighlights": [
+        "12 academic templates and 17 section types, edited with a live preview.",
+        "Runs entirely in the browser with no account; pages export as HTML and drafts as JSON."
+      ],
+      "tags": ["Web"],
+      "goal": "A project page helps readers find a paper's figures, code, and citation, but building one usually means copying and editing another page's HTML. Research Project Page Kit starts from an academic template instead: the paper's information goes into a visual editor, the design is adjusted with a live preview, and the result is exported as an HTML page that any static host can serve.",
+      "contributionLabel": "Key features",
+      "contributions": [
+        "12 academic templates with distinct page layouts and typography",
+        "Visual editor with live preview, 17 section types, figure upload, section reordering, and undo/redo",
+        "Design controls for typefaces, colors, page width, spacing, and navigation, with desktop, tablet, and mobile previews",
+        "HTML export for the finished page; JSON save and load for drafts",
+        "Paper import from PDF, arXiv, or DOI in the full application, with excerpts matched to their source pages",
+        "GitHub Pages publishing from the full application"
+      ],
+      "steps": [
+        "The standalone editor is a single page that runs in the browser, hosted on GitHub Pages",
+        "Templates are previewed with fictional sample content, which is never included in exported pages",
+        "The full application adds a Node.js server for paper import and publishing",
+        "PDF text is extracted locally with PDF.js; sections can optionally be organized with an AI model, and suggestions without an exact quotation from the paper are discarded"
+      ],
+      "code": "https://github.com/OpenProjectArchive/Research-Project-Page-Kit",
+      "relatedPublication": null,
+      "stack": ["TypeScript", "React", "Vite", "Node.js", "Python", "PDF.js"],
+      "image": { "src": "/images/dev-projects/research-project-page-kit-poster.webp", "alt": "Research Project Page Kit — home page with a sample project page in the Symposium template", "caption": "Research Project Page Kit · Home page" },
+      "video": { "src": "/images/dev-projects/research-project-page-kit.mp4", "poster": "/images/dev-projects/research-project-page-kit-poster.webp", "label": "Tour of Research Project Page Kit: choosing a template, switching designs in the visual editor, and the mobile preview", "caption": "Choosing a template and switching designs in the editor", "wide": true }
+    },
+    {
+      "id": "project-daylog",
+      "type": "Development",
+      "liveUrl": "https://openprojectarchive.github.io/DayLog/",
+      "category": "Personal productivity",
+      "name": "DayLog",
+      "subtitle": "Daily Planner for Tasks, Habits, and Goals",
+      "date": "",
+      "teaser": "A planner that keeps tasks, a timetable, habits, goals, and a daily journal on one page — built from a single TypeScript codebase for iOS, Android, and an installable web app.",
+      "cardHighlights": [
+        "Tasks typed in plain language, such as “Lab meeting tomorrow 10am”, are placed on the right day and time.",
+        "Works without an account; everything is stored on the device first."
+      ],
+      "tags": ["Web", "Mobile"],
+      "goal": "Tasks, schedules, habits, and notes often end up in separate apps, which makes it hard to see what a day actually looked like. DayLog puts them on one page per day, shows the hours as a colored strip, and turns the record into calendar, habit, and progress views. It works offline on the device, and can be connected to a server for sync and shared features.",
+      "contributionLabel": "Key features",
+      "contributions": [
+        "Today page with tasks by category, a strip of the day's hours, and plain-language task entry",
+        "Month, week, and day calendar; habit and activity heatmaps; goals; focus timer; daily journal with photos",
+        "Insights for completion rate, focus time, and habits over 7, 30, or 90 days",
+        "Rescheduling of tasks left over from earlier days",
+        "Optional server connection for sign-in, sync, friends, and an AI planner",
+        "Home screen widget and reminders in the mobile builds; Korean and English"
+      ],
+      "steps": [
+        "One Expo and React Native codebase produces the iOS, Android, and web versions",
+        "Changes are saved on the device first and synced later; if two devices edit the same item, the later edit is kept",
+        "Dates, recurrence, statistics, and language parsing are pure functions kept apart from the screens",
+        "Access rules and sync conflicts are tested against a real Postgres engine (PGlite)",
+        "GitHub Actions builds and deploys the web version"
+      ],
+      "code": "https://github.com/OpenProjectArchive/DayLog",
+      "relatedPublication": null,
+      "stack": ["TypeScript", "React Native", "Expo", "Supabase", "PostgreSQL", "GitHub Actions"],
+      "image": { "src": "/images/dev-projects/daylog-poster.webp", "alt": "DayLog — welcome page with a colored strip of the day's hours", "caption": "DayLog · Welcome page" },
+      "video": { "src": "/images/dev-projects/daylog.mp4", "poster": "/images/dev-projects/daylog-poster.webp", "label": "Tour of DayLog with sample data: adding a task in plain language, then the calendar, habits, and insights", "caption": "Adding a task, then the calendar, habits, and insights (sample data)", "wide": true }
+    },
+    {
+      "id": "project-interview-studio",
+      "type": "Development",
+      "liveUrl": "https://openprojectarchive.github.io/Interview-Studio-Web/",
+      "moreLinks": [{ "label": "App GitHub", "href": "https://github.com/OpenProjectArchive/Interview-Studio-App" }],
+      "category": "Career preparation",
+      "name": "Interview Studio",
+      "subtitle": "Interview Practice with Spaced Repetition",
+      "date": "",
+      "teaser": "Practice for PhD and industry interviews, a few questions a day — 302 questions with answer notes and spaced review, on the web and as a mobile app in development, in English and Korean.",
+      "cardHighlights": [
+        "Each question comes with what the interviewer is checking, how to frame an answer, and likely follow-ups.",
+        "Self-ratings set the next review, so difficult questions return sooner."
+      ],
+      "tags": ["Web", "Mobile"],
+      "goal": "Interview preparation often means reading long question lists once and forgetting them. Interview Studio gives a small daily set instead: answer out loud, compare with the notes, and rate the answer. The rating decides when the question comes back. Questions are chosen by track (PhD or industry), market, and field.",
+      "contributionLabel": "Key features",
+      "contributions": [
+        "302 questions on research, fit, behavioral, and technical topics across nine fields, including ML/AI, neuroscience and biosignals, and clinical AI",
+        "Notes for each question: what is being checked, how to frame the answer, common mistakes, and likely follow-ups",
+        "Four-step self-rating (Again, Hard, Good, Easy) that schedules the next review",
+        "Searchable question bank, application pipeline, and progress page with weak areas",
+        "Mobile app (in development) — a React Native app that works offline, with daily reminders and questions read aloud",
+        "No account; answers and schedules stay in the browser or on the phone"
+      ],
+      "steps": [
+        "Questions are stored as typed data and filtered by track, market, and field",
+        "A spaced-repetition scheduler combines due and unseen questions into a daily set, six by default",
+        "Answers, ratings, and applications are kept in local storage, with text backup and restore",
+        "The mobile app uses the same questions and scheduler, and ships with every question included",
+        "GitHub Actions builds and deploys the website"
+      ],
+      "code": "https://github.com/OpenProjectArchive/Interview-Studio-Web",
+      "relatedPublication": null,
+      "stack": ["TypeScript", "React", "esbuild", "React Native", "Expo", "GitHub Actions"],
+      "image": { "src": "/images/dev-projects/interview-studio-poster.webp", "alt": "Interview Studio — home page introducing daily interview practice", "caption": "Interview Studio · Home page" },
+      "video": { "src": "/images/dev-projects/interview-studio.mp4", "poster": "/images/dev-projects/interview-studio-poster.webp", "label": "Tour of Interview Studio: a practice question, its answer notes, self-rating, and the question bank", "caption": "A practice question, its notes, self-rating, and the question bank", "wide": true }
     },
     {
       "id": "project-robot-arm",

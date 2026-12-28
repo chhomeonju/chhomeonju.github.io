@@ -12,7 +12,7 @@ test('all existing sections and project permalinks are present in initial HTML',
   for (const project of portfolio.projects.filter(p => p.type === 'Research')) assert.ok(html.includes(`id="${project.id}"`));
   assert.equal(portfolio.publications.length, 3);
   assert.equal(portfolio.presentations.length, 3);
-  assert.equal(portfolio.projects.length, 12);
+  assert.equal(portfolio.projects.length, 15);
   for (const label of ['Research', 'Development']) assert.ok(html.includes(`>${label} <span class="projects-type-count">`));
   assert.ok(html.includes('Copyright ©Myeongju Cho'));
 });
@@ -58,7 +58,7 @@ test('every detail page renders the full content and a working return link', () 
     assert.ok(html.includes('id="approach"'));
     assert.ok(html.includes(`href="${projectHref(project)}#overview"`));
     assert.ok(!html.includes('research-interests-heading'));
-    for (const contribution of (project.contributions ?? [])) assert.ok(html.includes(contribution.replaceAll('&', '&amp;')));
+    for (const contribution of (project.contributions ?? [])) assert.ok(html.includes(contribution.replaceAll('&', '&amp;').replaceAll("'", '&#x27;')));
   }
 });
 
