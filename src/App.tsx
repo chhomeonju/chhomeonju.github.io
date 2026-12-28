@@ -4,6 +4,7 @@ import { ResearchTimeline } from './components/ResearchTimeline';
 import { HeroBrain } from './components/HeroBrain';
 import { FloatingTOC } from './components/FloatingTOC';
 import { ProjectsSection } from './components/ProjectsSection';
+import type { ProjectView } from './components/ProjectsSection';
 import { CustomCursor } from './components/CustomCursor';
 import { News } from './components/News';
 import { ProjectPage } from './components/ProjectPage';
@@ -23,6 +24,20 @@ function HomePage() {
   const navigation = useSectionNavigation();
 
   const [dark, setDark] = useState(false);
+  const [projectView, setProjectView] = useState<ProjectView>('cards');
+
+  useEffect(() => {
+    try { if (localStorage.getItem('project-view') === 'list') setProjectView('list'); } catch { /* ignore */ }
+  }, []);
+
+  // The view only changes the projects, so bring them on screen when it is switched.
+  const toggleProjectView = () => {
+    const next = projectView === 'cards' ? 'list' : 'cards';
+    setProjectView(next);
+    try { localStorage.setItem('project-view', next); } catch { /* ignore */ }
+    navigation.setMenuOpen(false);
+    requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById('projects')?.scrollIntoView({ behavior: 'instant' })));
+  };
 
   useEffect(() => {
     try {
@@ -66,6 +81,10 @@ function HomePage() {
     });
   };
 
+  // Version 1 is the project list, version 2 the project cards. The button shows the current one.
+  const [version, otherVersion] = projectView === 'cards' ? ['Ver 2', 'Ver 1'] : ['Ver 1', 'Ver 2'];
+  const versionToggle = <button type="button" className="theme-toggle version-toggle" onClick={toggleProjectView} aria-label={`${version}, switch projects to ${otherVersion}`} title={`Switch projects to ${otherVersion}`}>{version}</button>;
+
   return <><CustomCursor /><main className="homepage" ref={navigation.mainRef}>
     <a className="skip-link" href="#about">Skip to content</a>
     <div ref={navigation.navRef} className={`site-nav${navigation.menuOpen ? ' is-open' : ''}`} onKeyDown={event => {
@@ -75,7 +94,7 @@ function HomePage() {
       }
     }}>
       <a className="site-name" href="/" onClick={event => navigation.navigate(event, '')}>Myeongju Cho</a>
-      <div className="mobile-menu"><span>Myeongju Cho</span><div className="mobile-menu-right"><button className="theme-toggle" onClick={toggleDark} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}>{dark ? <Sun size={15} /> : <Moon size={15} />}</button><button className="menu-toggle" type="button" aria-expanded={navigation.menuOpen} aria-controls="section-navigation" onClick={() => navigation.setMenuOpen(open => !open)}>{navigation.menuOpen ? 'Close menu' : 'Menu'}</button></div></div>
+      <div className="mobile-menu"><span>Myeongju Cho</span><div className="mobile-menu-right"><button className="theme-toggle" onClick={toggleDark} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}>{dark ? <Sun size={15} /> : <Moon size={15} />}</button>{versionToggle}<button className="menu-toggle" type="button" aria-expanded={navigation.menuOpen} aria-controls="section-navigation" onClick={() => navigation.setMenuOpen(open => !open)}>{navigation.menuOpen ? 'Close menu' : 'Menu'}</button></div></div>
       <nav id="section-navigation" className="section-nav" aria-label="Page sections">
         <a href="/" aria-current={!navigation.active ? 'location' : undefined} onClick={event => navigation.navigate(event, '')}>Home</a>
         {sections.map(([id, label]) => (
@@ -84,7 +103,7 @@ function HomePage() {
             onClick={event => navigation.navigate(event, id)}>{label}</a>
         ))}
       </nav>
-      <button className="theme-toggle theme-toggle--desktop" onClick={toggleDark} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}>{dark ? <Sun size={15} /> : <Moon size={15} />}</button>
+      <div className="nav-toggles"><button className="theme-toggle" onClick={toggleDark} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}>{dark ? <Sun size={15} /> : <Moon size={15} />}</button>{versionToggle}</div>
     </div>
 
     <HeroBrain onExplore={event => navigation.navigate(event, 'about')} />
@@ -100,7 +119,7 @@ function HomePage() {
       <TechnicalSkills />
     </div>
     <Publications /><Presentations />
-    <ProjectsSection navigate={navigation.navigate} />
+    <ProjectsSection navigate={navigation.navigate} view={projectView} />
     <Awards /><Patents /><Activities />
     <footer><p>Copyright ©Myeongju Cho · 2026</p></footer>
   </main></>;

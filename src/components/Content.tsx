@@ -3,6 +3,7 @@ import type { MouseEvent, ReactNode } from 'react';
 import { portfolio } from '../data/portfolio';
 import type { Award, Presentation, Project, TimelineEntry } from '../types';
 import { SkillIcon } from './SkillIcon';
+import { AutoplayVideo } from './AutoplayVideo';
 import { ChevronDown, Mail, MapPin } from 'lucide-react';
 import { ResearchInterestsBrain } from './ResearchInterestsBrain';
 export type Navigate = (event: MouseEvent<HTMLAnchorElement>, id: string) => void;
@@ -85,12 +86,12 @@ export function ResearchInterests() {
   );
 }
 
-export function Competencies() {
 /** Lines break between the parts, not inside a hyphenated word or a method name. */
 function KeepWhole({ parts, separator = '' }: { parts: string[]; separator?: string }) {
   return <>{parts.map((part, i) => <Fragment key={part}><span className="keep-whole">{part}{i < parts.length - 1 && separator}</span>{' '}</Fragment>)}</>;
 }
 
+export function Competencies() {
   const projectMap = Object.fromEntries(portfolio.projects.map(p => [p.id, p]));
   return (
     <section id="competencies" className="competencies-section" aria-labelledby="competencies-heading">
@@ -313,6 +314,24 @@ export function projectHref(project: Project) {
   return `projects/${project.id.replace(/^project-/, '')}.html`;
 }
 
+function ProjectResources({ project: p, navigate }: { project: Project; navigate: Navigate }) {
+  return <div className="project-resources">{p.liveUrl && <ExternalLink href={p.liveUrl}>Visit site ↗</ExternalLink>}{p.code && <ExternalLink href={p.code}>GitHub ↗</ExternalLink>}{p.moreLinks?.map(link => <ExternalLink key={link.href} href={link.href}>{link.label} ↗</ExternalLink>)}{p.relatedPublication && (p.relatedPublication.url ? <ExternalLink href={p.relatedPublication.url}>Paper ↗</ExternalLink> : <a href="#publications" onClick={e => navigate(e, 'publications')}>Paper ↑</a>)}</div>;
+}
+
+export function ProjectTile({ project: p, navigate }: { project: Project; navigate: Navigate }) {
+  const image = p.tileImage ?? p.cardImages?.[0] ?? p.cardImage ?? p.image;
+  return <article className="project-tile" id={p.id} aria-labelledby={`${p.id}-title`}>
+    {image && <div className="project-tile-visual">{p.video ? <AutoplayVideo src={p.video.src} poster={image.src} label={p.video.label} /> : <img src={image.src} alt={image.alt} loading="lazy" />}</div>}
+    <div className="project-tile-copy">
+      <div className="project-tile-meta"><span>{p.type}</span>{p.date && <span>{p.date}</span>}</div>
+      <h3 id={`${p.id}-title`}><a className="project-tile-link" href={projectHref(p)}>{p.name}</a></h3>
+      <p className="project-tile-subtitle">{p.subtitle}</p>
+      <p className="project-tile-teaser">{p.teaser}</p>
+      <div className="project-tile-footer"><span className="project-read-more" aria-hidden="true">View project <span>→</span></span><ProjectResources project={p} navigate={navigate} /></div>
+    </div>
+  </article>;
+}
+
 export function ProjectCard({ project: p, navigate }: { project: Project; navigate: Navigate }) {
   const highlights = p.cardHighlights ?? p.contributions;
   return <article className="project-card" id={p.id} aria-labelledby={`${p.id}-title`}>
@@ -327,11 +346,11 @@ export function ProjectCard({ project: p, navigate }: { project: Project; naviga
       {p.cardImages ? (
         <div className="project-visual project-visual-gallery">{p.cardImages.map(img => <img key={img.src} src={img.src} alt={img.alt} loading="lazy" />)}</div>
       ) : (p.cardImage ?? p.image) && (() => { const img = p.cardImage ?? p.image!; return <figure className="project-visual project-visual-image">
-        <img src={img.src} alt={img.alt} loading="lazy" />
+        {p.video ? <AutoplayVideo src={p.video.src} poster={img.src} label={p.video.label} /> : <img src={img.src} alt={img.alt} loading="lazy" />}
         {img.caption && <figcaption>{img.caption}</figcaption>}
       </figure>; })()}
     </div>
-    <div className="project-card-footer"><span className="project-read-more" aria-hidden="true">View project <span>→</span></span><div className="project-resources">{p.liveUrl && <ExternalLink href={p.liveUrl}>Visit site ↗</ExternalLink>}{p.code && <ExternalLink href={p.code}>GitHub ↗</ExternalLink>}{p.relatedPublication && (p.relatedPublication.url ? <ExternalLink href={p.relatedPublication.url}>Paper ↗</ExternalLink> : <a href="#publications" onClick={e => navigate(e, 'publications')}>Paper ↑</a>)}</div></div>
+    <div className="project-card-footer"><span className="project-read-more" aria-hidden="true">View project <span>→</span></span><ProjectResources project={p} navigate={navigate} /></div>
   </article>;
 }
 

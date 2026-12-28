@@ -1,20 +1,33 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { portfolio } from '../data/portfolio';
-import { ProjectCard } from './Content';
+import { ProjectCard, ProjectTile } from './Content';
 import type { Navigate } from './Content';
+import type { Project } from '../types';
 
 const tagOrder = [
   'EEG', 'fMRI', 'ECoG',
   'Encoding', 'Decoding', 'Functional connectivity', 'BCI', 'Imagined Speech', 'Inner speech', 'Motor Imagery', 'Brain-to-Speech',
   'Foundation Model', 'Representation learning', 'Self-supervised learning', 'LLM fine-tuning',
-  'Echo State Network', 'GAN', 'NLP', 'BERT', 'KoBART', 'Web',
+  'Echo State Network', 'GAN', 'NLP', 'BERT', 'KoBART', 'Imitation learning', 'Robotics', 'Web',
 ];
 
-type ProjectType = 'Research' | 'Development';
+export type ProjectView = 'cards' | 'list';
 
-export function ProjectsSection({ navigate }: { navigate: Navigate }) {
+type ProjectType = NonNullable<Project['type']>;
+const projectTypes: ProjectType[] = ['Research', 'Development'];
+
+export function ProjectsSection({ navigate, view }: { navigate: Navigate; view: ProjectView }) {
   const [activeType, setActiveType] = useState<ProjectType | null>('Research');
   const [active, setActive] = useState<string | null>(null);
+
+  // Coming back from a detail page: show the type that contains that project.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    const type = portfolio.projects.find(p => p.id === id)?.type;
+    if (!type || type === 'Research') return;
+    setActiveType(type);
+    requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })));
+  }, []);
 
   const typeFiltered = activeType
     ? portfolio.projects.filter(p => p.type === activeType)
@@ -35,9 +48,6 @@ export function ProjectsSection({ navigate }: { navigate: Navigate }) {
     setActive(null);
   };
 
-  const researchCount = portfolio.projects.filter(p => p.type === 'Research').length;
-  const devCount = portfolio.projects.filter(p => p.type === 'Development').length;
-
   return (
     <section id="projects">
       <div className="projects-heading">
@@ -49,16 +59,12 @@ export function ProjectsSection({ navigate }: { navigate: Navigate }) {
               onClick={() => handleTypeChange(null)}
               aria-pressed={activeType === null}
             >All <span className="projects-type-count">{portfolio.projects.length}</span></button>
-            <button
-              className={`projects-type-btn${activeType === 'Research' ? ' active' : ''}`}
-              onClick={() => handleTypeChange('Research')}
-              aria-pressed={activeType === 'Research'}
-            >Research <span className="projects-type-count">{researchCount}</span></button>
-            <button
-              className={`projects-type-btn${activeType === 'Development' ? ' active' : ''}`}
-              onClick={() => handleTypeChange('Development')}
-              aria-pressed={activeType === 'Development'}
-            >Development <span className="projects-type-count">{devCount}</span></button>
+            {projectTypes.map(type => <button
+              key={type}
+              className={`projects-type-btn${activeType === type ? ' active' : ''}`}
+              onClick={() => handleTypeChange(type)}
+              aria-pressed={activeType === type}
+            >{type} <span className="projects-type-count">{portfolio.projects.filter(p => p.type === type).length}</span></button>)}
           </div>
         </div>
         <p>Research and applied work, from neuroimaging research to applied language modeling.</p>
@@ -78,10 +84,10 @@ export function ProjectsSection({ navigate }: { navigate: Navigate }) {
           >{tag}</button>
         ))}
       </div>
-      <div className="project-grid">
-        {filtered.map(project => (
-          <ProjectCard key={project.id} project={project} navigate={navigate} />
-        ))}
+      <div className={view === 'list' ? 'project-grid' : 'project-tiles'}>
+        {filtered.map(project => view === 'list'
+          ? <ProjectCard key={project.id} project={project} navigate={navigate} />
+          : <ProjectTile key={project.id} project={project} navigate={navigate} />)}
       </div>
     </section>
   );

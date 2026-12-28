@@ -5,6 +5,7 @@ import { ExternalLink, projectHref } from './Content';
 import { CustomCursor } from './CustomCursor';
 import { Moon, Sun } from 'lucide-react';
 import { ResultTables } from './ResultTables';
+import { AutoplayVideo } from './AutoplayVideo';
 
 export function ProjectPage({ project: p }: { project: Project }) {
   const index = portfolio.projects.findIndex(project => project.id === p.id);
@@ -25,9 +26,11 @@ export function ProjectPage({ project: p }: { project: Project }) {
     <header className="project-page-hero">
       <div className="project-page-meta"><span>{p.category}</span>{p.date && <span>{p.date}</span>}</div>
       <h1>{p.name}</h1><p className="project-page-subtitle">{p.subtitle}</p><p className="project-page-lead">{p.teaser}</p>
-      <div className="detail-resources">{p.liveUrl && <ExternalLink href={p.liveUrl}>Visit site ↗</ExternalLink>}{p.code && <ExternalLink href={p.code}>GitHub ↗</ExternalLink>}{p.relatedPublication && (p.relatedPublication.url ? <ExternalLink href={p.relatedPublication.url}>Paper ↗</ExternalLink> : <a href="index.html#publications">Related paper ↑</a>)}</div>
+      <div className="detail-resources">{p.liveUrl && <ExternalLink href={p.liveUrl}>Visit site ↗</ExternalLink>}{p.code && <ExternalLink href={p.code}>GitHub ↗</ExternalLink>}{p.moreLinks?.map(link => <ExternalLink key={link.href} href={link.href}>{link.label} ↗</ExternalLink>)}{p.relatedPublication && (p.relatedPublication.url ? <ExternalLink href={p.relatedPublication.url}>Paper ↗</ExternalLink> : <a href="index.html#publications">Related paper ↑</a>)}</div>
     </header>
-    {p.heroImages ? (
+    {p.video ? (
+      <figure className="project-page-figure"><AutoplayVideo src={p.video.src} poster={p.video.poster} label={p.video.label} controls />{p.video.caption && <figcaption>{p.video.caption}</figcaption>}</figure>
+    ) : p.heroImages ? (
       <div className="project-hero-images">{p.heroImages.map(img => <figure key={img.src} className="project-hero-img"><img src={img.src} alt={img.alt} />{img.caption && <figcaption>{img.caption}</figcaption>}</figure>)}</div>
     ) : p.image ? (
       <figure className="project-page-figure"><div className={p.id === 'project-inner-speech' ? 'project-connectivity-crop' : undefined}><img src={p.image.src} alt={p.image.alt} /></div>{p.image.caption && <figcaption>{p.image.caption}</figcaption>}</figure>

@@ -217,6 +217,10 @@ export const portfolio: PortfolioData = {
     },
     {
       "id": "project-celp",
+      "tileImage": {
+        "src": "/images/celp/stage1_card.webp",
+        "alt": "CELP self-supervised pretraining: patch embedding of unlabeled EEG feeding online and target encoders with a prediction loss"
+      },
       "type": "Research",
       "category": "Self-supervised learning · Representation learning",
       "name": "CELP",
@@ -667,12 +671,13 @@ export const portfolio: PortfolioData = {
     {
       "id": "project-paperseason",
       "type": "Development",
-      "liveUrl": "https://openprojectarchive.github.io/PaperSeason/",
+      "liveUrl": "https://openprojectarchive.github.io/PaperSeason-Web/",
+      "moreLinks": [{ "label": "App GitHub", "href": "https://github.com/OpenProjectArchive/PaperSeason-App" }],
       "category": "Research productivity",
       "name": "PaperSeason",
       "subtitle": "Conference Deadline Tracker for Researchers",
       "date": "",
-      "teaser": "A deadline tracking site for 28 AI/ML conferences — covering submission, review, and meeting dates across four views: schedule board, venue finder, calendar, and 90-day timeline.",
+      "teaser": "A deadline tracker for 28 AI/ML conferences, on the web and as a mobile app in development — covering submission, review, and meeting dates across four views: schedule board, venue finder, calendar, and 90-day timeline.",
       "cardHighlights": [
         "Four views: schedule board, venue finder, calendar, and 90-day timeline — all synced to official dates.",
         "Save venues to build a personalized prep order and submission checklist. No sign-up required."
@@ -686,17 +691,19 @@ export const portfolio: PortfolioData = {
         "Calendar and 90-day timeline views for planning across multiple venues at once",
         "Saved venues & prep guide — star conferences to get a prioritized preparation order with D-day countdown",
         "Workshops tab for satellite events; timezone toggle between Korea (KST), AoE, and official time",
-        "Automated schedule sync via GitHub Actions; bilingual Korean / English"
+        "Automated schedule sync via GitHub Actions; bilingual Korean / English",
+        "Mobile app (in development) — a React Native app for Android and iOS with saved venues, deadline reminders 1, 3, or 7 days ahead, and calendar sharing"
       ],
       "steps": [
         "Official conference schedules are manually curated and stored as JSON, then synced automatically via GitHub Actions",
         "Four interchangeable view modes share the same filter state: event type, field, sort order, and timezone",
         "Saved venues are stored in localStorage — no backend, no sign-up",
-        "The prep guide sorts starred venues by their nearest upcoming deadline and generates a step-by-step checklist"
+        "The prep guide sorts starred venues by their nearest upcoming deadline and generates a step-by-step checklist",
+        "The mobile app is written with native React Native components and syncs the website's published schedule data daily via GitHub Actions"
       ],
-      "code": "https://github.com/OpenProjectArchive/PaperSeason",
+      "code": "https://github.com/OpenProjectArchive/PaperSeason-Web",
       "relatedPublication": null,
-      "stack": ["JavaScript", "HTML", "CSS", "GitHub Actions"],
+      "stack": ["JavaScript", "HTML", "CSS", "GitHub Actions", "TypeScript", "React Native", "Expo"],
       "image": { "src": "/images/dev-projects/paperseason.jpg", "alt": "PaperSeason — conference schedule board showing upcoming AI/ML conference deadlines in English", "caption": "PaperSeason · Schedule board (English)" }
     },
     {
@@ -733,6 +740,75 @@ export const portfolio: PortfolioData = {
       "relatedPublication": null,
       "stack": ["Python", "JavaScript", "HTML", "CSS", "GitHub Actions"],
       "image": { "src": "/images/dev-projects/paperly.jpg", "alt": "Paperly — conference paper archive showing search filters and paper list", "caption": "Paperly · Conference archive" }
+    },
+    {
+      "id": "project-academic-portfolio",
+      "type": "Development",
+      "liveUrl": "https://openprojectarchive.github.io/Academic-Portfolio/",
+      "category": "Research productivity",
+      "name": "Academic Portfolio",
+      "subtitle": "Homepage Template for Researchers",
+      "date": "",
+      "teaser": "An open-source homepage template for researchers and graduate students — publications, talks, project pages, and a CV page, all edited from two files and published on GitHub Pages.",
+      "cardHighlights": [
+        "One config file for personal details and one data file for the CV; sixteen sections that switch on and off.",
+        "Every page is prerendered to static HTML, so it is readable by search engines and without JavaScript."
+      ],
+      "tags": ["Web"],
+      "goal": "Building an academic homepage usually means editing personal details scattered across many files and keeping a separate CV up to date. Academic Portfolio keeps everything personal in one config file and all records in one data file, then builds the home page, a detail page for each project, and a CV page from them. It ships with a GitHub Pages workflow and is released under the MIT License.",
+      "contributionLabel": "Key features",
+      "contributions": [
+        "Two files to edit — one for name, contact details, and visible sections; one for publications, projects, awards, education, and experience",
+        "Sixteen sections that can be switched on and off individually",
+        "Project detail pages generated automatically, with datasets, results tables, and screenshots",
+        "CV page built from the same records as the home page, with a PDF download and print styles",
+        "Abstract toggles and resource buttons for papers and talks: paper, DOI, code, dataset, slides, poster, video, BibTeX",
+        "Light and dark themes; optional additional languages, each prerendered separately"
+      ],
+      "steps": [
+        "Content is stored as typed TypeScript data, separate from the components",
+        "Vite bundles the site and a prerender script writes every page to static HTML",
+        "Structural tests catch broken image paths and dangling project references, and keep passing after the sample content is replaced",
+        "A GitHub Actions workflow tests, builds, and deploys the site to GitHub Pages on every push"
+      ],
+      "code": "https://github.com/OpenProjectArchive/Academic-Portfolio",
+      "relatedPublication": null,
+      "stack": ["TypeScript", "React", "Vite", "CSS", "GitHub Actions"],
+      "image": { "src": "/images/dev-projects/academic-portfolio.webp", "alt": "Academic Portfolio template — publications section with sample papers, resource buttons, and an abstract toggle", "caption": "Academic Portfolio · Publications section with sample content" }
+    },
+    {
+      "id": "project-robot-arm",
+      "type": "Development",
+      "category": "Robot learning",
+      "name": "MuJoCo Robot Arm Simulation",
+      "subtitle": "Drawer Manipulation Learned from Demonstrations",
+      "date": "",
+      "teaser": "A simulated robot arm that opens a drawer, places a block inside, and closes it, using an imitation learning policy trained on human demonstrations. Deep Learning course project.",
+      "cardHighlights": [
+        "Residual MLP policy that predicts short chunks of joint commands from the robot state and object poses.",
+        "Command-line evaluator with stage-by-stage success checks and video recording."
+      ],
+      "tags": ["Imitation learning", "Robotics"],
+      "goal": "A project for the XAI506 Deep Learning course. A simulated ROBOTIS OpenMANIPULATOR-Y arm in MuJoCo has to complete a three-stage task: open the top drawer of a cabinet, place the target block inside, and close the drawer with the block still in it.\n\nThe policy is trained by imitation learning from human demonstrations. The simulation scaffold and the demonstration dataset were provided by the course. The policy reads simulator states rather than camera images, and it was evaluated in simulation only.",
+      "contributionLabel": "Highlights",
+      "contributions": [
+        "Residual MLP policy (width 256, 4 residual blocks) mapping 7 robot-state and 27 environment-state values to 7 joint and gripper commands",
+        "Action chunking — predicts 5 steps and executes 2 before predicting again, at a 20 Hz control rate",
+        "Command-line evaluator that runs the trained policy without the dataset, with an interactive viewer and MP4 / GIF recording",
+        "Completion check stricter than the original task: the drawer must stay within 1 mm of fully closed, with the block inside, for one second",
+        "Recorded rollout (seed 0) completes the full task in 10.55 simulated seconds; this is one successful example, not a success rate"
+      ],
+      "steps": [
+        "Demonstrations — inspect the provided human demonstrations",
+        "Preprocessing — convert them to joint actions with joint-position and object-pose observations",
+        "Training — train the residual MLP policy with LeRobot",
+        "Evaluation — run the policy in the MuJoCo physics simulation and check the open, place, and close stages"
+      ],
+      "code": "https://github.com/Myeongjuuu/Mujuco_Robot_Arm_Simulation",
+      "relatedPublication": null,
+      "stack": ["Python", "PyTorch", "MuJoCo", "LeRobot"],
+      "image": { "src": "/images/robot-arm/drawer-task.webp", "alt": "Simulated robot arm placing a block into an open cabinet drawer on a table" },
+      "video": { "src": "/images/robot-arm/rollout.mp4", "poster": "/images/robot-arm/rollout-poster.webp", "label": "Simulated robot arm opening a drawer, placing a block inside, and closing it", "caption": "Rollout of the trained policy in MuJoCo (seed 0)" }
     }
   ],
   "awards": [

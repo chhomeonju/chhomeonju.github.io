@@ -12,7 +12,8 @@ test('all existing sections and project permalinks are present in initial HTML',
   for (const project of portfolio.projects.filter(p => p.type === 'Research')) assert.ok(html.includes(`id="${project.id}"`));
   assert.equal(portfolio.publications.length, 3);
   assert.equal(portfolio.presentations.length, 3);
-  assert.equal(portfolio.projects.length, 10);
+  assert.equal(portfolio.projects.length, 12);
+  for (const label of ['Research', 'Development']) assert.ok(html.includes(`>${label} <span class="projects-type-count">`));
   assert.ok(html.includes('Copyright ©Myeongju Cho'));
 });
 
@@ -41,6 +42,13 @@ test('project cards link to separate detail pages and expose their key contribut
   assert.ok(!html.includes('project-workflow'));
 });
 
+test('PaperSeason links to its website and to both repositories', () => {
+  const project = portfolio.projects.find(p => p.id === 'project-paperseason')!;
+  for (const html of [renderToStaticMarkup(<ProjectCard project={project} navigate={() => {}} />), renderToStaticMarkup(<App projectId={project.id} />)]) {
+    for (const href of ['openprojectarchive.github.io/PaperSeason-Web/', 'github.com/OpenProjectArchive/PaperSeason-Web', 'github.com/OpenProjectArchive/PaperSeason-App']) assert.ok(html.includes(`href="https://${href}"`));
+  }
+});
+
 test('every detail page renders the full content and a working return link', () => {
   for (const project of portfolio.projects) {
     const html = renderToStaticMarkup(<App projectId={project.id} />);
@@ -62,6 +70,7 @@ test('project figures are optional and all configured resources exist', () => {
   assert.ok(html.includes('class="project-visual project-visual-image"'));
   assert.ok(html.includes('OpenAI API'));
   for (const p of portfolio.projects) if (p.image) assert.ok(existsSync(`public/${p.image.src}`));
+  for (const p of portfolio.projects) if (p.video) for (const src of [p.video.src, p.video.poster]) assert.ok(existsSync(`public/${src}`));
 });
 
 test('poster cards open a detail page that shows the poster itself', () => {

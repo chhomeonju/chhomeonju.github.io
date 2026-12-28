@@ -930,6 +930,7 @@ section, header, .project-card { scroll-margin-top: var(--section-offset, 100px)
 .project-visual { flex-shrink: 0; width: 260px; height: 285px; border-radius: 6px; background: transparent; display: flex; align-items: center; justify-content: center; }
 .project-visual.project-visual-gallery { height: auto; align-items: stretch; }
 .project-visual img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 4px; }
+.project-visual video { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 4px; }
 .project-visual figcaption { display: none; }
 .project-visual-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; height: auto; overflow: visible; align-items: start; }
 .project-visual-gallery img { width: 100%; height: auto; max-height: none; max-width: none; display: block; background: transparent; border-radius: 3px; mix-blend-mode: normal; aspect-ratio: 4/3; object-fit: cover; }
@@ -939,6 +940,30 @@ section, header, .project-card { scroll-margin-top: var(--section-offset, 100px)
 .project-resources { position: relative; z-index: 1; display: flex; gap: 18px; flex-wrap: wrap; }
 .project-resources a { display: inline-flex; align-items: center; min-height: 34px; font-size: .77rem; }
 .project-resources:empty { display: none; }
+
+/* Card grid for projects, matching the poster cards. */
+.project-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); }
+.project-tile { position: relative; display: flex; flex-direction: column; min-width: 0; background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; scroll-margin-top: var(--section-offset, 100px); transition: border-color .2s, box-shadow .2s; }
+.project-tile:hover { border-color: var(--accent-border); box-shadow: 0 8px 26px rgba(15,23,42,.1); }
+/* Figures are always shown whole, so none looks more zoomed in than the others. */
+.project-tile-visual { aspect-ratio: 16 / 10; padding: 12px; overflow: hidden; background: #fff; border-bottom: 1px solid var(--rule); }
+.project-tile-visual img { display: block; width: 100%; height: 100%; object-fit: contain; transition: transform .35s ease; }
+.project-tile-visual video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .35s ease; }
+.project-tile:hover .project-tile-visual :is(img, video) { transform: scale(1.025); }
+.project-tile-copy { display: flex; flex-direction: column; flex: 1; padding: clamp(14px, 1.6vw, 20px) clamp(14px, 1.7vw, 22px) 12px; }
+.project-tile-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 14px; color: var(--muted); font-size: .75rem; margin-bottom: 6px; }
+.project-tile h3 { font-size: 1.2rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.35; margin-bottom: 3px; }
+.project-tile-link { color: inherit; }
+.project-tile-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.project-tile-link:hover { color: var(--accent); text-decoration: none; }
+.project-tile-link:focus-visible { outline: 0; }
+.project-tile:has(.project-tile-link:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+.project-tile-subtitle { color: var(--accent); font-size: .84rem; font-weight: 600; line-height: 1.55; margin-bottom: 9px; }
+.project-tile-teaser { color: var(--muted); font-size: .85rem; line-height: 1.7; }
+.project-tile-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0 8px; margin-top: auto; padding-top: 10px; min-height: 44px; }
+.project-tile-footer .project-read-more > span { margin-left: 3px; }
+.project-tile-footer .project-resources { gap: 0 11px; }
+@media (max-width: 640px) { .project-tiles { grid-template-columns: minmax(0, 1fr); } }
 
 /* Dates and supporting metadata use one consistent secondary tone. */
 .entries, .timeline { width: 100%; border-collapse: collapse; table-layout: fixed; }
@@ -1084,6 +1109,10 @@ footer p { font-size: .76rem; color: var(--muted); letter-spacing: .01em; }
 
 /* Dark mode toggle button */
 .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex-shrink: 0; border: 1px solid var(--rule); border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; transition: color .15s, border-color .15s, background .15s; }
+.nav-toggles { position: relative; display: flex; gap: 8px; }
+.version-toggle { width: 46px; font-size: .74rem; font-weight: 600; white-space: nowrap; }
+/* Where there is room, sit outside the bar so the theme button keeps its place. */
+@media (min-width: 1360px), (min-width: 681px) and (max-width: 1100px) { .nav-toggles .version-toggle { position: absolute; top: 0; left: calc(100% + 6px); } }
 .theme-toggle:hover { color: var(--ink); border-color: var(--accent); background: var(--accent-soft); }
 
 /* Dark mode token overrides */
@@ -1176,7 +1205,7 @@ footer p { font-size: .76rem; color: var(--muted); letter-spacing: .01em; }
   .mobile-menu > span { font-size: .92rem; font-weight: 700; }
   .mobile-menu-right { display: flex; align-items: center; gap: 8px; }
   .menu-toggle { min-height: 44px; background: white; border: 1px solid var(--rule); border-radius: 3px; color: var(--accent); padding: 5px 13px; font-size: .84rem; cursor: pointer; }
-  .theme-toggle--desktop { display: none; }
+  .nav-toggles { display: none; }
   .site-nav .section-nav { display: none; }
   .site-nav.is-open .section-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; padding: 8px 0 16px; }
   .site-nav .section-nav a { min-height: 44px; font-size: .85rem; }
