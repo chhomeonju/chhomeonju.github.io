@@ -30,7 +30,7 @@ export function PosterPage({ presentation: p }: { presentation: Presentation }) 
       <div className="project-page-meta"><span>{p.venue}</span><span>{p.status} · {p.location}</span></div>
       <h1>{p.title}</h1>
       <p className="poster-page-authors"><Authors>{p.authors}</Authors></p>
-      <div className="detail-resources"><ExternalLink href={poster.pdf}>Poster PDF ↗</ExternalLink>{p.links?.map(link => <ExternalLink key={link.href} href={link.href}>{link.label}</ExternalLink>)}{project && <a href={projectHref(project)}>Related project →</a>}</div>
+      <div className="detail-resources">{p.links?.map(link => <ExternalLink key={link.href} href={link.href}>{link.label}</ExternalLink>)}{project && <a href={projectHref(project)}>Related project →</a>}</div>
     </header>
     <figure className={`poster-page-figure${poster.height > poster.width ? ' is-portrait' : ''}`}>
       <a href={poster.pdf} target="_blank" rel="noopener noreferrer" aria-label="Open the poster PDF at full size"><img src={poster.src} alt={poster.alt} width={poster.width} height={poster.height} /></a>

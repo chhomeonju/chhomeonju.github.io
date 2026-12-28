@@ -231,7 +231,7 @@ export function Presentations() {
           <p className="presentation-venue">{p.venue}</p>
           <p className="presentation-authors"><Authors>{p.authors}</Authors></p>
           {p.poster?.note && <p className="presentation-note">{p.poster.note}</p>}
-          {p.poster && <div className="presentation-footer"><span className="presentation-more" aria-hidden="true">View poster <span>→</span></span><div className="presentation-resources"><ExternalLink href={p.poster.pdf}>PDF ↗</ExternalLink>{p.links?.map(link => <ExternalLink key={link.href} href={link.href}>{link.label}</ExternalLink>)}</div></div>}
+          {p.poster && <div className="presentation-footer"><span className="presentation-more" aria-hidden="true">View poster <span>→</span></span>{p.links && <div className="presentation-resources">{p.links.map(link => <ExternalLink key={link.href} href={link.href}>{link.label}</ExternalLink>)}</div>}</div>}
         </div>
       </article>
     )}</div>

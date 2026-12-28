@@ -1020,7 +1020,7 @@ section, header, .project-card { scroll-margin-top: var(--section-offset, 100px)
 .presentation-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 14px; color: var(--muted); font-size: .75rem; margin-bottom: 8px; }
 .presentation-entry h3 { font-size: 1rem; font-weight: 700; line-height: 1.5; margin-bottom: 10px; }
 .presentation-link { color: inherit; }
-/* The title link covers the card; the PDF and paper links sit above it. */
+/* The title link covers the card; the paper link sits above it. */
 .presentation-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
 .presentation-link:hover { color: var(--accent); text-decoration: none; }
 .presentation-link:focus-visible { outline: 0; }

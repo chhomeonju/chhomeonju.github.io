@@ -74,7 +74,9 @@ test('poster cards open a detail page that shows the poster itself', () => {
     assert.ok(cards.includes(`href="${posterHref(p)}"`));
     const page = renderToStaticMarkup(<App posterSlug={slug} />);
     assert.ok(page.includes(`src="${src}"`));
-    assert.ok(page.includes(`href="${pdf}"`));
+    // The poster itself opens the PDF, so no separate PDF button is shown.
+    assert.equal(page.split(`href="${pdf}"`).length - 1, 1);
+    assert.ok(!cards.includes(pdf));
     assert.ok(page.includes('href="index.html#presentations"'));
   }
 });
