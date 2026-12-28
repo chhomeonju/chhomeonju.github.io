@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import type { MouseEvent, ReactNode } from 'react';
 import { portfolio } from '../data/portfolio';
 import type { Award, Presentation, Project, TimelineEntry } from '../types';
@@ -86,40 +86,29 @@ export function ResearchInterests() {
 }
 
 export function Competencies() {
+/** Lines break between the parts, not inside a hyphenated word or a method name. */
+function KeepWhole({ parts, separator = '' }: { parts: string[]; separator?: string }) {
+  return <>{parts.map((part, i) => <Fragment key={part}><span className="keep-whole">{part}{i < parts.length - 1 && separator}</span>{' '}</Fragment>)}</>;
+}
+
   const projectMap = Object.fromEntries(portfolio.projects.map(p => [p.id, p]));
   return (
     <section id="competencies" className="competencies-section" aria-labelledby="competencies-heading">
       <h2 id="competencies-heading">Research Competencies &amp; Strengths</h2>
-      <div className="cs-spine-wrap">
-        <div className="cs-spine-line" aria-hidden="true" />
-        {portfolio.competencies.map((c, i) => (
-          <div key={c.title} className="cs-item">
-            <div className="cs-dot-col" aria-hidden="true">
-              <span className="cs-num">{String(i + 1).padStart(2, '0')}</span>
-            </div>
+      <div className="cs-list">
+        {portfolio.competencies.map(c => {
+          const projects = (c.projects ?? []).flatMap(id => projectMap[id] ?? []);
+          return <article key={c.title} className="cs-item">
+            <h3 className="cs-title"><KeepWhole parts={c.title.split(' ')} /></h3>
             <div className="cs-body">
-              <h3 className="cs-title">{c.title}</h3>
               <p className="cs-desc">{c.description}</p>
-              <div className="cs-methods">
-                {c.methods.map(m => <span key={m} className="cs-method-tag">{m}</span>)}
-              </div>
-              {c.projects && c.projects.length > 0 && (
-                <div className="cs-projects">
-                  <span className="cs-projects-label">Related projects</span>
-                  {c.projects.map(pid => {
-                    const p = projectMap[pid];
-                    if (!p) return null;
-                    return (
-                      <a key={pid} href={projectHref(p)} className="cs-project-link">
-                        {p.name} <span aria-hidden="true">→</span>
-                      </a>
-                    );
-                  })}
-                </div>
-              )}
+              <dl className="cs-facts">
+                <div><dt>Methods</dt><dd><KeepWhole parts={c.methods} separator=" ·" /></dd></div>
+                {projects.length > 0 && <div><dt>Projects</dt><dd className="cs-projects">{projects.map(p => <a key={p.id} href={projectHref(p)}>{p.name}</a>)}</dd></div>}
+              </dl>
             </div>
-          </div>
-        ))}
+          </article>;
+        })}
       </div>
     </section>
   );
