@@ -174,13 +174,12 @@ export const portfolio: PortfolioData = {
       "projectId": "project-neurodecoder",
       "poster": {
         "slug": "ksee-2023",
-        "src": "/posters/ksee-2023.webp",
-        "thumbnail": "/posters/ksee-2023-thumb.webp",
-        "pdf": "/posters/ksee-2023.pdf",
-        "width": 1989,
+        "src": "/posters/ksee-2023-en.webp",
+        "thumbnail": "/posters/ksee-2023-en-thumb.webp",
+        "pdf": "/posters/ksee-2023-en.pdf",
+        "width": 1974,
         "height": 3000,
-        "alt": "Korean poster on an inner speech brain-machine interface for people with aphasia",
-        "note": "Poster in Korean"
+        "alt": "Poster on an inner speech brain-machine interface for people with aphasia, translated into English"
       }
     }
   ],
