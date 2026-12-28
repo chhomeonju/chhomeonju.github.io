@@ -61,6 +61,9 @@ export function useSectionNavigation() {
     function navigateRequested() { interacted = true; scheduleAlignment(true); }
     function hashChanged() { interacted = true; scheduleAlignment(true); }
     function initialAlignment() { if (!interacted) scheduleAlignment(false); }
+    // Once the visitor scrolls or clicks, a late load event must not move the page.
+    const inputEvents = ['wheel', 'touchmove', 'keydown', 'pointerdown'] as const;
+    function inputReceived() { interacted = true; }
     function scroll() {
       if (scrollFrame) return;
       scrollFrame = requestAnimationFrame(() => { scrollFrame = 0; updateActive(); });
@@ -77,6 +80,7 @@ export function useSectionNavigation() {
     window.addEventListener('popstate', hashChanged);
     window.addEventListener('portfolio:navigate', navigateRequested);
     window.addEventListener('load', initialAlignment);
+    inputEvents.forEach(type => window.addEventListener(type, inputReceived, { passive: true }));
     measure(); updateActive(); initialAlignment();
     document.fonts.ready.then(() => { if (!disposed) initialAlignment(); });
     return () => {
@@ -86,6 +90,7 @@ export function useSectionNavigation() {
       window.removeEventListener('hashchange', hashChanged); window.removeEventListener('popstate', hashChanged);
       window.removeEventListener('portfolio:navigate', navigateRequested);
       window.removeEventListener('load', initialAlignment);
+      inputEvents.forEach(type => window.removeEventListener(type, inputReceived));
     };
   }, []);
 
