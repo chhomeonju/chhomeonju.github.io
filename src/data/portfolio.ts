@@ -183,7 +183,7 @@ export const portfolio: PortfolioData = {
       "category": "EEG-Language Alignment · Multi-task Instruction Tuning",
       "name": "BLPM",
       "subtitle": "Brain Latent Predictive Model",
-      "date": "Apr. 2026 – Present",
+      "date": "Apr. 2026 – Nov. 2026",
       "teaser": "One EEG–language model for seven decoding tasks, using language-guided semantic alignment and instruction-conditioned answer embedding prediction.",
       "tags": [
         "EEG",
@@ -264,7 +264,7 @@ export const portfolio: PortfolioData = {
       "name": "TADA",
       "category": "ECoG-to-text semantic decoding",
       "subtitle": "Multi-Scale Temporal Fusion & Encoding-Guided Re-ranking",
-      "date": "Sep. 2026 – Present",
+      "date": "Sep. 2026 – Dec. 2026",
       "teaser": "Retrieving contextual word representations from ECoG by combining multiple temporal scales with encoding-guided candidate re-ranking.",
       "tags": [
         "ECoG",
@@ -969,7 +969,7 @@ export const portfolio: PortfolioData = {
     {
       "title": "Undergraduate Researcher · Brain-inspired eXpainable Artificial Intelligence (BXAI) Lab",
       "description": "Pukyong National University · Prof. Hoon-Hee Kim",
-      "date": "Mar. 2023 – Jan. 2025",
+      "date": "Mar. 2023 – Feb. 2025",
       "url": "https://sites.google.com/view/brainxai"
     }
   ],
