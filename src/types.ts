@@ -51,3 +51,6 @@ export interface PortfolioData {
   news: NewsItem[];
   competencies: Competency[];
 }
+
+/** The two versions of the homepage that the button in the navigation switches between. */
+export type PageVersion = 1 | 2;

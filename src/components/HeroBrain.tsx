@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { MouseEvent } from 'react';
+import { loadBrainMesh } from './brainMesh';
 
 declare global {
   interface Window { meshes: Array<{ p: string; n: string; i: string }> }
@@ -163,14 +164,7 @@ export function HeroBrain({ onExplore }: { onExplore?: (e: MouseEvent<HTMLAnchor
       (canvas as any)._brainDispose = origDispose;
     }
 
-    if (window.meshes) {
-      init();
-    } else {
-      const script = document.createElement('script');
-      script.src = '/mesh-data.js';
-      script.onload = () => init();
-      document.head.appendChild(script);
-    }
+    loadBrainMesh().then(init).catch(() => { /* the text stands on its own without the illustration */ });
 
     return () => {
       disposed = true;

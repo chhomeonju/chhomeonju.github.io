@@ -201,58 +201,6 @@ void main(){
  gl_FragColor=vec4(mix(base,highlight,activity),1.);
 }`;
 
-// ── Mode 0: EEG signal panel ──────────────────────────────────────────────
-// Amplitudes are in pixels directly; frequencies in cycles/pixel (3-6 cycles per canvas width)
-const EEG_CHS = [
-  { name: 'FC3', color: '#60a5fa', freqs: [{f:.046,a:5.5},{f:.098,a:2.5},{f:.021,a:1.8}] },
-  { name: 'C3', color: '#a78bfa', freqs: [{f:.052,a:6.5},{f:.112,a:2.8},{f:.014,a:2.2}] },
-  { name: 'T7', color: '#34d399', freqs: [{f:.038,a:5.0},{f:.085,a:3.0},{f:.025,a:1.5}] },
-  { name: 'P3', color: '#93c5fd', freqs: [{f:.044,a:4.5},{f:.095,a:2.0},{f:.018,a:1.8}] },
-];
-
-function EEGPanel() {
-  const ref = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    let raf = 0, t = 0;
-    // amplitude values are direct pixel offsets
-    function sig(freqs:{f:number;a:number}[], t:number, x:number) {
-      return freqs.reduce((s,{f,a})=>s+a*Math.sin(2*Math.PI*f*(t+x)), 0);
-    }
-    function draw() {
-      const cv = ref.current; if (!cv) return;
-      const ctx = cv.getContext('2d'); if (!ctx) return;
-      const W = cv.width, H = cv.height;
-      ctx.clearRect(0,0,W,H);
-      const chH = H / EEG_CHS.length;
-      const lw = 20;
-      EEG_CHS.forEach((ch, i) => {
-        const y0 = i*chH + chH/2;
-        ctx.font = 'bold 7px system-ui,sans-serif';
-        ctx.fillStyle = ch.color + 'bb';
-        ctx.fillText(ch.name, 1, y0+2.5);
-        ctx.strokeStyle = 'rgba(148,163,184,.10)';
-        ctx.lineWidth = 0.4;
-        ctx.beginPath(); ctx.moveTo(lw,y0); ctx.lineTo(W,y0); ctx.stroke();
-        ctx.strokeStyle = ch.color;
-        ctx.lineWidth = 1.2;
-        ctx.shadowColor = ch.color; ctx.shadowBlur = 2;
-        ctx.beginPath();
-        for (let px = 0; px < W-lw; px++) {
-          const sy = y0 + sig(ch.freqs, t, px);   // amplitude already in px
-          px===0 ? ctx.moveTo(lw+px, sy) : ctx.lineTo(lw+px, sy);
-        }
-        ctx.stroke();
-        ctx.shadowBlur = 0;
-      });
-      t += 0.4;
-    }
-    function loop() { draw(); raf = requestAnimationFrame(loop); }
-    loop();
-    return () => cancelAnimationFrame(raf);
-  }, []);
-  return <canvas ref={ref} width={88} height={160} className="ri-eeg-canvas" aria-hidden="true" />;
-}
-
 // ── Mode 0: Decoding overlay (converging arrows to readout center) ─────────
 const DECODE_NODES = [
   { x: 30, y: 37 }, // Broca's area
@@ -323,7 +271,7 @@ function BrainNetworkOverlay() {
     {CORTICAL_HUBS.map((n,i)=><g key={i} className="ri-cortical-hub" data-community={n.g} style={{'--community-delay':`${-n.g*.65}s`} as CSSProperties}>
       <circle cx={n.x} cy={n.y} r="5.5" fill={DYNAMICS_COMMUNITIES[n.g].color} opacity=".18"/>
       <circle cx={n.x} cy={n.y} r="2.4" fill={DYNAMICS_COMMUNITIES[n.g].color} stroke="var(--paper)" strokeWidth=".45"/>
-      {n.label&&<g><rect x={n.x-n.label.length*1.22-1.2} y={n.y+3.7} width={n.label.length*2.44+2.4} height="6.2" rx="1.3" className="ri-cortical-label-bg"/><text x={n.x} y={n.y+8.1} textAnchor="middle" className="ri-cortical-label">{n.label}</text></g>}
+      {n.label&&<g><rect x={n.x-n.label.length*1.36-1.4} y={n.y+3.6} width={n.label.length*2.72+2.8} height="6.4" rx="1.6" className="ri-cortical-label-bg"/><text x={n.x} y={n.y+8.1} textAnchor="middle" className="ri-cortical-label">{n.label}</text></g>}
     </g>)}
   </svg>;
 }
@@ -478,57 +426,60 @@ function EncodingStimPanel({ stimIdx, onSelect }: { stimIdx: number; onSelect: (
   );
 }
 
-// ── Mode 0: Decoding column (neural signal → model → task output) ────────
+// ── Mode 0: Decoding (several modalities → one foundation model → a generated answer) ──
+const WAVE_PERIOD = 60;
+/** Two periods of a wave, so that sliding it by one period loops without a jump. */
+const wavePath = (parts: [cycles: number, amplitude: number][]) => Array.from({ length: WAVE_PERIOD * 2 + 1 }, (_, x) =>
+  `${x ? 'L' : 'M'}${x} ${(9 + parts.reduce((y, [cycles, amplitude]) => y + amplitude * Math.sin(2 * Math.PI * cycles * x / WAVE_PERIOD), 0)).toFixed(1)}`).join('');
+const MODALITIES = [
+  { name: 'EEG', color: '#3b82f6', wave: wavePath([[3, 4], [7, 1.8]]) },
+  { name: 'MEG', color: '#8b5cf6', wave: wavePath([[4, 3.2], [9, 2.2]]) },
+  { name: 'ECoG', color: '#10b981', wave: wavePath([[2, 3], [13, 2.6]]) },
+  { name: 'fMRI', color: '#f59e0b' },
+];
+
+// The evidence and answers are illustrative, not model outputs.
 const DEC_TASKS = [
-  { label: 'Emotion Recognition', icon: '🎭', classes: [
-    { label: 'Positive', icon: '😊' }, { label: 'Negative', icon: '☹️' }, { label: 'Neutral', icon: '😐' },
-  ] },
-  { label: 'Motor Imagery', columns: 2, icon: '🖐️', classes: [
-    { label: 'Left hand', icon: '👈' }, { label: 'Right hand', icon: '👉' },
-    { label: 'Both hands', icon: '🙌' }, { label: 'Both feet', icon: '🦶' },
-  ] },
-  { label: 'Imagined Speech', columns: 3, icon: '💬', classes: [
-    { label: 'Call', icon: '📞' }, { label: 'Music', icon: '🎵' }, { label: 'Down', icon: '⬇️' }, { label: 'Up', icon: '⬆️' },
-    { label: 'Thank you', icon: '🙏' }, { label: 'Sorry', icon: '🙇' },
-  ] },
-  { label: 'Mental Disorder Prediction', icon: '🔎', classes: [
-    { label: 'Healthy control', icon: '👤' }, { label: 'Depression', icon: '🌧️' },
-  ] },
+  { label: 'Emotion Recognition', icon: '🎭', evidence: 'Frontal alpha asymmetry', answer: 'The person is feeling positive.' },
+  { label: 'Motor Imagery', icon: '🖐️', evidence: 'Mu suppression over C4', answer: 'Imagining a left-hand movement.' },
+  { label: 'Imagined Speech', icon: '💬', evidence: 'High-gamma in the left temporal lobe', answer: 'The imagined word is “music”.' },
+  { label: 'Mental Disorder Prediction', icon: '🔎', evidence: 'Altered resting-state connectivity', answer: 'Patterns consistent with depression.' },
 ];
 
 const ENCODE_DECODE_STEP_MS = 5000;
-const DECODE_HIGHLIGHT_MS = ENCODE_DECODE_STEP_MS - 200;
 
-function DecodingCol({ taskIdx }: { taskIdx: number }) {
-  return (
-    <div className="ri-dec-col" aria-hidden="true">
-      <div className="ri-dec-dir-label">← decoding</div>
-      <div className="ri-dec-model">
-        <span>Foundation</span>
-        <span>Model</span>
-      </div>
-      <div className="ri-dec-down">→</div>
-      <div className="ri-dec-examples"><span className="ri-dec-examples-label">Tasks</span><ul className="ri-dec-tasks">
-        {DEC_TASKS.map((t, i) => (
-          <li key={t.label} className={`ri-dec-task${i === taskIdx ? ' ri-dec-task--on' : ''}`}>
-            <span className="ri-dec-task-heading"><span className="ri-dec-task-icon">{t.icon}</span><span className="ri-dec-task-label">{t.label}</span></span>
-            <span className="ri-dec-classes" style={{ '--class-step': `${DECODE_HIGHLIGHT_MS / t.classes.length}ms` } as CSSProperties}>
-              {t.classes.map((item, index) => (
-                <Fragment key={item.label}>
-                  {t.columns === 2 && index === 2 && <span className="ri-dec-class-break" />}
-                  {t.columns === 3 && index === 3 && <span className="ri-dec-class-break ri-dec-class-break--wide" />}
-                  {t.columns === 3 && (index === 2 || index === 4) && <span className="ri-dec-class-break ri-dec-class-break--compact" />}
-                  <span className="ri-dec-class" style={{ '--class-index': index } as CSSProperties}>
-                    <span>{item.icon}</span>{item.label}
-                  </span>
-                </Fragment>
-              ))}
-            </span>
-          </li>
-        ))}
-      </ul></div>
+function DecodingFlow({ taskIdx, onSelect }: { taskIdx: number; onSelect: (i: number) => void }) {
+  const task = DEC_TASKS[taskIdx];
+  return <div className="ri-dx">
+    <div className="ri-dx-signals" aria-label="Neural signals: EEG, MEG, ECoG, and fMRI" role="img">
+      <span className="ri-dx-label">Neural signals</span>
+      {MODALITIES.map(m => <div key={m.name} className="ri-dx-signal" style={{ '--signal-color': m.color } as CSSProperties}>
+        <span>{m.name}</span>
+        {m.wave
+          ? <svg viewBox={`0 0 ${WAVE_PERIOD} 18`} preserveAspectRatio="none"><path className="ri-dx-wave" d={m.wave} /></svg>
+          : <svg viewBox="0 0 60 18">{[10, 30, 50].map((x, i) => <g key={x}><ellipse cx={x} cy="9" rx="7" ry="8" /><path d={`M${x} 2v14`} /><circle className="ri-dx-bold" style={{ animationDelay: `${i * -.7}s` }} cx={x + [-3, 3, -2][i]} cy={[7, 10, 12][i]} r="2.6" /></g>)}</svg>}
+      </div>)}
     </div>
-  );
+    <span className="ri-dx-arrow" aria-hidden="true">→</span>
+    <div className="ri-dx-model">
+      <p className="ri-dx-model-name">Multimodal<br />Foundation Model</p>
+      <ol key={taskIdx} className="ri-dx-stages">
+        <li><span className="ri-dx-tokens" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <i key={i} style={{ background: MODALITIES[(i * 7 + Math.floor(i / 4)) % 4].color }} />)}</span>Shared latent space</li>
+        <li><span className="ri-dx-chain" aria-hidden="true"><i /><i /><i /></span>Reasoning</li>
+        <li><span className="ri-dx-lines" aria-hidden="true"><i /><i /></span>Generation</li>
+      </ol>
+    </div>
+    <span className="ri-dx-arrow" aria-hidden="true">→</span>
+    <div className="ri-dx-out">
+      <span className="ri-dx-label">Decoded output</span>
+      <div key={taskIdx} className="ri-dx-card">
+        <p className="ri-dx-task"><span aria-hidden="true">{task.icon}</span>{task.label}</p>
+        <p className="ri-dx-evidence"><b>Reasoning</b><span>{task.evidence}</span></p>
+        <p className="ri-dx-answer"><b>Answer</b>{task.answer.split(' ').map((word, i) => <Fragment key={i}><span style={{ '--word': i } as CSSProperties}>{word}</span>{' '}</Fragment>)}</p>
+      </div>
+      <div className="ri-dx-tasks" role="group" aria-label="Decoding task">{DEC_TASKS.map((t, i) => <button type="button" key={t.label} aria-label={t.label} title={t.label} aria-pressed={i === taskIdx} onClick={() => onSelect(i)}>{t.icon}</button>)}</div>
+    </div>
+  </div>;
 }
 
 // ── Mode 2: TMS coil overlay on the brain ─────────────────────────────────
@@ -580,22 +531,24 @@ function NeuromodBeforeAfter() {
       // Fast left-to-right acquisition, followed by a short hold before the next sweep.
       const cycle=(stamp-start)%3500;
       [baseline,modulated].forEach((ref,row)=>{
-        const ctx=ref.current?.getContext('2d');if(!ctx)return;
+        const canvas=ref.current,ctx=canvas?.getContext('2d');if(!canvas||!ctx)return;
+        const dpr=Math.min(devicePixelRatio||1,2),width=canvas.clientWidth,height=canvas.clientHeight,middle=height/2;
+        if(canvas.width!==Math.round(width*dpr)||canvas.height!==Math.round(height*dpr)){canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);}
         const color=row?'#e7627b':'#94a3b8';
         const progress=reduced?1:Math.max(0,Math.min(1,(cycle-(row?1450:0))/1200));
-        ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,180,50);
-        ctx.strokeStyle='rgba(148,163,184,.15)';ctx.lineWidth=.6;
-        ctx.beginPath();ctx.moveTo(0,25);ctx.lineTo(180,25);ctx.stroke();
-        ctx.strokeStyle=color;ctx.lineWidth=1.6;ctx.lineJoin='round';ctx.beginPath();
-        let y=25;
-        const end=Math.floor(progress*180);
-        for(let i=0;i<=end;i++){
-          const envelope=row?9+3*Math.sin(i*.035):4;
-          y=25+Math.sin(i*(row?.23:.16))*envelope+Math.sin(i*.47)*(row?3:1.5);
-          i?ctx.lineTo(i,y):ctx.moveTo(i,y);
-        }
-        ctx.stroke();
-        if(progress>0 && progress<1){ctx.fillStyle=color;ctx.beginPath();ctx.arc(end,y,2,0,Math.PI*2);ctx.fill();}
+        const at=(x:number)=>middle+Math.sin(x*(row?.17:.12))*(row?8+3*Math.sin(x*.026):3.5)+Math.sin(x*.35)*(row?2.6:1.3);
+        const trace=(end:number,alpha:number)=>{
+          ctx.globalAlpha=alpha;ctx.beginPath();
+          for(let x=0;x<=end;x++)x?ctx.lineTo(x,at(x)):ctx.moveTo(x,at(x));
+          ctx.stroke();
+        };
+        ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);
+        ctx.strokeStyle=ctx.fillStyle=color;ctx.lineWidth=1.6;ctx.lineJoin='round';
+        // The whole trace stays faintly visible, so a row is never empty between sweeps.
+        trace(width,.22);
+        const end=Math.floor(progress*width);
+        trace(end,1);
+        if(progress>0 && progress<1){ctx.beginPath();ctx.arc(end,at(end),2.4,0,Math.PI*2);ctx.fill();}
       });
       if(!reduced)raf=requestAnimationFrame(draw);
     }
@@ -603,16 +556,16 @@ function NeuromodBeforeAfter() {
   },[]);
   return <div className="ri-nm-response" aria-hidden="true">
     <div className="ri-nm-response-title">Neural response <span>Illustrative</span></div>
-    <div className="ri-nm-trace-row"><span>Baseline</span><canvas ref={baseline} width={360} height={100}/></div>
-    <div className="ri-nm-trace-row"><span>Modulated</span><canvas ref={modulated} width={360} height={100}/></div>
+    <div className="ri-nm-trace-row"><span>Baseline</span><canvas ref={baseline}/></div>
+    <div className="ri-nm-trace-row"><span>Modulated</span><canvas ref={modulated}/></div>
   </div>;
 }
 
 function NeuralInputGlyph() {
   return <svg viewBox="0 0 150 62" className="ri-modalities-glyph" aria-hidden="true">
-    {['EEG','MEG','ECoG'].map((label,i)=><g key={label}>
-      <text x="0" y={12+i*18} className="ri-modality-name">{label}</text>
-      <path className="ri-modality-wave" d={`M24 ${10+i*18} l5 0 3 -4 4 8 4 -12 4 9 6 -3 5 2 5 -4 5 5 5 -3 6 1`} style={{animationDelay:`${i*-.5}s`,stroke:['#548dd6','#9c78d1','#20a99b'][i]}}/>
+    {MODALITIES.slice(0,3).map(({name,color,wave},i)=><g key={name}>
+      <text x="0" y={13+i*18} className="ri-modality-name">{name}</text>
+      <svg x="25" y={1+i*18} width="60" height="18" viewBox={`0 0 ${WAVE_PERIOD} 18`}><path className="ri-dx-wave" d={wave} style={{stroke:color}}/></svg>
     </g>)}
     <g transform="translate(94 2)">
       <path className="ri-volume-outline" d="M24 2 C9 0 0 13 1 28 C2 45 11 49 22 46 L24 7 L26 46 C40 48 49 38 48 24 C48 10 39 1 26 2 Z"/>
@@ -716,22 +669,10 @@ function CompModelPanel() {
     </div>
     <div className="ri-model-flow" aria-hidden="true"><span/></div>
     <div className="ri-model-latent" key={`latent-${run}`}><span>Shared latent space</span><div>{Array.from({length:16},(_,i)=><i key={i} style={{'--latent-i':i,background:`hsl(${220+i*5} 65% ${45+(i*13)%30}%)`} as CSSProperties}/>)}</div></div>
-    <svg className="ri-model-branches" viewBox="0 0 300 28"><path d="M150 0 V12 M50 28 V12 H250 V28 M150 12 V28"/></svg>
+    <svg className="ri-model-branches" viewBox="0 0 300 28" preserveAspectRatio="none"><path d="M150 0 V12 M50 28 V12 H250 V28 M150 12 V28"/></svg>
     <div className="ri-model-outputs">{outputs.map((label,i)=><button key={label} type="button" aria-pressed={task===i} className={task===i?'is-selected':''} onClick={()=>selectTask(i)}><OutputGlyph kind={i}/><span>{label}</span></button>)}</div>
     <p className="ri-model-task-detail" key={`detail-${run}`}>{detail[task]}</p>
   </div>;
-}
-
-// ── Mode 0: Neural signal panel for decoding phase ────────────────────────
-function NeuralDecodePanel() {
-  return (
-    <div className="ri-enc-col" aria-hidden="true">
-      <div className="ri-enc-dir-label">← decoding</div>
-      <span className="ri-signal-label">Neural Signal</span>
-      <EEGPanel />
-      <span className="ri-paradigm-hint">neural readout</span>
-    </div>
-  );
 }
 
 // ── Main component ─────────────────────────────────────────────────────────
@@ -983,14 +924,7 @@ export function ResearchInterestsBrain() {
 
           {active === 1 && <NetworkLegend {...networkInteraction} />}
 
-          {/* Decoding runs left to right in the lower row. */}
-          {active === 0 && (
-            <div className="ri-mode0-dec-row">
-              <NeuralDecodePanel />
-              <span className="ri-dec-down" aria-hidden="true">→</span>
-              <DecodingCol taskIdx={decTaskIdx} />
-            </div>
-          )}
+          {active === 0 && <DecodingFlow taskIdx={decTaskIdx} onSelect={i=>{decTaskIdxRef.current=i;setDecTaskIdx(i);}} />}
           {active === 2 && <NeuromodBeforeAfter />}
           {active === 3 && <CompModelPanel />}
         </div>
@@ -1014,7 +948,7 @@ export function ResearchInterestsBrain() {
             setPaused(next);
           }}
         >
-          {paused ? '▶' : '⏸'}
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d={paused ? 'M3.5 2 L10 6 L3.5 10 Z' : 'M3 2h2v8H3z M7 2h2v8H7z'} /></svg>
         </button>
         {INTERESTS.map((item, i) => (
           <button

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { portfolio } from '../data/portfolio';
 import { ProjectCard, ProjectTile } from './Content';
 import type { Navigate } from './Content';
-import type { Project } from '../types';
+import type { PageVersion, Project } from '../types';
 
 const tagOrder = [
   'EEG', 'fMRI', 'ECoG',
@@ -11,25 +11,23 @@ const tagOrder = [
   'Echo State Network', 'GAN', 'NLP', 'BERT', 'KoBART', 'Imitation learning', 'Robotics', 'Web', 'Mobile',
 ];
 
-export type ProjectView = 'cards' | 'list';
-
 type ProjectType = NonNullable<Project['type']>;
 const projectTypes: ProjectType[] = ['Research', 'Development'];
 
-export function ProjectsSection({ navigate, view }: { navigate: Navigate; view: ProjectView }) {
+export function ProjectsSection({ navigate, version }: { navigate: Navigate; version: PageVersion }) {
   const [activeType, setActiveType] = useState<ProjectType | null>('Research');
   const [active, setActive] = useState<string | null>(null);
 
-  // The list starts with every project, the cards with research. Coming back from a
-  // detail page, the cards show the type that contains that project.
+  // Version 1 shows cards and starts with every project, version 2 a list that starts with research. Coming back from a
+  // detail page, version 2 shows the type that contains that project.
   useEffect(() => {
     const id = window.location.hash.slice(1);
     const type = portfolio.projects.find(p => p.id === id)?.type;
-    setActiveType(view === 'list' ? null : type ?? 'Research');
+    setActiveType(version === 1 ? null : type ?? 'Research');
     setActive(null);
-    if (!type || (view === 'cards' && type === 'Research')) return;
+    if (!type || (version === 2 && type === 'Research')) return;
     requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })));
-  }, [view]);
+  }, [version]);
 
   const typeFiltered = activeType
     ? portfolio.projects.filter(p => p.type === activeType)
@@ -86,10 +84,10 @@ export function ProjectsSection({ navigate, view }: { navigate: Navigate; view: 
           >{tag}</button>
         ))}
       </div>
-      <div className={view === 'list' ? 'project-grid' : 'project-tiles'}>
-        {filtered.map(project => view === 'list'
-          ? <ProjectCard key={project.id} project={project} navigate={navigate} />
-          : <ProjectTile key={project.id} project={project} navigate={navigate} />)}
+      <div className={version === 1 ? 'project-tiles' : 'project-grid'}>
+        {filtered.map(project => version === 1
+          ? <ProjectTile key={project.id} project={project} navigate={navigate} />
+          : <ProjectCard key={project.id} project={project} navigate={navigate} />)}
       </div>
     </section>
   );

@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import { About, Activities, Awards, Competencies, GitHubCard, Patents, Presentations, ProjectCard, Publications, ResearchInterests, Timeline, TechnicalSkills } from './components/Content';
 import { ResearchTimeline } from './components/ResearchTimeline';
 import { HeroBrain } from './components/HeroBrain';
+import { HeroPoints } from './components/HeroPoints';
 import { FloatingTOC } from './components/FloatingTOC';
 import { ProjectsSection } from './components/ProjectsSection';
-import type { ProjectView } from './components/ProjectsSection';
+import type { PageVersion } from './types';
 import { CustomCursor } from './components/CustomCursor';
 import { News } from './components/News';
 import { ProjectPage } from './components/ProjectPage';
@@ -24,21 +25,30 @@ function HomePage() {
   const navigation = useSectionNavigation();
 
   const [dark, setDark] = useState(false);
-  const [projectView, setProjectView] = useState<ProjectView>('cards');
+  const [version, setVersion] = useState<PageVersion>(2);
 
   useEffect(() => {
-    try { if (localStorage.getItem('project-view') === 'list') setProjectView('list'); } catch { /* ignore */ }
+    try { if (localStorage.getItem('page-version') === '1') setVersion(1); } catch { /* ignore */ }
   }, []);
 
-  // The view only changes the projects, so bring them on screen when it is switched.
-  const toggleProjectView = () => {
-    const next = projectView === 'cards' ? 'list' : 'cards';
-    setProjectView(next);
-    try { localStorage.setItem('project-view', next); } catch { /* ignore */ }
+  // The versions differ in the landing screen, the competencies, and the projects. Stay at the
+  // one being looked at, and otherwise bring the projects on screen.
+  const showVersion = (next: PageVersion) => {
+    if (next === version) return;
+    const inView = (id: string) => {
+      const box = document.getElementById(id)?.getBoundingClientRect();
+      return !!box && box.top < window.innerHeight * .6 && box.bottom > window.innerHeight * .3;
+    };
+    const target = window.scrollY < window.innerHeight * .5 ? null : inView('competencies') ? 'competencies' : 'projects';
+    setVersion(next);
+    try { localStorage.setItem('page-version', String(next)); } catch { /* ignore */ }
     navigation.setMenuOpen(false);
     // Drop the project a detail page linked back to, or the new view would scroll to it.
     if (window.location.hash) window.history.replaceState(null, '', window.location.pathname + window.location.search);
-    requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById('projects')?.scrollIntoView({ behavior: 'instant' })));
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (target) document.getElementById(target)?.scrollIntoView({ behavior: 'instant' });
+      else window.scrollTo({ top: 0, behavior: 'instant' });
+    }));
   };
 
   useEffect(() => {
@@ -50,7 +60,7 @@ function HomePage() {
   }, []);
 
   useEffect(() => {
-    const targets = document.querySelectorAll<HTMLElement>('section:not(.hero-brain), .mj-paper, .project-card, .research-interest');
+    const targets = document.querySelectorAll<HTMLElement>('section:not(.hero-brain):not(.hero-points), .mj-paper, .project-card, .research-interest');
     const obs = new IntersectionObserver(
       entries => entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -83,9 +93,11 @@ function HomePage() {
     });
   };
 
-  // Version 1 is the project list, version 2 the project cards. The button shows the current one.
-  const [version, otherVersion] = projectView === 'cards' ? ['Ver 2', 'Ver 1'] : ['Ver 1', 'Ver 2'];
-  const versionToggle = <button type="button" className="theme-toggle version-toggle" onClick={toggleProjectView} aria-label={`${version}, switch projects to ${otherVersion}`} title={`Switch projects to ${otherVersion}`}>{version}</button>;
+  // Version 1 opens with the brain and lists every project, version 2 with the point cloud and
+  // research projects.
+  const versionToggle = <div className="version-toggle" role="group" aria-label="Page version">
+    {([1, 2] as const).map(v => <button key={v} type="button" aria-pressed={v === version} onClick={() => showVersion(v)}>Ver {v}</button>)}
+  </div>;
 
   return <><CustomCursor /><main className="homepage" ref={navigation.mainRef}>
     <a className="skip-link" href="#about">Skip to content</a>
@@ -108,20 +120,22 @@ function HomePage() {
       <div className="nav-toggles"><button className="theme-toggle" onClick={toggleDark} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}>{dark ? <Sun size={15} /> : <Moon size={15} />}</button>{versionToggle}</div>
     </div>
 
-    <HeroBrain onExplore={event => navigation.navigate(event, 'about')} />
+    {version === 2
+      ? <HeroPoints onExplore={event => navigation.navigate(event, 'about')} />
+      : <HeroBrain onExplore={event => navigation.navigate(event, 'about')} />}
     <FloatingTOC />
     <div className="about-area">
       <About />
       <ResearchInterests />
       <ResearchTimeline />
-      <Competencies />
+      <Competencies version={version} />
       <News />
       <Timeline id="experience" title="Research Experience" entries={portfolio.experience} supervisor />
       <Timeline id="education" title="Education" entries={portfolio.education} />
       <TechnicalSkills />
     </div>
     <Publications /><Presentations />
-    <ProjectsSection navigate={navigation.navigate} view={projectView} />
+    <ProjectsSection navigate={navigation.navigate} version={version} />
     <Awards /><Patents /><Activities />
     <footer><p>Copyright ©Myeongju Cho · 2026</p></footer>
   </main></>;

@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import App from '../src/App';
+import { ProjectsSection } from '../src/components/ProjectsSection';
 import { portfolio } from '../src/data/portfolio';
-import { Awards, posterHref, Presentations, ProjectCard, Publications, projectHref } from '../src/components/Content';
+import { Awards, Competencies, posterHref, Presentations, ProjectCard, Publications, projectHref } from '../src/components/Content';
 
 test('all existing sections and project permalinks are present in initial HTML', () => {
   const html = renderToStaticMarkup(<App />);
@@ -120,4 +121,25 @@ test('study dates match the owner clarification and the patent remains an applic
   ]) assert.equal(portfolio.activities.find(activity => activity.title === title)?.date, date);
   assert.equal(portfolio.patents.length, 1);
   assert.match(portfolio.patents[0].status, /application · Filed/i);
+});
+
+test('version 2 opens with the point-cloud landing screen and lists the competencies one per row', () => {
+  const html = renderToStaticMarkup(<App />);
+  assert.ok(html.includes('class="hero-points"'));
+  assert.ok(!html.includes('class="hero-brain"'));
+  const row = renderToStaticMarkup(<Competencies version={2} />), grid = renderToStaticMarkup(<Competencies version={1} />);
+  assert.equal((row.match(/class="cs-row"/g) ?? []).length, portfolio.competencies.length);
+  assert.equal((grid.match(/class="cs-item"/g) ?? []).length, portfolio.competencies.length);
+});
+
+test('projects are cards in version 1 and a list in version 2', () => {
+  const [cards, list] = ([1, 2] as const).map(version => renderToStaticMarkup(<ProjectsSection navigate={() => {}} version={version} />));
+  assert.ok(cards.includes('class="project-tiles"') && !cards.includes('class="project-grid"'));
+  assert.ok(list.includes('class="project-grid"') && !list.includes('class="project-tiles"'));
+});
+
+test('the version switch names both versions and marks the current one', () => {
+  const html = renderToStaticMarkup(<App />);
+  assert.ok(html.includes('aria-pressed="false">Ver 1</button>') || html.includes('aria-pressed="false">Ver <!-- -->1</button>'));
+  assert.match(html, /aria-pressed="true">Ver (<!-- -->)?2<\/button>/);
 });
