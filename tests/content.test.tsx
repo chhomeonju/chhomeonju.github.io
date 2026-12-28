@@ -79,6 +79,12 @@ test('poster cards open a detail page that shows the poster itself', () => {
   }
 });
 
+test('university names link to their official sites', () => {
+  const html = renderToStaticMarkup(<App />);
+  for (const [name, url] of [['Korea University', 'https://www.korea.ac.kr/sites/ko/index.do'], ['Pukyong National University', 'https://www.pknu.ac.kr/main']])
+    assert.ok(html.includes(`<h3><a href="${url}" class="university-link" target="_blank" rel="noopener noreferrer">${name}</a></h3>`));
+});
+
 test('all conference entries are posters and repository-specific stacks stay distinct', () => {
   for (const p of portfolio.presentations) assert.match(p.status, /^Poster · /);
   assert.ok(portfolio.projects.find(p => p.id === 'project-tada')!.stack.includes('PyTorch'));

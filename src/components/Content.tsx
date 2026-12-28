@@ -17,6 +17,17 @@ export function ExternalLink({ href, children, className }: { href: string; chil
   return <a href={href} className={className} target="_blank" rel="noopener noreferrer">{children}</a>;
 }
 
+const universityUrls: Record<string, string> = {
+  'Korea University': 'https://www.korea.ac.kr/sites/ko/index.do',
+  'Pukyong National University': 'https://www.pknu.ac.kr/main',
+};
+
+/** Links university names while keeping them looking like the text around them. */
+export function UniversityLinks({ children }: { children: string }) {
+  return <>{children.split(/(Korea University|Pukyong National University)/).map((text, index) =>
+    universityUrls[text] ? <ExternalLink key={index} href={universityUrls[text]} className="university-link">{text}</ExternalLink> : text)}</>;
+}
+
 export function ResearchTrajectory() {
   return (
     <section aria-labelledby="research-trajectory-heading">
@@ -49,10 +60,10 @@ export function About() {
         <div className="bio">
           <h1 className="name">Myeongju Cho</h1>
           <p className="intro-role">
-            <span className="researcher-position">M.S. Researcher @ Korea University</span>
+            <span className="researcher-position"><UniversityLinks>M.S. Researcher @ Korea University</UniversityLinks></span>
             <span className="research-vision">Understanding Human Cognition &amp; Behavior<br />Through Neuroimaging and AI</span>
           </p>
-          <p>I am a master's student in Brain and Cognitive Engineering at Korea University, working in the <ExternalLink href="http://pr.korea.ac.kr/">Pattern Recognition and Machine Learning (PRML) Lab</ExternalLink>, supervised by Prof. Seong-Whan Lee.</p>
+          <p>I am a master's student in Brain and Cognitive Engineering at <UniversityLinks>Korea University</UniversityLinks>, working in the <ExternalLink href="http://pr.korea.ac.kr/">Pattern Recognition and Machine Learning (PRML) Lab</ExternalLink>, supervised by Prof. Seong-Whan Lee.</p>
           <p>My primary research interest lies in <strong>elucidating and modeling the neural mechanisms underlying human cognition and behavior</strong> through neural data analysis and computational modeling. To this end, I have investigated how information is represented in neural activity using neuroimaging and neurophysiological modalities, including <strong>EEG, ECoG, and fMRI</strong>, with a particular focus on <strong>neural decoding, representation learning, and brain–language modeling</strong>.</p>
           <p>Moving forward, I aim to leverage <strong>advanced AI modeling approaches, including multimodal foundation models and generative models</strong>, to pursue research on <strong>brain encoding and brain network dynamics</strong>, seeking to better understand how neural activity gives rise to human cognition and behavior.</p>
         </div>
@@ -270,7 +281,7 @@ export function Activities() {
               </div>
               {subtitle && <div className="act-alt-sub">{subtitle}</div>}
               <div className="act-alt-role">{a.role}</div>
-              {a.description && <p className="act-alt-desc">{a.description}</p>}
+              {a.description && <p className="act-alt-desc"><UniversityLinks>{a.description}</UniversityLinks></p>}
               {a.url && <div>
                 <ExternalLink href={a.url} className="act-alt-link">
                   Website ↗<span className="sr-only"> for {badge}</span>
@@ -345,7 +356,7 @@ export function Awards() {
             <span className="award-date">{award.date}</span>
             <div className="award-body">
               <p className="award-title">{award.title}</p>
-              <p className="award-org">{award.organization}</p>
+              <p className="award-org"><UniversityLinks>{award.organization}</UniversityLinks></p>
               {award.detail && <p className="award-detail">{award.detail}</p>}
             </div>
           </li>
@@ -359,9 +370,9 @@ export function Timeline({ id, title, entries, supervisor }: { id: string; title
   return <section id={id}><h2>{title}</h2><table className="timeline"><tbody>{entries.map(entry => {
     const parts = supervisor ? entry.description.split(' · ') : null;
     return <tr key={entry.title}><td>
-      <h3>{entry.url ? (() => { const s = entry.title.lastIndexOf(' · '); return s >= 0 ? <>{entry.title.slice(0, s)} · <a href={entry.url} target="_blank" rel="noopener noreferrer" className="timeline-lab-link">{entry.title.slice(s + 3)}</a></> : <a href={entry.url} target="_blank" rel="noopener noreferrer" className="timeline-lab-link">{entry.title}</a>; })() : entry.title}</h3>
+      <h3>{entry.url ? (() => { const s = entry.title.lastIndexOf(' · '); return s >= 0 ? <>{entry.title.slice(0, s)} · <a href={entry.url} target="_blank" rel="noopener noreferrer" className="timeline-lab-link">{entry.title.slice(s + 3)}</a></> : <a href={entry.url} target="_blank" rel="noopener noreferrer" className="timeline-lab-link">{entry.title}</a>; })() : <UniversityLinks>{entry.title}</UniversityLinks>}</h3>
       {parts && parts.length > 1
-        ? <><p>{parts[0]}</p><p className="timeline-supervisor"><span>Supervisor:</span> {parts.slice(1).join(' · ')}</p></>
+        ? <><p><UniversityLinks>{parts[0]}</UniversityLinks></p><p className="timeline-supervisor"><span>Supervisor:</span> {parts.slice(1).join(' · ')}</p></>
         : <p>{entry.description}</p>}
     </td><td><div className="timeline-meta">{entry.date}{entry.location && <span className="timeline-location">{entry.location}</span>}</div></td></tr>;
   })}</tbody></table></section>;

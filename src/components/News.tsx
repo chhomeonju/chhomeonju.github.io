@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { portfolio } from '../data/portfolio';
+import { UniversityLinks } from './Content';
 
 const CATEGORIES = ['All', 'Paper', 'Award', 'Career', 'Education', 'Activity'] as const;
 
@@ -50,7 +51,7 @@ export function News() {
             </div>
             <div className="news-body">
               <p className="news-title">{item.title}</p>
-              {item.detail && <p className="news-detail">{item.detail}</p>}
+              {item.detail && <p className="news-detail"><UniversityLinks>{item.detail}</UniversityLinks></p>}
             </div>
           </div>
         ))}
