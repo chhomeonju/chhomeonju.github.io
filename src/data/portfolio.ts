@@ -141,7 +141,7 @@ export const portfolio: PortfolioData = {
     {
       "status": "Poster · Nov. 2023",
       "title": "Decoding electroencephalographic signals for inner speech words in brain-computer interface using echo state networks",
-      "authors": "D.-H. Lim, M.-J. Cho, H. Park, Y. Cho, S.-H. Ko, and H.-H. Kim",
+      "authors": "D.-H. Lim, H. Park, M.-J. Cho, S.-H. Ko, Y. Cho, J. Kwon, and H.-H. Kim",
       "venue": "Society for Neuroscience (SfN 2023)",
       "location": "Washington, D.C., USA",
       "label": "SfN 2023",
@@ -171,8 +171,8 @@ export const portfolio: PortfolioData = {
         "pdf": "/posters/ksee-2023.pdf",
         "width": 1989,
         "height": 3000,
-        "alt": "Korean poster on an inner speech brain-machine interface for people with aphasia, from the 2023 EWX-Corps final presentation",
-        "note": "Poster shown: 2023 EWX-Corps final presentation (Korean)"
+        "alt": "Korean poster on an inner speech brain-machine interface for people with aphasia",
+        "note": "Poster in Korean"
       }
     }
   ],
