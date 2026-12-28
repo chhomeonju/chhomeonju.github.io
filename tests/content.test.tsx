@@ -11,17 +11,18 @@ test('all existing sections and project permalinks are present in initial HTML',
   const html = renderToStaticMarkup(<App />);
   for (const id of ['about', 'publications', 'patents', 'presentations', 'projects', 'activities', 'awards', 'education', 'experience']) assert.ok(html.includes(`id="${id}"`));
   for (const project of portfolio.projects.filter(p => p.type === 'Research')) assert.ok(html.includes(`id="${project.id}"`));
-  assert.equal(portfolio.publications.length, 3);
+  assert.equal(portfolio.publications.length, 4);
   assert.equal(portfolio.presentations.length, 3);
   assert.equal(portfolio.projects.length, 15);
   for (const label of ['Research', 'Development']) assert.ok(html.includes(`>${label} <span class="projects-type-count">`));
   assert.ok(html.includes('Copyright ©Myeongju Cho'));
 });
 
-test('publication figures resolve locally and all three papers have images', () => {
+test('publication figures resolve locally and only the paper in preparation has no image', () => {
   const html = renderToStaticMarkup(<Publications />);
   assert.equal((html.match(/<img /g) ?? []).length, 3);
-  assert.ok(!html.includes('class="mj-paper mj-without-image"'));
+  assert.equal((html.match(/Coming soon/g) ?? []).length, 1);
+  assert.deepEqual(portfolio.publications.filter(p => !p.image).map(p => p.venue), ['To be submitted · 49th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC), 2027']);
   for (const publication of portfolio.publications) if (publication.image) assert.ok(existsSync(`public/${publication.image}`));
   assert.ok(html.includes('IEEE BCI 2027'));
   assert.ok(html.includes('IEEE CW 2024'));

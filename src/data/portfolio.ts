@@ -66,6 +66,14 @@ export const portfolio: PortfolioData = {
   ],
   "publications": [
     {
+      "title": "Network Dynamics-Aware Individualized Neural Response Prediction Using Multimodal Brain\u00a0Foundation\u00a0Models",
+      "authors": "M.-J. Cho, S.-H. Lee, and S.-W. Lee†",
+      "venue": "To be submitted · 49th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC), 2027",
+      "image": null,
+      "imageAlt": null,
+      "links": []
+    },
+    {
       "title": "Multi-Scale Temporal Fusion Network with Encoding-Guided Reciprocal Re-ranking for ECoG-to-Text Semantic Decoding",
       "authors": "M.-J. Cho, S.-H. Lee, and S.-W. Lee†",
       "venue": "IEEE BCI 2027 · Accepted",

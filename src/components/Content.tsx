@@ -216,7 +216,8 @@ export function Publications() {
   return <section id="publications"><h2>Publications</h2>
     <p className="contribution">* Equal contribution · † Corresponding author</p>
     <div className="publication-list">{portfolio.publications.map(p =>
-      <article className={`mj-paper${p.image ? '' : ' mj-without-image'}`} key={p.title}>
+      <article className="mj-paper" key={p.title}>
+        {!p.image && <div className="mj-figure mj-figure-soon">Coming soon</div>}
         {p.image && <figure className="mj-figure"><div className="mj-real-figure"><img
           src={p.image} alt={p.imageAlt ?? p.title}
           width={p.image.includes('continuous-latent') ? 1482 : 945}
