@@ -1,6 +1,6 @@
 # Academic homepage
 
-React and TypeScript website built with Vite and published at https://chhomeonju.github.io/.
+React and TypeScript website built with Vite and deployed using GitHub Pages.
 The build generates full HTML before React hydrates it, keeping academic content readable
 by search engines and when JavaScript is unavailable.
 
