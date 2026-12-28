@@ -36,6 +36,8 @@ function HomePage() {
     setProjectView(next);
     try { localStorage.setItem('project-view', next); } catch { /* ignore */ }
     navigation.setMenuOpen(false);
+    // Drop the project a detail page linked back to, or the new view would scroll to it.
+    if (window.location.hash) window.history.replaceState(null, '', window.location.pathname + window.location.search);
     requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById('projects')?.scrollIntoView({ behavior: 'instant' })));
   };
 

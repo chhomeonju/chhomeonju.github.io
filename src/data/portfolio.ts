@@ -704,7 +704,8 @@ export const portfolio: PortfolioData = {
       "code": "https://github.com/OpenProjectArchive/PaperSeason-Web",
       "relatedPublication": null,
       "stack": ["JavaScript", "HTML", "CSS", "GitHub Actions", "TypeScript", "React Native", "Expo"],
-      "image": { "src": "/images/dev-projects/paperseason.jpg", "alt": "PaperSeason — conference schedule board showing upcoming AI/ML conference deadlines in English", "caption": "PaperSeason · Schedule board (English)" }
+      "image": { "src": "/images/dev-projects/paperseason.jpg", "alt": "PaperSeason — conference schedule board showing upcoming AI/ML conference deadlines in English", "caption": "PaperSeason · Schedule board (English)" },
+      "video": { "src": "/images/dev-projects/paperseason.mp4", "poster": "/images/dev-projects/paperseason-poster.webp", "label": "Tour of PaperSeason: schedule board, venue finder, calendar, and 90-day timeline", "caption": "Schedule board, venue finder, calendar, and 90-day timeline", "wide": true }
     },
     {
       "id": "project-paperly",
@@ -739,7 +740,8 @@ export const portfolio: PortfolioData = {
       "code": "https://github.com/OpenProjectArchive/Paperly",
       "relatedPublication": null,
       "stack": ["Python", "JavaScript", "HTML", "CSS", "GitHub Actions"],
-      "image": { "src": "/images/dev-projects/paperly.jpg", "alt": "Paperly — conference paper archive showing search filters and paper list", "caption": "Paperly · Conference archive" }
+      "image": { "src": "/images/dev-projects/paperly.jpg", "alt": "Paperly — conference paper archive showing search filters and paper list", "caption": "Paperly · Conference archive" },
+      "video": { "src": "/images/dev-projects/paperly.mp4", "poster": "/images/dev-projects/paperly-poster.webp", "label": "Tour of Paperly: searching the conference archive for EEG papers, then browsing by conference", "caption": "Searching the archive for EEG papers and browsing by conference", "wide": true }
     },
     {
       "id": "project-academic-portfolio",
@@ -774,7 +776,8 @@ export const portfolio: PortfolioData = {
       "code": "https://github.com/OpenProjectArchive/Academic-Portfolio",
       "relatedPublication": null,
       "stack": ["TypeScript", "React", "Vite", "CSS", "GitHub Actions"],
-      "image": { "src": "/images/dev-projects/academic-portfolio.webp", "alt": "Academic Portfolio template — publications section with sample papers, resource buttons, and an abstract toggle", "caption": "Academic Portfolio · Publications section with sample content" }
+      "image": { "src": "/images/dev-projects/academic-portfolio.webp", "alt": "Academic Portfolio template — publications section with sample papers, resource buttons, and an abstract toggle", "caption": "Academic Portfolio · Publications section with sample content" },
+      "video": { "src": "/images/dev-projects/academic-portfolio.mp4", "poster": "/images/dev-projects/academic-portfolio-poster.webp", "label": "Tour of the Academic Portfolio template: landing page, about, a paper with its abstract opened, projects, and the dark theme", "caption": "Tour of the template with its sample content", "wide": true }
     },
     {
       "id": "project-robot-arm",

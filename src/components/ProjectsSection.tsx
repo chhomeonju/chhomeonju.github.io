@@ -20,14 +20,16 @@ export function ProjectsSection({ navigate, view }: { navigate: Navigate; view: 
   const [activeType, setActiveType] = useState<ProjectType | null>('Research');
   const [active, setActive] = useState<string | null>(null);
 
-  // Coming back from a detail page: show the type that contains that project.
+  // The list starts with every project, the cards with research. Coming back from a
+  // detail page, the cards show the type that contains that project.
   useEffect(() => {
     const id = window.location.hash.slice(1);
     const type = portfolio.projects.find(p => p.id === id)?.type;
-    if (!type || type === 'Research') return;
-    setActiveType(type);
+    setActiveType(view === 'list' ? null : type ?? 'Research');
+    setActive(null);
+    if (!type || (view === 'cards' && type === 'Research')) return;
     requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })));
-  }, []);
+  }, [view]);
 
   const typeFiltered = activeType
     ? portfolio.projects.filter(p => p.type === activeType)

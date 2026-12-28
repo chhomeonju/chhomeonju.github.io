@@ -29,7 +29,7 @@ export interface Project {
   studyFindings?: { highlights: string[]; scope: string; source: ResourceLink };
   stack: string[];
   image: { src: string; alt: string; caption?: string } | null;
-  video?: { src: string; poster: string; label: string; caption?: string };
+  video?: { src: string; poster: string; label: string; caption?: string; /** Screen recording (16:10) instead of 4:3. */ wide?: boolean };
   cardImage?: { src: string; alt: string; caption?: string };
   tileImage?: { src: string; alt: string };
   cardImages?: { src: string; alt: string }[];

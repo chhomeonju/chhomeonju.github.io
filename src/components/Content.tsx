@@ -323,9 +323,9 @@ function ProjectResources({ project: p, navigate }: { project: Project; navigate
 export function ProjectTile({ project: p, navigate }: { project: Project; navigate: Navigate }) {
   const image = p.tileImage ?? p.cardImages?.[0] ?? p.cardImage ?? p.image;
   return <article className="project-tile" id={p.id} aria-labelledby={`${p.id}-title`}>
-    {image && <div className="project-tile-visual">{p.video ? <AutoplayVideo src={p.video.src} poster={image.src} label={p.video.label} /> : <img src={image.src} alt={image.alt} loading="lazy" />}</div>}
+    {image && <div className="project-tile-visual">{p.video ? <AutoplayVideo src={p.video.src} poster={p.video.wide ? p.video.poster : image.src} label={p.video.label} /> : <img src={image.src} alt={image.alt} loading="lazy" />}</div>}
     <div className="project-tile-copy">
-      <div className="project-tile-meta"><span>{p.type}</span>{p.date && <span>{p.date}</span>}</div>
+      <div className="project-tile-meta">{p.type && <span className={`project-type-badge project-type-badge--${p.type.toLowerCase()}`}>{p.type}</span>}{p.date && <span>{p.date}</span>}</div>
       <h3 id={`${p.id}-title`}><a className="project-tile-link" href={projectHref(p)}>{p.name}</a></h3>
       <p className="project-tile-subtitle">{p.subtitle}</p>
       <p className="project-tile-teaser">{p.teaser}</p>
@@ -348,7 +348,7 @@ export function ProjectCard({ project: p, navigate }: { project: Project; naviga
       {p.cardImages ? (
         <div className="project-visual project-visual-gallery">{p.cardImages.map(img => <img key={img.src} src={img.src} alt={img.alt} loading="lazy" />)}</div>
       ) : (p.cardImage ?? p.image) && (() => { const img = p.cardImage ?? p.image!; return <figure className="project-visual project-visual-image">
-        {p.video ? <AutoplayVideo src={p.video.src} poster={img.src} label={p.video.label} /> : <img src={img.src} alt={img.alt} loading="lazy" />}
+        {p.video ? <AutoplayVideo src={p.video.src} poster={p.video.wide ? p.video.poster : img.src} label={p.video.label} /> : <img src={img.src} alt={img.alt} loading="lazy" />}
         {img.caption && <figcaption>{img.caption}</figcaption>}
       </figure>; })()}
     </div>

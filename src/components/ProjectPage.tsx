@@ -29,7 +29,7 @@ export function ProjectPage({ project: p }: { project: Project }) {
       <div className="detail-resources">{p.liveUrl && <ExternalLink href={p.liveUrl}>Visit site ↗</ExternalLink>}{p.code && <ExternalLink href={p.code}>GitHub ↗</ExternalLink>}{p.moreLinks?.map(link => <ExternalLink key={link.href} href={link.href}>{link.label} ↗</ExternalLink>)}{p.relatedPublication && (p.relatedPublication.url ? <ExternalLink href={p.relatedPublication.url}>Paper ↗</ExternalLink> : <a href="index.html#publications">Related paper ↑</a>)}</div>
     </header>
     {p.video ? (
-      <figure className="project-page-figure"><AutoplayVideo src={p.video.src} poster={p.video.poster} label={p.video.label} controls />{p.video.caption && <figcaption>{p.video.caption}</figcaption>}</figure>
+      <figure className={`project-page-figure${p.video.wide ? ' is-wide' : ''}`}><AutoplayVideo src={p.video.src} poster={p.video.poster} label={p.video.label} controls />{p.video.caption && <figcaption>{p.video.caption}</figcaption>}</figure>
     ) : p.heroImages ? (
       <div className="project-hero-images">{p.heroImages.map(img => <figure key={img.src} className="project-hero-img"><img src={img.src} alt={img.alt} />{img.caption && <figcaption>{img.caption}</figcaption>}</figure>)}</div>
     ) : p.image ? (
