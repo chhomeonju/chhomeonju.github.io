@@ -29,7 +29,7 @@ export const portfolio: PortfolioData = {
     { category: 'GPU Computing & Distributed Training', skills: ['CUDA', 'Multi-GPU Training', 'Distributed Training'] },
     { category: 'Data Management & Experiment Tracking', skills: ['MySQL', 'LMDB', 'Weights & Biases', 'TensorBoard'] },
     { category: 'Development & Research Tools', skills: ['Git', 'Linux', 'Docker', 'LaTeX'] },
-    { category: 'Web Development', skills: ['JavaScript', 'TypeScript', 'React', 'HTML', 'CSS'] },
+    { category: 'Web & Mobile Development', skills: ['JavaScript', 'TypeScript', 'HTML', 'CSS', 'React & React Native', 'Expo', 'Supabase'] },
     { category: 'Languages', skills: ['Korean', 'English'] },
   ],
   researchInterests: [

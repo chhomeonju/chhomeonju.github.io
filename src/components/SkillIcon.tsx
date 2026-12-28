@@ -6,7 +6,7 @@ const brands: Record<string, string> = {
   CUDA: 'nvidia', MySQL: 'mysql', 'Weights & Biases': 'weightsandbiases',
   Git: 'git', Linux: 'linux', Docker: 'docker', Conda: 'anaconda', LaTeX: 'latex',
   MATLAB: 'matlab', Bash: 'gnubash',
-  JavaScript: 'javascript', TypeScript: 'typescript', React: 'react',
+  JavaScript: 'javascript', TypeScript: 'typescript', 'React & React Native': 'react', Expo: 'expo', Supabase: 'supabase',
   HTML: 'html5', CSS: 'css3',
 };
 const symbols: Record<string, LucideIcon> = {

@@ -184,8 +184,16 @@ const skillUrls: Record<string, string> = {
   JavaScript: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript',
   TypeScript: 'https://www.typescriptlang.org/',
   React: 'https://react.dev/',
+  'React Native': 'https://reactnative.dev/',
+  Expo: 'https://expo.dev/',
+  Supabase: 'https://supabase.com/',
   HTML: 'https://developer.mozilla.org/en-US/docs/Web/HTML',
   CSS: 'https://developer.mozilla.org/en-US/docs/Web/CSS',
+};
+
+// Two skills that share a logo: one box, with a link on each name.
+const skillPairs: Record<string, [string, string]> = {
+  'React & React Native': ['React', 'React Native'],
 };
 
 export function TechnicalSkills() {
@@ -193,6 +201,9 @@ export function TechnicalSkills() {
     <h2 id="technical-skills-heading">Technical Skills & Languages</h2>
     <dl className="skills-list">{portfolio.technicalSkills.map(group =>
       <div className="skills-group" key={group.category}><dt>{group.category}</dt><dd><ul>{group.skills.map(skill => {
+        const pair = skillPairs[skill];
+        if (pair) return <li key={skill}><SkillIcon skill={skill} /><span className="skill-pair">{pair.map((name, i) =>
+          <Fragment key={name}>{i > 0 && ' & '}<a href={skillUrls[name]} target="_blank" rel="noopener noreferrer">{name}</a></Fragment>)}</span></li>;
         const url = skillUrls[skill];
         const inner = <><SkillIcon skill={skill} /><span>{skill}</span></>;
         return <li key={skill}>{url ? <a href={url} target="_blank" rel="noopener noreferrer" className="skill-link">{inner}</a> : inner}</li>;
