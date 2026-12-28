@@ -86,9 +86,9 @@ export function ResearchInterests() {
   );
 }
 
-/** Lines break between the parts, not inside a hyphenated word or a method name. */
-function KeepWhole({ parts, separator = '' }: { parts: string[]; separator?: string }) {
-  return <>{parts.map((part, i) => <Fragment key={part}><span className="keep-whole">{part}{i < parts.length - 1 && separator}</span>{' '}</Fragment>)}</>;
+/** Lines break between the words, not inside a hyphenated one. */
+function KeepWords({ text }: { text: string }) {
+  return <>{text.split(' ').map((word, i) => <Fragment key={i}><span className="keep-whole">{word}</span>{' '}</Fragment>)}</>;
 }
 
 export function Competencies() {
@@ -97,17 +97,19 @@ export function Competencies() {
     <section id="competencies" className="competencies-section" aria-labelledby="competencies-heading">
       <h2 id="competencies-heading">Research Competencies &amp; Strengths</h2>
       <div className="cs-list">
-        {portfolio.competencies.map(c => {
+        {portfolio.competencies.map((c, i) => {
           const projects = (c.projects ?? []).flatMap(id => projectMap[id] ?? []);
           return <article key={c.title} className="cs-item">
-            <h3 className="cs-title"><KeepWhole parts={c.title.split(' ')} /></h3>
-            <div className="cs-body">
-              <p className="cs-desc">{c.description}</p>
-              <dl className="cs-facts">
-                <div><dt>Methods</dt><dd><KeepWhole parts={c.methods} separator=" ·" /></dd></div>
-                {projects.length > 0 && <div><dt>Projects</dt><dd className="cs-projects">{projects.map(p => <a key={p.id} href={projectHref(p)}>{p.name}</a>)}</dd></div>}
-              </dl>
+            <div className="cs-head">
+              <span className="cs-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h3 className="cs-title"><KeepWords text={c.title} /></h3>
             </div>
+            <p className="cs-desc">{c.description}</p>
+            <ul className="cs-methods" aria-label="Methods">{c.methods.map(m => <li key={m}>{m}</li>)}</ul>
+            {projects.length > 0 && <div className="cs-related">
+              <p className="cs-label">Related projects</p>
+              <div className="cs-projects">{projects.map(p => <a key={p.id} href={projectHref(p)}>{p.name}</a>)}</div>
+            </div>}
           </article>;
         })}
       </div>

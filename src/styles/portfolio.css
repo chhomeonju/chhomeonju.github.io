@@ -1275,28 +1275,30 @@ footer p { font-size: .76rem; color: var(--muted); letter-spacing: .01em; }
   .about-area > header { padding-right: 0; }
 }
 
-/* ── Competencies & Strengths: title on the left, details on the right ── */
+/* ── Competencies & Strengths: three in a row ── */
 .competencies-section { margin-top: 56px; }
 .competencies-section h2 {
   font-size: 1.6rem; font-weight: 800; letter-spacing: -.03em;
   padding-bottom: 16px; border-bottom: 2px solid var(--rule);
 }
-.cs-item {
-  display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 10px 56px;
-  padding: 26px 0; border-bottom: 1px solid var(--rule);
-}
-.cs-item:last-child { border-bottom: 0; padding-bottom: 0; }
+.cs-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px clamp(18px, 2.2vw, 32px); padding-top: 22px; }
+/* Each part of an item starts at the same height as in the items beside it. */
+.cs-item { position: relative; display: grid; grid-template-rows: subgrid; grid-row: span 4; gap: 0; padding-left: clamp(14px, 1.6vw, 22px); border-left: 2px solid var(--rule); }
+.cs-item::before { content: ''; position: absolute; left: -7px; top: 3px; width: 12px; height: 12px; border: 3px solid var(--paper); border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1.5px var(--accent); }
 .keep-whole { display: inline-block; }
-.cs-title { font-size: 1.28rem; font-weight: 700; line-height: 1.35; letter-spacing: -.025em; color: var(--ink); text-wrap: balance; }
-.cs-desc { font-size: .97rem; line-height: 1.7; color: var(--ink); max-width: 70ch; }
-.cs-facts { display: grid; gap: 6px; margin: 14px 0 0; font-size: .84rem; line-height: 1.75; }
-.cs-facts > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); }
-.cs-facts dt { color: var(--ink); font-weight: 600; }
-.cs-facts dd { margin: 0; color: var(--muted); }
-.cs-projects { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.cs-num { display: block; margin-bottom: 7px; color: var(--accent); font-size: .78rem; font-weight: 700; line-height: 18px; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.cs-title { font-size: 1.12rem; font-weight: 700; line-height: 1.35; letter-spacing: -.02em; color: var(--ink); }
+.cs-desc { margin-top: 10px; font-size: .875rem; line-height: 1.65; color: var(--muted); }
+.cs-methods { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 4px; margin: 12px 0 0; padding: 0; list-style: none; }
+.cs-methods li { padding: 1px 7px; border-radius: 5px; background: #eef2f7; color: #334155; font-size: .745rem; line-height: 1.65; }
+[data-theme="dark"] .cs-methods li { background: #1e293b; color: #cbd5e1; }
+.cs-related { margin-top: 14px; }
+.cs-label { margin-bottom: 1px; color: var(--muted); font-size: .755rem; font-weight: 600; }
+.cs-projects { display: flex; flex-wrap: wrap; gap: 0 14px; font-size: .845rem; line-height: 1.75; }
 .cs-projects a { font-weight: 600; }
 .cs-projects a:hover { color: var(--ink); text-decoration: none; }
-@media (max-width: 900px) { .cs-item { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .cs-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .cs-list { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
 
 /* ── GitHub Activity ── */
 .github-activity-section { margin-top: 56px; }
