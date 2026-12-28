@@ -12,6 +12,7 @@ import { ProjectPage } from './components/ProjectPage';
 import { PosterPage } from './components/PosterPage';
 import { portfolio } from './data/portfolio';
 import { sections, useSectionNavigation } from './hooks/useSectionNavigation';
+import { useKeepPlace } from './hooks/useKeepPlace';
 import { Moon, Sun } from 'lucide-react';
 
 export default function App({ projectId, posterSlug }: { projectId?: string; posterSlug?: string } = {}) {
@@ -26,29 +27,20 @@ function HomePage() {
 
   const [dark, setDark] = useState(false);
   const [version, setVersion] = useState<PageVersion>(2);
+  const keepPlace = useKeepPlace(version);
 
   useEffect(() => {
     try { if (localStorage.getItem('page-version') === '1') setVersion(1); } catch { /* ignore */ }
   }, []);
 
-  // The versions differ in the landing screen, the competencies, and the projects. Stay at the
-  // one being looked at, and otherwise bring the projects on screen.
   const showVersion = (next: PageVersion) => {
     if (next === version) return;
-    const inView = (id: string) => {
-      const box = document.getElementById(id)?.getBoundingClientRect();
-      return !!box && box.top < window.innerHeight * .6 && box.bottom > window.innerHeight * .3;
-    };
-    const target = window.scrollY < window.innerHeight * .5 ? null : inView('competencies') ? 'competencies' : 'projects';
+    keepPlace();
     setVersion(next);
     try { localStorage.setItem('page-version', String(next)); } catch { /* ignore */ }
     navigation.setMenuOpen(false);
     // Drop the project a detail page linked back to, or the new view would scroll to it.
     if (window.location.hash) window.history.replaceState(null, '', window.location.pathname + window.location.search);
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      if (target) document.getElementById(target)?.scrollIntoView({ behavior: 'instant' });
-      else window.scrollTo({ top: 0, behavior: 'instant' });
-    }));
   };
 
   useEffect(() => {
@@ -93,7 +85,7 @@ function HomePage() {
     });
   };
 
-  // Version 1 opens with the brain and lists every project, version 2 with the point cloud and
+  // Version 1 opens with the point cloud and lists every project, version 2 with the brain and
   // research projects.
   const versionToggle = <div className="version-toggle" role="group" aria-label="Page version">
     {([1, 2] as const).map(v => <button key={v} type="button" aria-pressed={v === version} onClick={() => showVersion(v)}>Ver {v}</button>)}
@@ -120,7 +112,7 @@ function HomePage() {
       <div className="nav-toggles"><button className="theme-toggle" onClick={toggleDark} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}>{dark ? <Sun size={15} /> : <Moon size={15} />}</button>{versionToggle}</div>
     </div>
 
-    {version === 2
+    {version === 1
       ? <HeroPoints onExplore={event => navigation.navigate(event, 'about')} />
       : <HeroBrain onExplore={event => navigation.navigate(event, 'about')} />}
     <FloatingTOC />

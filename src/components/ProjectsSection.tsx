@@ -15,17 +15,19 @@ type ProjectType = NonNullable<Project['type']>;
 const projectTypes: ProjectType[] = ['Research', 'Development'];
 
 export function ProjectsSection({ navigate, version }: { navigate: Navigate; version: PageVersion }) {
-  const [activeType, setActiveType] = useState<ProjectType | null>('Research');
-  const [active, setActive] = useState<string | null>(null);
+  // Version 1 shows cards and starts with every project, version 2 a list that starts with
+  // research. A type the visitor picked stays when the version changes.
+  const [pickedType, setPickedType] = useState<ProjectType | null>();
+  const [pickedTag, setPickedTag] = useState<string | null>(null);
+  const activeType = pickedType === undefined ? (version === 1 ? null : 'Research') : pickedType;
 
-  // Version 1 shows cards and starts with every project, version 2 a list that starts with research. Coming back from a
-  // detail page, version 2 shows the type that contains that project.
+  // Coming back from a detail page, version 2 shows the type that contains that project.
   useEffect(() => {
     const id = window.location.hash.slice(1);
     const type = portfolio.projects.find(p => p.id === id)?.type;
-    setActiveType(version === 1 ? null : type ?? 'Research');
-    setActive(null);
-    if (!type || (version === 2 && type === 'Research')) return;
+    if (!type) return;
+    setPickedType(version === 1 ? undefined : type);
+    if (version === 2 && type === 'Research') return;
     requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })));
   }, [version]);
 
@@ -39,13 +41,14 @@ export function ProjectsSection({ navigate, version }: { navigate: Navigate; ver
     ...[...projectTags].filter(tag => !tagOrder.includes(tag)).sort(),
   ];
 
+  const active = pickedTag && projectTags.has(pickedTag) ? pickedTag : null;
   const filtered = active
     ? typeFiltered.filter(p => p.tags.includes(active))
     : typeFiltered;
 
   const handleTypeChange = (type: ProjectType | null) => {
-    setActiveType(type);
-    setActive(null);
+    setPickedType(type);
+    setPickedTag(null);
   };
 
   return (
@@ -72,14 +75,14 @@ export function ProjectsSection({ navigate, version }: { navigate: Navigate; ver
       <div className="projects-filter" role="group" aria-label="Filter by keyword">
         <button
           className={`projects-filter-btn${active === null ? ' active' : ''}`}
-          onClick={() => setActive(null)}
+          onClick={() => setPickedTag(null)}
           aria-pressed={active === null}
         >All</button>
         {allTags.map(tag => (
           <button
             key={tag}
             className={`projects-filter-btn${active === tag ? ' active' : ''}`}
-            onClick={() => setActive(t => t === tag ? null : tag)}
+            onClick={() => setPickedTag(active === tag ? null : tag)}
             aria-pressed={active === tag}
           >{tag}</button>
         ))}

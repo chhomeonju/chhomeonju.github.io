@@ -2,7 +2,7 @@ import type { MouseEvent } from 'react';
 import { ArrowDown } from 'lucide-react';
 import { NeuralScene } from './NeuralScene';
 
-/** Landing screen of version 2: the name on the left, a brain made of points on the right. */
+/** Landing screen of version 1: the name on the left, a brain made of points on the right. */
 export function HeroPoints({ onExplore }: { onExplore?: (e: MouseEvent<HTMLAnchorElement>) => void }) {
   return (
     <section className="hero-points" aria-label="Introduction">

@@ -178,7 +178,7 @@ section, header, .project-card { scroll-margin-top: var(--section-offset, 100px)
   .hero-intro { padding: clamp(24px, 4vh, 48px) 0 32px; }
 }
 
-/* Landing screen of version 2: name on the left, a brain made of points on the right */
+/* Landing screen of version 1: name on the left, a brain made of points on the right */
 .hero-points {
   --scene-ink: #3153b6;
   min-height: calc(100svh - 72px);
@@ -2313,7 +2313,7 @@ button.ri-model-source:hover { border-color: #8b83d0aa; }
 .ri-viz--mode0 .ri-stim-selector button { width: 26px; height: 25px; flex-basis: 26px; }
 
 /* Decoding: signals, the model at the center, and one generated answer at a time */
-.ri-dx { grid-column: 1 / -1; grid-row: 4; display: grid; grid-template-columns: minmax(0, 1fr) 11px minmax(0, 1.55fr) 11px minmax(0, 1.45fr); align-items: stretch; justify-self: center; gap: 5px; width: 100%; max-width: 540px; }
+.ri-dx { grid-column: 1 / -1; grid-row: 4; display: grid; grid-template-columns: minmax(0, 1fr) 11px minmax(max-content, 1.55fr) 11px minmax(0, 1.45fr); align-items: stretch; justify-self: center; gap: 5px; width: 100%; max-width: 540px; }
 .ri-dx p, .ri-dx ol { margin: 0; padding: 0; }
 .ri-dx-label { display: block; font-size: .58rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; text-align: center; white-space: nowrap; color: var(--muted); }
 .ri-dx-arrow { align-self: center; justify-self: center; color: var(--accent); font-size: .8rem; }
@@ -2327,7 +2327,7 @@ button.ri-model-source:hover { border-color: #8b83d0aa; }
 .ri-dx-model { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding: 11px 8px 8px; border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); border-radius: 12px; background: color-mix(in srgb, var(--accent) 8%, transparent); }
 .ri-dx .ri-dx-model-name { font-size: .8rem; font-weight: 700; line-height: 1.35; letter-spacing: -.01em; text-align: center; color: var(--accent); }
 .ri-dx-stages { display: flex; flex-direction: column; flex: 1; gap: 6px; list-style: none; }
-.ri-dx-stages li { flex: 1; display: grid; grid-template-columns: 25px minmax(0, 1fr); align-items: center; gap: 7px; min-height: 36px; padding: 4px 7px; border: 1px solid var(--rule); border-radius: 7px; background: var(--paper); font-size: .66rem; font-weight: 600; line-height: 1.3; color: var(--ink); }
+.ri-dx-stages li { flex: 1; display: grid; grid-template-columns: 25px auto; justify-content: start; align-items: center; white-space: nowrap; gap: 7px; min-height: 36px; padding: 4px 7px; border: 1px solid var(--rule); border-radius: 7px; background: var(--paper); font-size: .66rem; font-weight: 600; line-height: 1.3; color: var(--ink); }
 .ri-dx-tokens { display: grid; grid-template-columns: repeat(4, 5px); gap: 2px; }
 .ri-dx-tokens i { height: 5px; border-radius: 2px; opacity: .8; }
 .ri-dx-chain { display: flex; justify-content: space-between; align-items: center; width: 25px; background: linear-gradient(var(--accent), var(--accent)) center / 100% 1px no-repeat; }
@@ -2358,8 +2358,14 @@ button.ri-model-source:hover { border-color: #8b83d0aa; }
 @keyframes ri-dx-pulse { from { opacity: .25; } to { opacity: 1; } }
 @keyframes ri-dx-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes ri-dx-stage { 30%, 70% { border-color: var(--accent); background-color: color-mix(in srgb, var(--accent) 14%, var(--paper)); } }
+/* "Shared latent space" stays on one line, so the narrow panel saves room around it */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .ri-dx { grid-template-columns: minmax(0, 1fr) 11px max-content 11px minmax(0, 1.3fr); gap: 4px; }
+  .ri-dx-model { padding-inline: 6px; }
+  .ri-dx-stages li { padding-inline: 6px; gap: 6px; }
+}
 @media (max-width: 520px) {
-  .ri-dx { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+  .ri-dx { grid-template-columns: minmax(10.75rem, 1fr) minmax(0, 1fr); gap: 10px; }
   .ri-dx-arrow { display: none; }
   .ri-dx-signals { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ri-dx-signals .ri-dx-label { grid-column: 1 / -1; }

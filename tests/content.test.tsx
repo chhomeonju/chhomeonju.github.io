@@ -123,10 +123,10 @@ test('study dates match the owner clarification and the patent remains an applic
   assert.match(portfolio.patents[0].status, /application · Filed/i);
 });
 
-test('version 2 opens with the point-cloud landing screen and lists the competencies one per row', () => {
+test('version 2 opens with the brain landing screen and lists the competencies one per row', () => {
   const html = renderToStaticMarkup(<App />);
-  assert.ok(html.includes('class="hero-points"'));
-  assert.ok(!html.includes('class="hero-brain"'));
+  assert.ok(html.includes('class="hero-brain"'));
+  assert.ok(!html.includes('class="hero-points"'));
   const row = renderToStaticMarkup(<Competencies version={2} />), grid = renderToStaticMarkup(<Competencies version={1} />);
   assert.equal((row.match(/class="cs-row"/g) ?? []).length, portfolio.competencies.length);
   assert.equal((grid.match(/class="cs-item"/g) ?? []).length, portfolio.competencies.length);
