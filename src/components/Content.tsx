@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { MouseEvent, ReactNode } from 'react';
 import { portfolio } from '../data/portfolio';
-import type { Project, TimelineEntry } from '../types';
+import type { Presentation, Project, TimelineEntry } from '../types';
 import { SkillIcon } from './SkillIcon';
 import { Mail, MapPin } from 'lucide-react';
 import { ResearchInterestsBrain } from './ResearchInterestsBrain';
@@ -203,14 +203,25 @@ export function Publications() {
   </section>;
 }
 
+export function posterHref(presentation: Presentation) {
+  return `presentations/${presentation.poster!.slug}.html`;
+}
+
 export function Presentations() {
   return <section id="presentations"><h2>Poster Presentations</h2>
     <div className="presentation-list">{portfolio.presentations.map(p =>
-      <article className="presentation-entry" key={p.title + p.status}>
-        <div className="presentation-meta"><span>{p.status}</span><span>{p.location}</span></div>
-        <h3>{p.title}</h3>
-        <p className="presentation-authors"><Authors>{p.authors}</Authors></p>
-        <p className="presentation-venue">{p.venue}</p>
+      <article className={`presentation-entry${p.poster ? ' has-poster' : ''}`} key={p.title + p.status}>
+        <div className="presentation-visual">{p.poster
+          ? <img src={p.poster.thumbnail} alt={p.poster.alt} loading="lazy" />
+          : <span aria-hidden="true">{p.label}</span>}</div>
+        <div className="presentation-copy">
+          <div className="presentation-meta"><span>{p.status}</span><span>{p.location}</span></div>
+          <h3>{p.poster ? <a className="presentation-link" href={posterHref(p)}>{p.title}</a> : p.title}</h3>
+          <p className="presentation-venue">{p.venue}</p>
+          <p className="presentation-authors"><Authors>{p.authors}</Authors></p>
+          {p.poster?.note && <p className="presentation-note">{p.poster.note}</p>}
+          {p.poster && <div className="presentation-footer"><span className="presentation-more" aria-hidden="true">View poster <span>→</span></span><div className="presentation-resources"><ExternalLink href={p.poster.pdf}>PDF ↗</ExternalLink>{p.links?.map(link => <ExternalLink key={link.href} href={link.href}>{link.label}</ExternalLink>)}</div></div>}
+        </div>
       </article>
     )}</div>
   </section>;

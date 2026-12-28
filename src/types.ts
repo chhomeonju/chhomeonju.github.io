@@ -5,6 +5,8 @@ export interface Publication {
 }
 export interface Presentation {
   status: string; title: string; authors: string; venue: string; location: string;
+  label: string; links?: ResourceLink[]; projectId?: string;
+  poster?: { slug: string; src: string; thumbnail: string; pdf: string; width: number; height: number; alt: string; note?: string };
 }
 export interface Project {
   id: string; type?: 'Research' | 'Development'; url?: string; liveUrl?: string; category: string; name: string; subtitle: string; date: string;

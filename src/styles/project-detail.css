@@ -122,6 +122,18 @@
 .project-page-layout { grid-template-columns: 180px minmax(0, 1fr); }
 @media (max-width: 760px) { .project-page-layout { grid-template-columns: minmax(0,1fr); } }
 
+/* Poster pages keep the header short so the poster shows on arrival. */
+.poster-page-header { padding: 26px 0 24px; }
+.poster-page-header h1 { font-size: clamp(1.35rem, 2.4vw, 1.85rem); font-weight: 700; letter-spacing: -.025em; line-height: 1.35; margin: 10px 0 8px; }
+.poster-page-authors { color: var(--muted); font-size: .9rem; }
+.poster-page-authors strong { color: var(--ink); }
+.poster-page .detail-resources { margin-top: 12px; }
+.poster-page-figure { margin: 0 0 28px; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: #fff; }
+.poster-page-figure.is-portrait { max-width: 860px; margin-inline: auto; }
+.poster-page-figure a { display: block; cursor: zoom-in; }
+.poster-page-figure img { display: block; width: 100%; height: auto; }
+.poster-page-figure figcaption { padding: 10px 16px; border-top: 1px solid var(--rule); background: var(--wash); color: var(--muted); font-size: .8rem; text-align: center; }
+
 /* Dark mode */
 [data-theme="dark"] .project-page-nav { border-bottom-color: var(--rule); }
 [data-theme="dark"] .project-page-meta { color: var(--muted); }

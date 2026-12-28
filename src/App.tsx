@@ -7,11 +7,14 @@ import { ProjectsSection } from './components/ProjectsSection';
 import { CustomCursor } from './components/CustomCursor';
 import { News } from './components/News';
 import { ProjectPage } from './components/ProjectPage';
+import { PosterPage } from './components/PosterPage';
 import { portfolio } from './data/portfolio';
 import { sections, useSectionNavigation } from './hooks/useSectionNavigation';
 import { Moon, Sun } from 'lucide-react';
 
-export default function App({ projectId }: { projectId?: string } = {}) {
+export default function App({ projectId, posterSlug }: { projectId?: string; posterSlug?: string } = {}) {
+  const presentation = portfolio.presentations.find(p => p.poster && p.poster.slug === posterSlug);
+  if (presentation) return <PosterPage presentation={presentation} />;
   const project = portfolio.projects.find(project => project.id === projectId);
   return project ? <ProjectPage project={project} /> : <HomePage />;
 }

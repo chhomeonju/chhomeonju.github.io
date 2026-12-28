@@ -4,7 +4,7 @@ import { existsSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import App from '../src/App';
 import { portfolio } from '../src/data/portfolio';
-import { ProjectCard, Publications, projectHref } from '../src/components/Content';
+import { posterHref, Presentations, ProjectCard, Publications, projectHref } from '../src/components/Content';
 
 test('all existing sections and project permalinks are present in initial HTML', () => {
   const html = renderToStaticMarkup(<App />);
@@ -62,6 +62,21 @@ test('project figures are optional and all configured resources exist', () => {
   assert.ok(html.includes('class="project-visual project-visual-image"'));
   assert.ok(html.includes('OpenAI API'));
   for (const p of portfolio.projects) if (p.image) assert.ok(existsSync(`public/${p.image.src}`));
+});
+
+test('poster cards open a detail page that shows the poster itself', () => {
+  const cards = renderToStaticMarkup(<Presentations />);
+  const posters = portfolio.presentations.filter(p => p.poster);
+  assert.equal(posters.length, 3);
+  for (const p of posters) {
+    const { slug, src, thumbnail, pdf } = p.poster!;
+    for (const file of [src, thumbnail, pdf]) assert.ok(existsSync(`public${file}`));
+    assert.ok(cards.includes(`href="${posterHref(p)}"`));
+    const page = renderToStaticMarkup(<App posterSlug={slug} />);
+    assert.ok(page.includes(`src="${src}"`));
+    assert.ok(page.includes(`href="${pdf}"`));
+    assert.ok(page.includes('href="index.html#presentations"'));
+  }
 });
 
 test('all conference entries are posters and repository-specific stacks stay distinct', () => {

@@ -119,21 +119,61 @@ export const portfolio: PortfolioData = {
       "title": "Classification of Non-Invasive EEG Signals During Motor Imagery Tasks Using a Large Language Model",
       "authors": "M.-J. Cho and H.-H. Kim",
       "venue": "International Conference on Cyberworlds (CW 2024)",
-      "location": "Kofu, Japan"
+      "location": "Kofu, Japan",
+      "label": "CW 2024",
+      "projectId": "project-eeg-llm",
+      "links": [
+        {
+          "label": "Paper ↗",
+          "href": "https://ieeexplore.ieee.org/document/10918230"
+        }
+      ],
+      "poster": {
+        "slug": "cw-2024",
+        "src": "/posters/cw-2024.webp",
+        "thumbnail": "/posters/cw-2024-thumb.webp",
+        "pdf": "/posters/cw-2024.pdf",
+        "width": 1526,
+        "height": 3000,
+        "alt": "CW 2024 poster on classifying motor imagery EEG with a fine-tuned large language model"
+      }
     },
     {
       "status": "Poster · Nov. 2023",
       "title": "Decoding electroencephalographic signals for inner speech words in brain-computer interface using echo state networks",
       "authors": "D.-H. Lim, M.-J. Cho, H. Park, Y. Cho, S.-H. Ko, and H.-H. Kim",
       "venue": "Society for Neuroscience (SfN 2023)",
-      "location": "Washington, D.C., USA"
+      "location": "Washington, D.C., USA",
+      "label": "SfN 2023",
+      "projectId": "project-neurodecoder",
+      "poster": {
+        "slug": "sfn-2023",
+        "src": "/posters/sfn-2023.webp",
+        "thumbnail": "/posters/sfn-2023-thumb.webp",
+        "pdf": "/posters/sfn-2023.pdf",
+        "width": 3000,
+        "height": 2083,
+        "alt": "SfN 2023 poster on decoding inner speech words from EEG with echo state networks"
+      }
     },
     {
       "status": "Poster · Sep. 2023",
       "title": "Decoding electroencephalographic signals for inner speech words (functional, emotional) in brain-computer interface using echo state networks",
       "authors": "D.-H. Lim, M.-J. Cho, H. Park, Y. Cho, S.-H. Ko, and H.-H. Kim",
       "venue": "2023 KSEE Annual Conference",
-      "location": "Jeju, South Korea"
+      "location": "Jeju, South Korea",
+      "label": "KSEE 2023",
+      "projectId": "project-neurodecoder",
+      "poster": {
+        "slug": "ksee-2023",
+        "src": "/posters/ksee-2023.webp",
+        "thumbnail": "/posters/ksee-2023-thumb.webp",
+        "pdf": "/posters/ksee-2023.pdf",
+        "width": 1989,
+        "height": 3000,
+        "alt": "Korean poster on an inner speech brain-machine interface for people with aphasia, from the 2023 EWX-Corps final presentation",
+        "note": "Poster shown: 2023 EWX-Corps final presentation (Korean)"
+      }
     }
   ],
   "projects": [

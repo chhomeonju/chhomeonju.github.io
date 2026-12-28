@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { renderToString } from 'react-dom/server';
 import App from '../src/App';
 import { portfolio } from '../src/data/portfolio';
-import { projectHref } from '../src/components/Content';
+import { posterHref, projectHref } from '../src/components/Content';
 
 const html = readFileSync('dist/index.html', 'utf8');
 if (!html.includes('<div id="root"></div>')) throw new Error('Missing prerender mount');
@@ -29,5 +29,12 @@ for (const project of portfolio.projects.filter(p => !p.url)) {
   const template = html.replace('<head>', '<head><base href="../" />').replace(/<title>.*?<\/title>/, `<title>${title}</title>`);
   writeFileSync(`dist/${projectHref(project)}`, render(renderToString(<App projectId={project.id} />), template));
 }
+mkdirSync('dist/presentations', { recursive: true });
+const posters = portfolio.presentations.filter(p => p.poster);
+for (const p of posters) {
+  const title = `${p.label} Poster | Myeongju Cho`;
+  const template = html.replace('<head>', '<head><base href="../" />').replace(/<title>.*?<\/title>/, `<title>${title}</title>`);
+  writeFileSync(`dist/${posterHref(p)}`, render(renderToString(<App posterSlug={p.poster!.slug} />), template));
+}
 writeFileSync('dist/.nojekyll', '');
-console.log(`Generated homepage and ${portfolio.projects.length} static project detail pages.`);
+console.log(`Generated homepage and ${portfolio.projects.length} static project detail pages, ${posters.length} poster pages.`);

@@ -987,13 +987,33 @@ section, header, .project-card { scroll-margin-top: var(--section-offset, 100px)
 .act-alt-sub { font-size: .83rem; font-weight: 600; color: var(--ink); margin-top: 5px; }
 .act-alt-role { font-size: .75rem; color: var(--muted); margin-top: 3px; }
 .act-alt-desc { font-size: .73rem; color: var(--muted); line-height: 1.75; margin: 5px 0 0; }
-.presentation-list { display: flex; flex-direction: column; gap: 14px; }
-.presentation-entry { background: var(--wash); padding: 24px 28px; border-left: 3px solid var(--accent); }
-.presentation-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); font-size: .78rem; margin-bottom: 10px; }
-.presentation-entry h3 { font-size: 1.04rem; font-weight: 700; line-height: 1.6; max-width: 75ch; margin-bottom: 8px; }
-.presentation-authors { color: var(--muted); font-size: .84rem; margin-bottom: 5px; }
+.presentation-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); }
+.presentation-entry { position: relative; display: flex; flex-direction: column; min-width: 0; background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; transition: border-color .2s, box-shadow .2s; }
+.presentation-entry.has-poster:hover { border-color: var(--accent-border); box-shadow: 0 8px 26px rgba(15,23,42,.1); }
+/* Thumbnails are 4:3 crops that start at each poster's introduction. */
+.presentation-visual { aspect-ratio: 4 / 3; overflow: hidden; background: var(--wash); border-bottom: 1px solid var(--rule); }
+.presentation-visual img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .35s ease; }
+.presentation-entry.has-poster:hover .presentation-visual img { transform: scale(1.025); }
+.presentation-visual > span { display: flex; align-items: center; justify-content: center; height: 100%; color: var(--muted); font-size: 1.15rem; font-weight: 700; }
+.presentation-copy { display: flex; flex-direction: column; flex: 1; padding: clamp(14px, 1.6vw, 18px) clamp(14px, 1.7vw, 20px); }
+.presentation-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 14px; color: var(--muted); font-size: .75rem; margin-bottom: 8px; }
+.presentation-entry h3 { font-size: 1rem; font-weight: 700; line-height: 1.5; margin-bottom: 10px; }
+.presentation-link { color: inherit; }
+/* The title link covers the card; the PDF and paper links sit above it. */
+.presentation-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.presentation-link:hover { color: var(--accent); text-decoration: none; }
+.presentation-link:focus-visible { outline: 0; }
+.presentation-entry:has(.presentation-link:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+.presentation-venue { color: var(--accent); font-size: .82rem; font-weight: 600; line-height: 1.6; margin-bottom: 4px; }
+.presentation-authors { color: var(--muted); font-size: .8rem; line-height: 1.65; }
 .presentation-authors strong { color: var(--ink); }
-.presentation-venue { color: var(--muted); font-size: .82rem; }
+.presentation-note { margin-top: 8px; color: var(--muted); font-size: .74rem; line-height: 1.55; }
+.presentation-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 14px; margin-top: auto; padding-top: 16px; font-size: .8rem; font-weight: 700; }
+.presentation-more { color: var(--accent); }
+.presentation-more > span { display: inline-block; transition: transform .2s; }
+.presentation-entry:hover .presentation-more > span { transform: translateX(4px); }
+.presentation-resources { position: relative; z-index: 1; display: flex; gap: 14px; }
+@media (max-width: 640px) { .presentation-list { grid-template-columns: minmax(0, 1fr); } }
 .patent-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
 .patent-entry { background: var(--wash); padding: 24px 28px; border-left: 3px solid var(--accent); }
 .patent-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); font-size: .78rem; margin-bottom: 10px; }
@@ -1184,8 +1204,6 @@ footer p { font-size: .76rem; color: var(--muted); letter-spacing: .01em; }
   .activity-entry h3 { font-size: 1rem; }
   .patent-entry { padding: 20px 18px; }
   .patent-entry h3 { font-size: 1rem; }
-  .presentation-entry { padding: 20px 18px; }
-  .presentation-entry h3 { font-size: 1rem; }
   .timeline, .timeline tbody, .timeline tr, .timeline td { display: block; width: auto; }
   .timeline td:first-child { padding: 21px 0 6px; border-bottom: 0; }
   .timeline td:last-child { width: auto; text-align: left; padding: 0 0 21px; border-top: 0; }
