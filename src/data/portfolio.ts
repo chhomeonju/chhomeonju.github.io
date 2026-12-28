@@ -843,7 +843,7 @@ export const portfolio: PortfolioData = {
     },
     {
       "title": "Pukyong National University",
-      "description": "B.S. in Computer Engineering",
+      "description": "B.E. in Computer Engineering",
       "date": "Mar. 2020 – Feb. 2025",
       "location": "Busan, South Korea"
     }
