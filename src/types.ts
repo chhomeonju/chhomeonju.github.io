@@ -1,6 +1,6 @@
 export interface ResourceLink { label: string; href: string }
 export interface Publication {
-  title: string; authors: string; venue: string;
+  title: string; authors: string; venue: string; abstract?: string;
   image: string | null; imageAlt: string | null; links: ResourceLink[];
 }
 export interface Presentation {

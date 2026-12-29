@@ -26,11 +26,11 @@ function HomePage() {
   const navigation = useSectionNavigation();
 
   const [dark, setDark] = useState(false);
-  const [version, setVersion] = useState<PageVersion>(2);
+  const [version, setVersion] = useState<PageVersion>(1);
   const keepPlace = useKeepPlace(version);
 
   useEffect(() => {
-    try { if (localStorage.getItem('page-version') === '1') setVersion(1); } catch { /* ignore */ }
+    try { if (localStorage.getItem('page-version') === '2') setVersion(2); } catch { /* ignore */ }
   }, []);
 
   const showVersion = (next: PageVersion) => {
@@ -126,7 +126,7 @@ function HomePage() {
       <Timeline id="education" title="Education" entries={portfolio.education} />
       <TechnicalSkills />
     </div>
-    <Publications /><Presentations />
+    <Publications version={version} /><Presentations />
     <ProjectsSection navigate={navigation.navigate} version={version} />
     <Awards /><Patents /><Activities />
     <footer><p>Copyright ©Myeongju Cho · 2026</p></footer>

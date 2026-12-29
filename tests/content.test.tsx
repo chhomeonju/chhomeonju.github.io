@@ -19,11 +19,16 @@ test('all existing sections and project permalinks are present in initial HTML',
 });
 
 test('publication figures resolve locally and only the paper in preparation has no image', () => {
-  const html = renderToStaticMarkup(<Publications />);
+  const html = renderToStaticMarkup(<Publications version={2} />);
   assert.equal((html.match(/<img /g) ?? []).length, 3);
   assert.equal((html.match(/Coming soon/g) ?? []).length, 1);
   assert.deepEqual(portfolio.publications.filter(p => !p.image).map(p => p.venue), ['To be submitted · 49th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC), 2027']);
   for (const publication of portfolio.publications) if (publication.image) assert.ok(existsSync(`public/${publication.image}`));
+  // The paper that is not submitted yet must not show its abstract.
+  assert.deepEqual(portfolio.publications.map(p => Boolean(p.abstract)), [false, true, true, true]);
+  assert.equal((html.match(/class="abstract-toggle"/g) ?? []).length, 3);
+  assert.ok(!html.includes('<dialog'));
+  assert.equal((renderToStaticMarkup(<Publications version={1} />).match(/<dialog /g) ?? []).length, 3);
   assert.ok(html.includes('IEEE BCI 2027'));
   assert.ok(html.includes('IEEE CW 2024'));
 });
@@ -124,10 +129,10 @@ test('study dates match the owner clarification and the patent remains an applic
   assert.match(portfolio.patents[0].status, /application · Filed/i);
 });
 
-test('version 2 opens with the brain landing screen and lists the competencies one per row', () => {
+test('the page opens in version 1, and version 2 lists the competencies one per row', () => {
   const html = renderToStaticMarkup(<App />);
-  assert.ok(html.includes('class="hero-brain"'));
-  assert.ok(!html.includes('class="hero-points"'));
+  assert.ok(html.includes('class="hero-points"'));
+  assert.ok(!html.includes('class="hero-brain"'));
   const row = renderToStaticMarkup(<Competencies version={2} />), grid = renderToStaticMarkup(<Competencies version={1} />);
   assert.equal((row.match(/class="cs-row"/g) ?? []).length, portfolio.competencies.length);
   assert.equal((grid.match(/class="cs-item"/g) ?? []).length, portfolio.competencies.length);
@@ -141,6 +146,6 @@ test('projects are cards in version 1 and a list in version 2', () => {
 
 test('the version switch names both versions and marks the current one', () => {
   const html = renderToStaticMarkup(<App />);
-  assert.ok(html.includes('aria-pressed="false">Ver 1</button>') || html.includes('aria-pressed="false">Ver <!-- -->1</button>'));
-  assert.match(html, /aria-pressed="true">Ver (<!-- -->)?2<\/button>/);
+  assert.ok(html.includes('aria-pressed="false">Ver 2</button>') || html.includes('aria-pressed="false">Ver <!-- -->2</button>'));
+  assert.match(html, /aria-pressed="true">Ver (<!-- -->)?1<\/button>/);
 });

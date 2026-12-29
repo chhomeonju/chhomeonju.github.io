@@ -1,10 +1,10 @@
-import { Fragment, useState } from 'react';
+import { Fragment, useRef, useState } from 'react';
 import type { MouseEvent, ReactNode } from 'react';
 import { portfolio } from '../data/portfolio';
-import type { Award, PageVersion, Presentation, Project, TimelineEntry } from '../types';
+import type { Award, PageVersion, Presentation, Project, Publication, TimelineEntry } from '../types';
 import { SkillIcon } from './SkillIcon';
 import { AutoplayVideo } from './AutoplayVideo';
-import { ChevronDown, Mail, MapPin } from 'lucide-react';
+import { ChevronDown, Mail, MapPin, X } from 'lucide-react';
 import { ResearchInterestsBrain } from './ResearchInterestsBrain';
 export type Navigate = (event: MouseEvent<HTMLAnchorElement>, id: string) => void;
 
@@ -212,21 +212,42 @@ export function TechnicalSkills() {
   </section>;
 }
 
-export function Publications() {
+/** The abstract opens in a small window in version 1 and unfolds under the paper on hover in version 2. */
+function PaperEntry({ paper: p, id, version }: { paper: Publication; id: string; version: PageVersion }) {
+  const [open, setOpen] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const unfolds = p.abstract && version === 2;
+  return (
+    <article className={`mj-paper${unfolds ? ' has-abstract' : ''}${unfolds && open ? ' is-open' : ''}`}>
+      {!p.image && <div className="mj-figure mj-figure-soon">Coming soon</div>}
+      {p.image && <figure className="mj-figure"><div className="mj-real-figure"><img
+        src={p.image} alt={p.imageAlt ?? p.title}
+        width={p.image.includes('continuous-latent') ? 1482 : 945}
+        height={p.image.includes('continuous-latent') ? 720 : 438}
+      /></div></figure>}
+      <div className="mj-paper-copy"><h2>{p.title}</h2><p className="mj-authors"><Authors>{p.authors}</Authors></p><p className="mj-venue"><span className="venue-name">{p.venue.split(' · ')[0]}</span>{p.venue.includes(' · ') && <span className="venue-status">{` · ${p.venue.split(' · ').slice(1).join(' · ')}`}</span>}</p>
+        {(p.links.length > 0 || p.abstract) && <div className="mj-links">{p.links.map(link => <ExternalLink key={link.href} href={link.href}>{link.label}</ExternalLink>)}{p.abstract && (version === 2
+          ? <button type="button" className="abstract-toggle" aria-expanded={open} aria-controls={id} onClick={() => setOpen(o => !o)}>Abstract<ChevronDown size={15} aria-hidden="true" /></button>
+          : <button type="button" className="abstract-button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>Abstract</button>)}</div>}
+      </div>
+      {unfolds && <div className="mj-abstract" id={id}><div><div className="mj-abstract-body"><h3>Abstract</h3><p>{p.abstract}</p></div></div></div>}
+      {p.abstract && version === 1 && <dialog ref={dialog} className="abstract-dialog" aria-labelledby={`${id}-title`} onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
+        <div className="abstract-dialog-body">
+          <button type="button" className="abstract-close" aria-label="Close" onClick={() => dialog.current?.close()}><X size={18} aria-hidden="true" /></button>
+          <p className="abstract-dialog-label">Abstract</p>
+          <h3 id={`${id}-title`}>{p.title}</h3>
+          <p>{p.abstract}</p>
+        </div>
+      </dialog>}
+    </article>
+  );
+}
+
+export function Publications({ version }: { version: PageVersion }) {
   return <section id="publications"><h2>Publications</h2>
     <p className="contribution">* Equal contribution · † Corresponding author</p>
-    <div className="publication-list">{portfolio.publications.map(p =>
-      <article className="mj-paper" key={p.title}>
-        {!p.image && <div className="mj-figure mj-figure-soon">Coming soon</div>}
-        {p.image && <figure className="mj-figure"><div className="mj-real-figure"><img
-          src={p.image} alt={p.imageAlt ?? p.title}
-          width={p.image.includes('continuous-latent') ? 1482 : 945}
-          height={p.image.includes('continuous-latent') ? 720 : 438}
-        /></div></figure>}
-        <div className="mj-paper-copy"><h2>{p.title}</h2><p className="mj-authors"><Authors>{p.authors}</Authors></p><p className="mj-venue"><span className="venue-name">{p.venue.split(' · ')[0]}</span>{p.venue.includes(' · ') && <span className="venue-status">{` · ${p.venue.split(' · ').slice(1).join(' · ')}`}</span>}</p>
-          {p.links.length > 0 && <div className="mj-links">{p.links.map(link => <ExternalLink key={link.href} href={link.href}>{link.label}</ExternalLink>)}</div>}
-        </div>
-      </article>
+    <div className="publication-list">{portfolio.publications.map((p, i) =>
+      <PaperEntry key={p.title} paper={p} id={`paper-abstract-${i + 1}`} version={version} />
     )}</div>
   </section>;
 }
