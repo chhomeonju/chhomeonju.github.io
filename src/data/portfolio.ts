@@ -83,7 +83,7 @@ export const portfolio: PortfolioData = {
       "links": [
         {
           "label": "Paper ↗",
-          "href": "https://drive.google.com/file/d/1Mv5ZfI-nHCfKSjvAo5hsi3rf-S41nw0H/view?usp=drive_link"
+          "href": "https://drive.google.com/file/d/1xKGGgGX2x7lrTsub_ok5DScNRw0urg_x/view?usp=drive_link"
         },
         {
           "label": "Code ↗",
