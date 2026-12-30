@@ -135,7 +135,7 @@ test('the page opens in version 1, and version 2 lists the competencies one per 
   assert.ok(!html.includes('class="hero-brain"'));
   const row = renderToStaticMarkup(<Competencies version={2} />), grid = renderToStaticMarkup(<Competencies version={1} />);
   assert.equal((row.match(/class="cs-row"/g) ?? []).length, portfolio.competencies.length);
-  assert.equal((grid.match(/class="cs-item"/g) ?? []).length, portfolio.competencies.length);
+  assert.equal((grid.match(/class="cs-tab"/g) ?? []).length, portfolio.competencies.length);
 });
 
 test('projects are cards in version 1 and a list in version 2', () => {

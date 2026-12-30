@@ -1256,24 +1256,17 @@ footer p { font-size: .76rem; color: var(--muted); letter-spacing: .01em; }
   font-size: 1.6rem; font-weight: 800; letter-spacing: -.03em;
   padding-bottom: 16px; border-bottom: 2px solid var(--rule);
 }
-.cs-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px clamp(18px, 2.2vw, 32px); padding-top: 22px; }
 /* Each part of an item starts at the same height as in the items beside it. */
-.cs-item { position: relative; display: grid; grid-template-rows: subgrid; grid-row: span 4; gap: 0; padding-left: clamp(14px, 1.6vw, 22px); border-left: 2px solid var(--rule); }
-.cs-item::before { content: ''; position: absolute; left: -7px; top: 3px; width: 12px; height: 12px; border: 3px solid var(--paper); border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1.5px var(--accent); }
 .keep-whole { display: inline-block; }
-.cs-num { display: block; margin-bottom: 7px; color: var(--accent); font-size: .78rem; font-weight: 700; line-height: 18px; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
 .cs-title { font-size: 1.12rem; font-weight: 700; line-height: 1.35; letter-spacing: -.02em; color: var(--ink); }
 .cs-desc { margin-top: 10px; font-size: .875rem; line-height: 1.65; color: var(--muted); }
 .cs-methods { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 4px; margin: 12px 0 0; padding: 0; list-style: none; }
 .cs-methods li { padding: 1px 7px; border-radius: 5px; background: #eef2f7; color: #334155; font-size: .745rem; line-height: 1.65; }
 [data-theme="dark"] .cs-methods li { background: #1e293b; color: #cbd5e1; }
-.cs-related { margin-top: 14px; }
 .cs-label { margin-bottom: 1px; color: var(--muted); font-size: .755rem; font-weight: 600; }
 .cs-projects { display: flex; flex-wrap: wrap; gap: 0 14px; font-size: .845rem; line-height: 1.75; }
 .cs-projects a { font-weight: 600; }
 .cs-projects a:hover { color: var(--ink); text-decoration: none; }
-@media (max-width: 860px) { .cs-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .cs-list { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
 /* Version 2: one per row, the title on the left and the details on the right */
 .cs-row { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 10px 56px; padding: 26px 0; border-bottom: 1px solid var(--rule); }
 .cs-row:last-child { border-bottom: 0; padding-bottom: 0; }
@@ -2552,3 +2545,21 @@ html:has(.ri-card:focus) { overflow-anchor: none; }
 
 .project-soon { display: flex; align-items: center; justify-content: center; min-height: 140px; }
 .project-soon, .project-soon-note { font-size: .78rem; font-weight: 500; color: var(--muted); }
+
+/* Version 1 competencies: titles in the first column, every panel stacked in the second so the height never jumps. */
+.cs-split { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); grid-template-rows: repeat(6, auto) 1fr; column-gap: 28px; padding-top: 6px; }
+.cs-tab { grid-column: 1; margin: 0; }
+.cs-pick { display: flex; align-items: baseline; gap: 14px; width: 100%; padding: 15px 14px; border: 0; border-left: 2px solid var(--rule); background: none; color: var(--muted); font: inherit; font-size: .97rem; font-weight: 700; line-height: 1.45; text-align: left; cursor: pointer; transition: color .2s, background .2s, border-color .2s; }
+.cs-pick span { flex-shrink: 0; color: var(--accent); font-size: .76rem; font-variant-numeric: tabular-nums; }
+.cs-pick.is-active { border-left-color: var(--accent); background: rgba(37,99,235,.07); color: var(--ink); }
+.cs-panel { grid-column: 2; grid-row: 1 / -1; min-width: 0; padding: 22px 26px; border: 1px solid var(--rule); border-radius: 10px; visibility: hidden; opacity: 0; transform: translateX(6px); transition: opacity .25s ease, transform .25s ease, visibility .25s; }
+.cs-panel.is-active { visibility: visible; opacity: 1; transform: none; }
+.cs-panel-desc { margin: 0 0 18px; color: var(--ink); font-size: .95rem; line-height: 1.75; }
+.cs-panel .cs-methods { margin: 6px 0 18px; gap: 6px; }
+.cs-panel .cs-methods li { padding: 3px 10px; font-size: .8rem; }
+@media (max-width: 760px) {
+  .cs-split { display: block; }
+  .cs-panel { display: none; margin: 6px 0 10px; padding: 16px; }
+  .cs-panel.is-active { display: block; }
+}
+@media (prefers-reduced-motion: reduce) { .cs-panel { transition: none; } }

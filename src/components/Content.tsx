@@ -1,7 +1,7 @@
-import { Fragment, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import type { MouseEvent, ReactNode } from 'react';
 import { portfolio } from '../data/portfolio';
-import type { Award, PageVersion, Presentation, Project, Publication, TimelineEntry } from '../types';
+import type { Award, Competency, PageVersion, Presentation, Project, Publication, TimelineEntry } from '../types';
 import { SkillIcon } from './SkillIcon';
 import { AutoplayVideo } from './AutoplayVideo';
 import { ChevronDown, Mail, MapPin, X } from 'lucide-react';
@@ -91,18 +91,65 @@ function KeepWhole({ parts, separator = '' }: { parts: string[]; separator?: str
   return <>{parts.map((part, i) => <Fragment key={i}><span className="keep-whole">{part}{i < parts.length - 1 && separator}</span>{' '}</Fragment>)}</>;
 }
 
-/** Version 2 lists the competencies one per row, version 1 shows them three in a row. */
+const COMPETENCY_SECONDS = 15;
+
+/**
+ * Version 1 shows the competencies as a list on the left and the chosen one's details on the right.
+ * Left alone on screen it moves on by itself; the mouse or keyboard focus holds it on one.
+ */
+function CompetencyPanel() {
+  const [active, setActive] = useState(0);
+  const [seen, setSeen] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const split = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!split.current) return;
+    const observer = new IntersectionObserver(entries => setSeen(entries[entries.length - 1].isIntersecting), { threshold: 0.4 });
+    observer.observe(split.current);
+    return () => observer.disconnect();
+  }, []);
+
+  // Choosing one restarts the count. Narrow screens open in place, where moving on would shift the page under the reader.
+  useEffect(() => {
+    if (!seen || hovered || focused || window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 760px)').matches) return;
+    const timer = window.setTimeout(() => setActive(i => (i + 1) % portfolio.competencies.length), COMPETENCY_SECONDS * 1000);
+    return () => window.clearTimeout(timer);
+  }, [active, seen, hovered, focused]);
+
+  const projectMap = Object.fromEntries(portfolio.projects.map(p => [p.id, p]));
+  return <div className="cs-split" ref={split}
+    onPointerEnter={event => { if (event.pointerType === 'mouse') setHovered(true); }} onPointerLeave={() => setHovered(false)}
+    onFocus={event => setFocused(event.target.matches(':focus-visible'))} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}>{portfolio.competencies.map((c, i) => {
+    const number = String(i + 1).padStart(2, '0');
+    const projects = (c.projects ?? []).flatMap(id => projectMap[id] ?? []);
+    const on = i === active;
+    return <Fragment key={c.title}>
+      <h3 className="cs-tab"><button type="button" className={`cs-pick${on ? ' is-active' : ''}`} aria-expanded={on} aria-controls={`competency-panel-${number}`} onClick={() => setActive(i)} onFocus={() => setActive(i)} onPointerEnter={event => { if (event.pointerType === 'mouse') setActive(i); }}><span aria-hidden="true">{number}</span>{c.title}</button></h3>
+      <div className={`cs-panel${on ? ' is-active' : ''}`} id={`competency-panel-${number}`}>
+        <p className="cs-panel-desc">{c.description}</p>
+        <p className="cs-label">Methods &amp; tools</p>
+        <ul className="cs-methods" aria-label="Methods">{c.methods.map(m => <li key={m}>{m}</li>)}</ul>
+        {projects.length > 0 && <><p className="cs-label">Related projects</p>
+          <div className="cs-projects">{projects.map(p => <a key={p.id} href={projectHref(p)}>{p.name}</a>)}</div></>}
+      </div>
+    </Fragment>;
+  })}</div>;
+}
+
+/** Version 2 lists the competencies one per row with everything open, version 1 reveals the details on demand. */
 export function Competencies({ version }: { version: PageVersion }) {
   const projectMap = Object.fromEntries(portfolio.projects.map(p => [p.id, p]));
   return (
     <section id="competencies" className="competencies-section" aria-labelledby="competencies-heading">
       <h2 id="competencies-heading">Research Competencies &amp; Strengths</h2>
-      <div className={version === 2 ? 'cs-rows' : 'cs-list'}>
-        {portfolio.competencies.map((c, i) => {
+      {version === 2 ? <div className="cs-rows">
+        {portfolio.competencies.map(c => {
           const projects = (c.projects ?? []).flatMap(id => projectMap[id] ?? []);
           const title = <h3 className="cs-title"><KeepWhole parts={c.title.split(' ')} /></h3>;
           const links = projects.map(p => <a key={p.id} href={projectHref(p)}>{p.name}</a>);
-          if (version === 2) return <article key={c.title} className="cs-row">
+          return <article key={c.title} className="cs-row">
             {title}
             <div>
               <p className="cs-desc">{c.description}</p>
@@ -112,20 +159,8 @@ export function Competencies({ version }: { version: PageVersion }) {
               </dl>
             </div>
           </article>;
-          return <article key={c.title} className="cs-item">
-            <div className="cs-head">
-              <span className="cs-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              {title}
-            </div>
-            <p className="cs-desc">{c.description}</p>
-            <ul className="cs-methods" aria-label="Methods">{c.methods.map(m => <li key={m}>{m}</li>)}</ul>
-            {projects.length > 0 && <div className="cs-related">
-              <p className="cs-label">Related projects</p>
-              <div className="cs-projects">{links}</div>
-            </div>}
-          </article>;
         })}
-      </div>
+      </div> : <CompetencyPanel />}
     </section>
   );
 }
