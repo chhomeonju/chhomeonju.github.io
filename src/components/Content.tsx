@@ -369,13 +369,14 @@ function ProjectResources({ project: p, navigate }: { project: Project; navigate
 export function ProjectTile({ project: p, navigate }: { project: Project; navigate: Navigate }) {
   const image = p.tileImage ?? p.cardImages?.[0] ?? p.cardImage ?? p.image;
   return <article className="project-tile" id={p.id} aria-labelledby={`${p.id}-title`}>
+    {p.comingSoon && <div className="project-tile-visual project-soon">Coming soon</div>}
     {image && <div className="project-tile-visual">{p.video ? <AutoplayVideo src={p.video.src} poster={p.video.wide ? p.video.poster : image.src} label={p.video.label} /> : <img src={image.src} alt={image.alt} loading="lazy" />}</div>}
     <div className="project-tile-copy">
       <div className="project-tile-meta">{p.type && <span className={`project-type-badge project-type-badge--${p.type.toLowerCase()}`}>{p.type}</span>}{p.date && <span>{p.date}</span>}</div>
-      <h3 id={`${p.id}-title`}><a className="project-tile-link" href={projectHref(p)}>{p.name}</a></h3>
+      <h3 id={`${p.id}-title`}>{p.comingSoon ? p.name : <a className="project-tile-link" href={projectHref(p)}>{p.name}</a>}</h3>
       <p className="project-tile-subtitle">{p.subtitle}</p>
       <p className="project-tile-teaser">{p.teaser}</p>
-      <div className="project-tile-footer"><span className="project-read-more" aria-hidden="true">View project <span>→</span></span><ProjectResources project={p} navigate={navigate} /></div>
+      <div className="project-tile-footer">{!p.comingSoon && <span className="project-read-more" aria-hidden="true">View project <span>→</span></span>}<ProjectResources project={p} navigate={navigate} /></div>
     </div>
   </article>;
 }
@@ -384,7 +385,7 @@ export function ProjectCard({ project: p, navigate }: { project: Project; naviga
   const highlights = p.cardHighlights ?? p.contributions;
   return <article className="project-card" id={p.id} aria-labelledby={`${p.id}-title`}>
     <div className="project-topline"><span className="project-category">{p.category}</span><div className="project-topline-right">{p.type && <span className={`project-type-badge project-type-badge--${p.type.toLowerCase()}`}>{p.type}</span>}{p.date && <span className="project-date">{p.date}</span>}</div></div>
-<h3 id={`${p.id}-title`} className="project-title"><a className="project-title-link" href={projectHref(p)}><span className="project-name">{p.name}</span><span className="project-subtitle">{p.subtitle}</span></a></h3>
+<h3 id={`${p.id}-title`} className="project-title">{p.comingSoon ? <><span className="project-name">{p.name}</span><span className="project-subtitle">{p.subtitle}</span></> : <a className="project-title-link" href={projectHref(p)}><span className="project-name">{p.name}</span><span className="project-subtitle">{p.subtitle}</span></a>}</h3>
     <div className={`project-preview${(p.cardImages || (p.cardImage ?? p.image)) ? ' has-image' : ''}`}>
       <div className="project-copy">
         <p className="project-teaser">{p.teaser}</p>
@@ -398,7 +399,7 @@ export function ProjectCard({ project: p, navigate }: { project: Project; naviga
         {img.caption && <figcaption>{img.caption}</figcaption>}
       </figure>; })()}
     </div>
-    <div className="project-card-footer"><span className="project-read-more" aria-hidden="true">View project <span>→</span></span><ProjectResources project={p} navigate={navigate} /></div>
+    <div className="project-card-footer">{p.comingSoon ? <span className="project-soon-note">Coming soon</span> : <span className="project-read-more" aria-hidden="true">View project <span>→</span></span>}<ProjectResources project={p} navigate={navigate} /></div>
   </article>;
 }
 

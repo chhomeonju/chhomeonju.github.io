@@ -18,7 +18,7 @@ import { Moon, Sun } from 'lucide-react';
 export default function App({ projectId, posterSlug }: { projectId?: string; posterSlug?: string } = {}) {
   const presentation = portfolio.presentations.find(p => p.poster && p.poster.slug === posterSlug);
   if (presentation) return <PosterPage presentation={presentation} />;
-  const project = portfolio.projects.find(project => project.id === projectId);
+  const project = portfolio.projects.find(project => project.id === projectId && !project.comingSoon);
   return project ? <ProjectPage project={project} /> : <HomePage />;
 }
 

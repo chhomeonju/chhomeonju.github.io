@@ -8,9 +8,10 @@ import { ResultTables } from './ResultTables';
 import { AutoplayVideo } from './AutoplayVideo';
 
 export function ProjectPage({ project: p }: { project: Project }) {
-  const index = portfolio.projects.findIndex(project => project.id === p.id);
-  const next = portfolio.projects[(index + 1) % portfolio.projects.length];
-  const previous = portfolio.projects[(index - 1 + portfolio.projects.length) % portfolio.projects.length];
+  const pages = portfolio.projects.filter(project => !project.comingSoon);
+  const index = pages.findIndex(project => project.id === p.id);
+  const next = pages[(index + 1) % pages.length];
+  const previous = pages[(index - 1 + pages.length) % pages.length];
 
   const [dark, setDark] = useState(() => {
     try { return localStorage.getItem('theme') === 'dark'; } catch { return false; }

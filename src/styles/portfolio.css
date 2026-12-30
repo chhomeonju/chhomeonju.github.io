@@ -2549,3 +2549,6 @@ html:has(.ri-card:focus) { overflow-anchor: none; }
   .ri-model-source .ri-modalities-glyph .ri-dx-wave { animation: none; }
   .ri-layout .ri-card::before { transition: none; }
 }
+
+.project-soon { display: flex; align-items: center; justify-content: center; min-height: 140px; }
+.project-soon, .project-soon-note { font-size: .78rem; font-weight: 500; color: var(--muted); }

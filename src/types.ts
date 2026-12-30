@@ -9,6 +9,8 @@ export interface Presentation {
   poster?: { slug: string; src: string; thumbnail: string; pdf: string; width: number; height: number; alt: string; note?: string };
 }
 export interface Project {
+  /** Listed with a placeholder only: no detail page yet. */
+  comingSoon?: boolean;
   id: string; type?: 'Research' | 'Development'; url?: string; liveUrl?: string; moreLinks?: ResourceLink[]; category: string; name: string; subtitle: string; date: string;
   teaser: string; tags: string[]; goal: string; contributionLabel?: string;
   cardHighlights?: string[]; contributions?: string[]; steps: string[]; code: string | null;

@@ -13,7 +13,7 @@ test('all existing sections and project permalinks are present in initial HTML',
   for (const project of portfolio.projects.filter(p => p.type === 'Research')) assert.ok(html.includes(`id="${project.id}"`));
   assert.equal(portfolio.publications.length, 4);
   assert.equal(portfolio.presentations.length, 3);
-  assert.equal(portfolio.projects.length, 15);
+  assert.equal(portfolio.projects.length, 16);
   for (const label of ['Research', 'Development']) assert.ok(html.includes(`>${label} <span class="projects-type-count">`));
   assert.ok(html.includes('Copyright ©Myeongju Cho'));
 });
@@ -39,12 +39,12 @@ test('preview-only controls and removed explanatory copy stay absent', () => {
 });
 
 test('project cards link to separate detail pages and expose their key contribution', () => {
-  for (const project of portfolio.projects) {
+  for (const project of portfolio.projects.filter(p => !p.comingSoon)) {
     const html = renderToStaticMarkup(<ProjectCard project={project} navigate={() => {}} />);
     assert.ok(html.includes(`href="${projectHref(project)}"`));
     assert.ok(!html.includes('<details'));
   }
-  const html = renderToStaticMarkup(<ProjectCard project={portfolio.projects[0]} navigate={() => {}} />);
+  const html = renderToStaticMarkup(<ProjectCard project={portfolio.projects.find(p => p.id === 'project-blpm')!} navigate={() => {}} />);
   assert.ok(html.includes('<strong>semantic embedding prediction</strong>'));
   assert.ok(!html.includes('project-workflow'));
 });
@@ -57,7 +57,7 @@ test('PaperSeason links to its website and to both repositories', () => {
 });
 
 test('every detail page renders the full content and a working return link', () => {
-  for (const project of portfolio.projects) {
+  for (const project of portfolio.projects.filter(p => !p.comingSoon)) {
     const html = renderToStaticMarkup(<App projectId={project.id} />);
     assert.ok(html.includes(`href="index.html#${project.id}"`));
     assert.ok(html.includes('id="overview"'));
