@@ -196,7 +196,7 @@ export const portfolio: PortfolioData = {
       "subtitle": "Individualized Neural Response Prediction",
       "date": "",
       "teaser": "Predicting how each individual's brain responds, using their resting-state brain networks to personalize a multimodal foundation model.",
-      "tags": ["fMRI", "Encoding", "Functional connectivity", "Foundation Model"],
+      "tags": ["fMRI", "Encoding", "Functional connectivity", "Foundation Model", "Multimodal"],
       "goal": "",
       "steps": [],
       "code": null,
@@ -356,7 +356,8 @@ export const portfolio: PortfolioData = {
         "Imagined Speech",
         "Brain-to-Speech",
         "GAN",
-        "BCI"
+        "BCI",
+        "Generative AI"
       ],
       "goal": "Word recognition using EEG signals opens new communication opportunities for individuals with speech impairments. This project proposes a novel approach that addresses the nonlinear nature of EEG signals and their sensitivity to noise — by converting EEG data into Mel-spectrograms and employing a GAN-based pipeline to reconstruct voice from brain signals.\n\nThe core challenge is the modality gap between neural recordings and acoustic representations. We designed a full pipeline: 130-channel EEG recorded during imagined and spoken speech tasks, Fisher ratio and CSP feature selection, Multi-CSP domain adaptation from spoken to imagined EEG, and a GAN (generator + discriminator + pre-trained classifier) that reconstructs Mel-spectrograms from EEG features. Evaluation uses Dynamic Time Warping (DTW) to compare reconstructed and original Mel-spectrograms.\n\nThe approach builds on NeuroTalk (Lee et al., AAAI 2023) and extends it to the imagined speech domain by incorporating transfer learning from the more robust spoken speech EEG.",
       "contributionLabel": "My contribution",
@@ -641,7 +642,8 @@ export const portfolio: PortfolioData = {
         "EEG",
         "fMRI",
         "Inner speech",
-        "Functional connectivity"
+        "Functional connectivity",
+        "Multimodal"
       ],
       "goal": "Built separate analysis workflows for two public OpenNeuro datasets. The EEG-only dataset (ds003626) was used for run-held-out CSP–LDA/SVM decoding, exploratory task-versus-rest EEG connectivity (wPLI², coherence, and PLV), and multitaper time-frequency analysis. The simultaneous EEG–fMRI dataset (ds006033) was used for an eight-word EEG decoding workflow with session-held-out evaluation, paired alpha-band connectivity, and multitaper power. For fMRI, implemented a workflow that uses fMRIPrep derivatives and Nilearn to estimate task-regressed BOLD connectivity between regions.",
       "cardHighlights": [
