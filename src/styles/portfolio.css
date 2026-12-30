@@ -2547,7 +2547,7 @@ html:has(.ri-card:focus) { overflow-anchor: none; }
 .project-soon, .project-soon-note { font-size: .78rem; font-weight: 500; color: var(--muted); }
 
 /* Version 1 competencies: titles in the first column, every panel stacked in the second so the height never jumps. */
-.cs-split { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); grid-template-rows: repeat(6, auto) 1fr; column-gap: 28px; padding-top: 6px; }
+.cs-split { display: grid; grid-template-columns: minmax(0, 270px) minmax(0, 1fr); grid-template-rows: repeat(6, auto) 1fr; column-gap: 28px; padding-top: 6px; }
 .cs-tab { grid-column: 1; margin: 0; }
 .cs-pick { display: flex; align-items: baseline; gap: 14px; width: 100%; padding: 15px 14px; border: 0; border-left: 2px solid var(--rule); background: none; color: var(--muted); font: inherit; font-size: .97rem; font-weight: 700; line-height: 1.45; text-align: left; cursor: pointer; transition: color .2s, background .2s, border-color .2s; }
 .cs-pick span { flex-shrink: 0; color: var(--accent); font-size: .76rem; font-variant-numeric: tabular-nums; }
@@ -2563,3 +2563,21 @@ html:has(.ri-card:focus) { overflow-anchor: none; }
   .cs-panel.is-active { display: block; }
 }
 @media (prefers-reduced-motion: reduce) { .cs-panel { transition: none; } }
+
+/* Related projects as pictures, all one size: a fifth of the row, which fits the longest list. */
+.cs-panel { display: flex; flex-direction: column; }
+.cs-panel .cs-label { margin-bottom: 0; }
+.cs-thumbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+.cs-thumb { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--rule); border-radius: 8px; color: var(--ink); font-size: .76rem; font-weight: 600; line-height: 1.4; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.cs-thumb-soon { display: flex; align-items: center; justify-content: center; background: transparent; color: var(--muted); font-weight: 500; }
+.cs-thumb:not(.is-soon):hover { border-color: var(--accent); box-shadow: 0 6px 18px rgba(15,23,42,.12); transform: translateY(-2px); color: var(--accent); text-decoration: none; }
+.cs-thumb-image { position: relative; aspect-ratio: 1; background: #fff; }
+.cs-thumb-image img { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); object-fit: contain; }
+.cs-thumb-name { display: flex; flex: 1; align-items: center; justify-content: center; min-height: 2.9em; padding: 4px; font-size: .7rem; overflow-wrap: anywhere; border-top: 1px solid var(--rule); text-align: center; }
+@media (max-width: 760px) {
+  .cs-panel { display: none; }
+  .cs-panel.is-active { display: flex; }
+  .cs-thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-thumb-image { aspect-ratio: 16 / 10; }
+}
+@media (prefers-reduced-motion: reduce) { .cs-thumb { transition: none; } }

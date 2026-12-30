@@ -93,6 +93,13 @@ function KeepWhole({ parts, separator = '' }: { parts: string[]; separator?: str
 
 const COMPETENCY_SECONDS = 15;
 
+/** A sortable number for the month a "Mon. YYYY – Mon. YYYY" range ends. */
+function endMonth(range: string) {
+  const [, month, year] = /([A-Z][a-z]{2})\.? (\d{4})$/.exec(range) ?? [];
+  if (!year) return Number.MAX_SAFE_INTEGER;
+  return Number(year) * 12 + 'JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(month ?? 'Jan') / 3;
+}
+
 /**
  * Version 1 shows the competencies as a list on the left and the chosen one's details on the right.
  * Left alone on screen it moves on by itself; the mouse or keyboard focus holds it on one.
@@ -123,7 +130,7 @@ function CompetencyPanel() {
     onPointerEnter={event => { if (event.pointerType === 'mouse') setHovered(true); }} onPointerLeave={() => setHovered(false)}
     onFocus={event => setFocused(event.target.matches(':focus-visible'))} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}>{portfolio.competencies.map((c, i) => {
     const number = String(i + 1).padStart(2, '0');
-    const projects = (c.projects ?? []).flatMap(id => projectMap[id] ?? []);
+    const projects = (c.projects ?? []).flatMap(id => projectMap[id] ?? []).sort((a, b) => endMonth(b.date) - endMonth(a.date));
     const on = i === active;
     return <Fragment key={c.title}>
       <h3 className="cs-tab"><button type="button" className={`cs-pick${on ? ' is-active' : ''}`} aria-expanded={on} aria-controls={`competency-panel-${number}`} onClick={() => setActive(i)} onFocus={() => setActive(i)} onPointerEnter={event => { if (event.pointerType === 'mouse') setActive(i); }}><span aria-hidden="true">{number}</span>{c.title}</button></h3>
@@ -132,7 +139,11 @@ function CompetencyPanel() {
         <p className="cs-label">Methods &amp; tools</p>
         <ul className="cs-methods" aria-label="Methods">{c.methods.map(m => <li key={m}>{m}</li>)}</ul>
         {projects.length > 0 && <><p className="cs-label">Related projects</p>
-          <div className="cs-projects">{projects.map(p => <a key={p.id} href={projectHref(p)}>{p.name}</a>)}</div></>}
+          <div className="cs-thumbs">{projects.map(p => {
+            const image = p.tileImage ?? p.cardImage ?? p.image;
+            const body = <>{image ? <span className="cs-thumb-image"><img src={image.src} alt="" loading="lazy" /></span> : <span className="cs-thumb-image cs-thumb-soon">Coming soon</span>}<span className="cs-thumb-name">{p.name}</span></>;
+            return p.comingSoon ? <span key={p.id} className="cs-thumb is-soon">{body}</span> : <a key={p.id} className="cs-thumb" href={projectHref(p)}>{body}</a>;
+          })}</div></>}
       </div>
     </Fragment>;
   })}</div>;
@@ -148,7 +159,7 @@ export function Competencies({ version }: { version: PageVersion }) {
         {portfolio.competencies.map(c => {
           const projects = (c.projects ?? []).flatMap(id => projectMap[id] ?? []);
           const title = <h3 className="cs-title"><KeepWhole parts={c.title.split(' ')} /></h3>;
-          const links = projects.map(p => <a key={p.id} href={projectHref(p)}>{p.name}</a>);
+          const links = projects.map(p => p.comingSoon ? <span key={p.id}>{p.name}</span> : <a key={p.id} href={projectHref(p)}>{p.name}</a>);
           return <article key={c.title} className="cs-row">
             {title}
             <div>
