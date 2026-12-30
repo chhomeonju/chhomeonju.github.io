@@ -196,7 +196,7 @@ export const portfolio: PortfolioData = {
       "subtitle": "Individualized Neural Response Prediction",
       "date": "",
       "teaser": "Predicting how each individual's brain responds, using their resting-state brain networks to personalize a multimodal foundation model.",
-      "tags": ["Encoding", "Functional connectivity", "Foundation Model"],
+      "tags": ["fMRI", "Encoding", "Functional connectivity", "Foundation Model"],
       "goal": "",
       "steps": [],
       "code": null,
@@ -216,6 +216,7 @@ export const portfolio: PortfolioData = {
         "EEG",
         "Foundation Model",
         "Decoding",
+        "Cross-Modal Alignment",
         "Representation learning",
         "LLM fine-tuning"
       ],
