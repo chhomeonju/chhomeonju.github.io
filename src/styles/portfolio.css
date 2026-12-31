@@ -58,7 +58,8 @@ section, header, .project-card { scroll-margin-top: var(--section-offset, 100px)
 
 /* The navigation is a quiet index rather than another headline. */
 .site-nav { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 30px; min-height: 72px; background: rgba(255,255,255,0.88); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom: 1px solid rgba(226,232,240,0.8); }
-.site-name { color: var(--ink); font-weight: 700; font-size: .9rem; white-space: nowrap; letter-spacing: -.01em; }
+.site-name { color: var(--ink); font-weight: 700; font-size: .9rem; white-space: nowrap; letter-spacing: -.01em; transition: color .15s; }
+.site-name:hover { color: var(--accent); text-decoration: none; }
 .section-nav { display: flex; align-items: center; gap: clamp(12px, 1.3vw, 22px); }
 .section-nav a { position: relative; display: inline-flex; align-items: center; min-height: 54px; font-size: .79rem; font-weight: 500; color: var(--muted); transition: color .15s; }
 .section-nav a:hover { color: var(--ink); text-decoration: none; }
@@ -2581,14 +2582,16 @@ html:has(.ri-card:focus) { overflow-anchor: none; }
 .project-soon { display: flex; align-items: center; justify-content: center; min-height: 140px; }
 .project-soon, .project-soon-note { font-size: .78rem; font-weight: 500; color: var(--muted); }
 
-/* Version 1 competencies: titles in the first column, every panel stacked in the second so the height never jumps. */
+/* Version 1 competencies: titles in the first column, the chosen panel beside them at the height of its own content. */
 .cs-split { display: grid; grid-template-columns: minmax(0, 270px) minmax(0, 1fr); grid-template-rows: repeat(6, auto) 1fr; column-gap: 28px; padding-top: 6px; }
 .cs-tab { grid-column: 1; margin: 0; }
 .cs-pick { display: flex; align-items: baseline; gap: 14px; width: 100%; padding: 15px 14px; border: 0; border-left: 2px solid var(--rule); background: none; color: var(--muted); font: inherit; font-size: .97rem; font-weight: 700; line-height: 1.45; text-align: left; cursor: pointer; transition: color .2s, background .2s, border-color .2s; }
 .cs-pick span { flex-shrink: 0; color: var(--accent); font-size: .76rem; font-variant-numeric: tabular-nums; }
 .cs-pick.is-active { border-left-color: var(--accent); background: rgba(37,99,235,.07); color: var(--ink); }
-.cs-panel { grid-column: 2; grid-row: 1 / -1; min-width: 0; padding: 22px 26px; border: 1px solid var(--rule); border-radius: 10px; visibility: hidden; opacity: 0; transform: translateX(6px); transition: opacity .25s ease, transform .25s ease, visibility .25s; }
+.cs-panel { grid-column: 2; grid-row: 1 / -1; align-self: start; min-width: 0; padding: 22px 26px; border: 1px solid var(--rule); border-radius: 10px; visibility: hidden; opacity: 0; transform: translateX(6px); transition: opacity .25s ease, transform .25s ease, visibility .25s; }
 .cs-panel.is-active { visibility: visible; opacity: 1; transform: none; }
+/* The hidden ones stay rendered, so their pictures are ready, but take no room. */
+.cs-panel:not(.is-active) { height: 0; padding-block: 0; border-width: 0; overflow: hidden; }
 .cs-panel-desc { margin: 0 0 18px; color: var(--ink); font-size: .95rem; line-height: 1.75; }
 .cs-panel .cs-methods { margin: 6px 0 18px; gap: 6px; }
 .cs-panel .cs-methods li { padding: 3px 10px; font-size: .8rem; }

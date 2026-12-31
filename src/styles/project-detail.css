@@ -3,12 +3,13 @@
 .project-page-nav { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; border-bottom: 1px solid #dce2ea; }
 .project-page-nav a { font-size: .9rem; }
 .project-page-nav-right { display: flex; align-items: center; gap: 20px; }
-.detail-site-name { color: var(--ink); font-weight: 700; }
+.detail-site-name { color: var(--ink); font-weight: 700; transition: color .15s; }
+.detail-site-name:hover { color: var(--accent); text-decoration: none; }
 .project-page-hero { padding: 46px 0 32px; }
 .project-page-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px 25px; font-size: .82rem; color: #647182; }
 .project-page-meta > span:first-child { font-weight: 700; color: var(--accent); }
 .project-page-hero h1 { font-size: clamp(2.5rem, 5vw, 3.6rem); letter-spacing: -.04em; line-height: 1.15; color: var(--ink); margin: 20px 0 10px; }
-.project-page-subtitle { font-size: clamp(1.15rem, 2.1vw, 1.5rem); line-height: 1.5; color: #35465c; font-weight: 600; margin: 0 0 20px; max-width: 50ch; }
+.project-page-subtitle { font-size: clamp(1.15rem, 2.1vw, 1.5rem); line-height: 1.5; color: #35465c; font-weight: 600; margin: 0 0 20px; max-width: 60ch; }
 .project-page-lead { max-width: 78ch; font-size: 1.03rem; color: #586576; line-height: 1.8; margin: 0; }
 .detail-resources { display: flex; flex-wrap: wrap; gap: 25px; margin-top: 22px; }
 .detail-resources:empty { display: none; }
