@@ -1062,7 +1062,12 @@ html:has(.abstract-dialog[open]) :is(.cursor-dot, .cursor-ring) { display: none;
 .timeline td { border-bottom: 1px solid var(--rule); padding: 24px 0; vertical-align: top; }
 .timeline h3 { font-size: 1.05rem; font-weight: 700; line-height: 1.6; }
 .timeline p { font-size: .93rem; color: var(--muted); margin-top: 5px; }
+/* Degrees and majors: darker and a little heavier rather than larger. */
+#education .timeline p { color: var(--ink); font-weight: 500; }
 .timeline td:last-child { width: 205px; padding-left: 26px; text-align: right; color: var(--muted); font-size: .8rem; }
+.timeline-logo { display: block; max-width: 100%; height: auto; margin-bottom: 9px; }
+/* Black and dark red lettering needs a light ground in dark mode. */
+[data-theme="dark"] .timeline-logo { background: #fff; border-radius: 4px; padding: 3px 6px; }
 .timeline-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
 .timeline-location { font-size: .74rem; color: var(--muted); opacity: .7; }
 .timeline-supervisor { font-size: .84rem; color: var(--muted); margin-top: 3px; }

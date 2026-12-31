@@ -1005,13 +1005,15 @@ export const portfolio: PortfolioData = {
       "title": "Graduate Researcher · Pattern Recognition and Machine Learning (PRML) Lab",
       "description": "Korea University · Prof. Seong-Whan Lee",
       "date": "Aug. 2025 – Present",
-      "url": "http://pr.korea.ac.kr/"
+      "url": "http://pr.korea.ac.kr/",
+      "logo": "/assets/images/logos/prml-lab.svg"
     },
     {
       "title": "Undergraduate Researcher · Brain-inspired eXpainable Artificial Intelligence (BXAI) Lab",
       "description": "Pukyong National University · Prof. Hoon-Hee Kim",
       "date": "Mar. 2023 – Feb. 2025",
-      "url": "https://sites.google.com/view/brainxai"
+      "url": "https://sites.google.com/view/brainxai",
+      "logo": "/assets/images/logos/brain-xai.svg"
     }
   ],
   "news": [

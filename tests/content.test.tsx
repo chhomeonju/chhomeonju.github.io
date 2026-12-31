@@ -109,6 +109,10 @@ test('every award carries its reason behind an accessible toggle', () => {
   });
 });
 
+test('every research experience shows a lab logo that exists', () => {
+  for (const entry of portfolio.experience) assert.ok(entry.logo && existsSync(`public${entry.logo}`));
+});
+
 test('university names link to their official sites', () => {
   const html = renderToStaticMarkup(<App />);
   for (const [name, url] of [['Korea University', 'https://www.korea.ac.kr/sites/ko/index.do'], ['Pukyong National University', 'https://www.pknu.ac.kr/main']])
