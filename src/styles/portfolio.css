@@ -1025,7 +1025,7 @@ html:has(.abstract-dialog[open]) :is(.cursor-dot, .cursor-ring) { display: none;
 .presentation-visual > span { display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center; height: 100%; color: var(--muted); font-size: .88rem; font-weight: 700; line-height: 1.55; text-align: center; padding: 0 18px; }
 .presentation-copy { display: flex; flex-direction: column; flex: 1; padding: clamp(14px, 1.6vw, 18px) clamp(14px, 1.7vw, 20px); }
 .presentation-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 6px; color: var(--muted); font-size: .72rem; margin-bottom: 8px; }
-.presentation-entry h4 { font-size: .92rem; font-weight: 700; line-height: 1.5; margin: 0 0 10px; }
+.presentation-entry h4 { font-size: .92rem; font-weight: 700; line-height: 1.5; margin: 0 0 10px; overflow-wrap: anywhere; }
 .presentation-kind { color: #2f8079; font-weight: 700; }
 .is-oral .presentation-kind { color: #b42318; }
 [data-theme="dark"] .presentation-kind { color: #7cc7bf; }
@@ -1045,7 +1045,7 @@ html:has(.abstract-dialog[open]) :is(.cursor-dot, .cursor-ring) { display: none;
 .presentation-more > span { display: inline-block; transition: transform .2s; }
 .presentation-entry:hover .presentation-more > span { transform: translateX(4px); }
 .presentation-resources { position: relative; z-index: 1; display: flex; gap: 14px; }
-@media (max-width: 960px) {
+@media (max-width: 1100px) {
   .presentation-group { grid-column: 1 / -1; }
   .presentation-list, .group-poster .presentation-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
