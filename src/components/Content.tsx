@@ -271,7 +271,7 @@ function PaperEntry({ paper: p, id, version }: { paper: Publication; id: string;
         width={p.image.includes('continuous-latent') ? 1482 : 945}
         height={p.image.includes('continuous-latent') ? 720 : 438}
       /></div></figure>}
-      <div className="mj-paper-copy"><h2>{p.title}</h2><p className="mj-authors"><Authors>{p.authors}</Authors></p><p className="mj-venue"><span className="venue-name">{p.venue.split(' · ')[0]}</span>{p.venue.includes(' · ') && <span className="venue-status">{` · ${p.venue.split(' · ').slice(1).join(' · ')}`}</span>}</p>
+      <div className="mj-paper-copy"><h2>{p.title}</h2><p className="mj-authors"><Authors>{p.authors}</Authors></p><p className="mj-venue"><span className="venue-name">{p.venue.split(' · ')[0]}</span>{p.venue.includes(' · ') && <span className="venue-status">{` · ${p.venue.split(' · ').slice(1).join(' · ')}`}</span>}{p.presentation && <span className="oral-badge">{p.presentation}</span>}</p>
         {(p.links.length > 0 || p.abstract) && <div className="mj-links">{p.links.map(link => <ExternalLink key={link.href} href={link.href}>{link.label}</ExternalLink>)}{p.abstract && (version === 2
           ? <button type="button" className="abstract-toggle" aria-expanded={open} aria-controls={id} onClick={() => setOpen(o => !o)}>Abstract<ChevronDown size={15} aria-hidden="true" /></button>
           : <button type="button" className="abstract-button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>Abstract</button>)}</div>}
@@ -303,15 +303,16 @@ export function posterHref(presentation: Presentation) {
 }
 
 export function Presentations() {
-  return <section id="presentations"><h2>Poster Presentations</h2>
-    <div className="presentation-list">{portfolio.presentations.map(p =>
-      <article className={`presentation-entry${p.poster ? ' has-poster' : ''}`} key={p.title + p.status}>
+  return <section id="presentations"><h2>Presentations</h2>
+    <div className="presentation-groups">{['Oral', 'Poster'].map(type => <div className={`presentation-group group-${type.toLowerCase()}`} key={type}><h3 className="presentation-type">{type} Presentation</h3>
+    <div className="presentation-list">{portfolio.presentations.filter(p => p.status.startsWith(`${type} · `)).map(p =>
+      <article className={`presentation-entry${p.poster ? ' has-poster' : ''}${p.status.startsWith('Oral') ? ' is-oral' : ''}`} key={p.title + p.status}>
         <div className="presentation-visual">{p.poster
           ? <img src={p.poster.thumbnail} alt={p.poster.alt} loading="lazy" />
-          : <span aria-hidden="true">{p.label}</span>}</div>
+          : <span aria-hidden="true">{p.label}{p.labelNote && <small>{p.labelNote}</small>}</span>}</div>
         <div className="presentation-copy">
-          <div className="presentation-meta"><span>{p.status}</span><span>{p.location}</span></div>
-          <h3>{p.poster ? <a className="presentation-link" href={posterHref(p)}>{p.title}</a> : p.title}</h3>
+          <div className="presentation-meta"><span><strong className="presentation-kind">{p.status.split(' · ')[0]}</strong>{` · ${p.status.split(' · ')[1]}`}</span><span>{p.location}</span></div>
+          <h4>{p.poster ? <a className="presentation-link" href={posterHref(p)}>{p.title}</a> : p.title}</h4>
           <p className="presentation-venue">{p.venue}</p>
           <p className="presentation-authors"><Authors>{p.authors}</Authors></p>
           {p.poster?.note && <p className="presentation-note">{p.poster.note}</p>}
@@ -319,6 +320,7 @@ export function Presentations() {
         </div>
       </article>
     )}</div>
+    </div>)}</div>
   </section>;
 }
 

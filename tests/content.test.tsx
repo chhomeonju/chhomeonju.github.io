@@ -12,7 +12,7 @@ test('all existing sections and project permalinks are present in initial HTML',
   for (const id of ['about', 'publications', 'patents', 'presentations', 'projects', 'activities', 'awards', 'education', 'experience']) assert.ok(html.includes(`id="${id}"`));
   for (const project of portfolio.projects.filter(p => p.type === 'Research')) assert.ok(html.includes(`id="${project.id}"`));
   assert.equal(portfolio.publications.length, 4);
-  assert.equal(portfolio.presentations.length, 3);
+  assert.equal(portfolio.presentations.length, 4);
   assert.equal(portfolio.projects.length, 16);
   for (const label of ['Research', 'Development']) assert.ok(html.includes(`>${label} <span class="projects-type-count">`));
   assert.ok(html.includes('Copyright ©Myeongju Cho'));
@@ -30,6 +30,7 @@ test('publication figures resolve locally and only the paper in preparation has 
   assert.ok(!html.includes('<dialog'));
   assert.equal((renderToStaticMarkup(<Publications version={1} />).match(/<dialog /g) ?? []).length, 3);
   assert.ok(html.includes('IEEE BCI 2027'));
+  assert.equal((html.match(/class="oral-badge">Oral Presentation</g) ?? []).length, 1);
   assert.ok(html.includes('IEEE CW 2024'));
 });
 
@@ -83,6 +84,7 @@ test('project figures are optional and all configured resources exist', () => {
 test('poster cards open a detail page that shows the poster itself', () => {
   const cards = renderToStaticMarkup(<Presentations />);
   const posters = portfolio.presentations.filter(p => p.poster);
+  assert.ok(cards.includes('15th International Winter Conference on Brain-Computer Interface<small>Coming soon</small>'));
   assert.equal(posters.length, 3);
   for (const p of posters) {
     const { slug, src, thumbnail, pdf } = p.poster!;
@@ -113,8 +115,8 @@ test('university names link to their official sites', () => {
     assert.ok(html.includes(`<h3><a href="${url}" class="university-link" target="_blank" rel="noopener noreferrer">${name}</a></h3>`));
 });
 
-test('all conference entries are posters and repository-specific stacks stay distinct', () => {
-  for (const p of portfolio.presentations) assert.match(p.status, /^Poster · /);
+test('conference entries are oral or poster and repository-specific stacks stay distinct', () => {
+  for (const p of portfolio.presentations) assert.match(p.status, /^(Oral|Poster) · /);
   assert.ok(portfolio.projects.find(p => p.id === 'project-tada')!.stack.includes('PyTorch'));
   assert.ok(!portfolio.projects.find(p => p.id === 'project-inner-speech')!.stack.includes('PyTorch'));
 });

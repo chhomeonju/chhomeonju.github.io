@@ -77,6 +77,7 @@ export const portfolio: PortfolioData = {
       "title": "Multi-Scale Temporal Fusion Network with Encoding-Guided Reciprocal Re-ranking for ECoG-to-Text Semantic Decoding",
       "authors": "M.-J. Cho, S.-H. Lee, and S.-W. Lee†",
       "venue": "IEEE BCI 2027 · Accepted",
+      "presentation": "Oral Presentation",
       "abstract": "Decoding linguistic representations from neural activity is an important step toward developing neural communication systems. Previous studies have shown that neural responses associated with different levels of linguistic processing exhibit distinct temporal characteristics during speech comprehension. However, existing electrocorticogram (ECoG)-based decoding approaches often rely on fixed temporal scales and unidirectional brain-to-text similarity, limiting their ability to capture temporally distributed neural dynamics and text-to-neural consistency. To address these limitations, we propose TADA, an encoding-guided multi-scale decoding framework for ECoG-to-text semantic retrieval. We conduct lag-resolved neural encoding analysis to characterize the temporal distribution of neural responses associated with contextual linguistic information. We then develop a multi-scale temporal decoder that independently encodes and adaptively fuses neural patterns across temporal scales in a shared representation space. Finally, we introduce Encoding-Guided Reciprocal Re-ranking (EGR), combining brain-to-text semantic similarity with text-to-neural consistency to refine candidate rankings. Experiments on the Podcast ECoG dataset demonstrate that TADA outperforms existing neural alignment baselines across all evaluation metrics in both source-participant and held-out cross-subject retrieval, improving held-out pairwise accuracy by 5.09%p over the strongest baseline. These findings suggest that leveraging temporally distributed neural representations and bidirectional neural–linguistic consistency is effective for ECoG-to-text semantic decoding.",
       "image": "/assets/images/tada-framework-final.webp",
       "imageAlt": "TADA framework: multi-scale temporal decoder and encoding-guided reciprocal re-ranking for ECoG-to-text decoding",
@@ -125,6 +126,16 @@ export const portfolio: PortfolioData = {
     }
   ],
   "presentations": [
+    {
+      "status": "Oral · Feb. 2027",
+      "title": "Multi-Scale Temporal Fusion Network with Encoding-Guided Reciprocal Re-ranking for ECoG-to-Text Semantic Decoding",
+      "authors": "M.-J. Cho, S.-H. Lee, and S.-W. Lee",
+      "venue": "15th International Winter Conference on Brain-Computer Interface (IEEE BCI 2027)",
+      "location": "Gangwon, South Korea",
+      "label": "15th International Winter Conference on Brain-Computer Interface",
+      "labelNote": "Coming soon",
+      "projectId": "project-tada"
+    },
     {
       "status": "Poster · Oct. 2024",
       "title": "Classification of Non-Invasive EEG Signals During Motor Imagery Tasks Using a Large Language Model",

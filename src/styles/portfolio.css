@@ -818,6 +818,8 @@ section, header, .project-card { scroll-margin-top: var(--section-offset, 100px)
 .mj-venue { font-size: .86rem; line-height: 1.8; color: var(--muted); }
 .venue-name { color: var(--accent); font-weight: 700; background: var(--accent-soft); padding: 1px 6px; border-radius: 3px; }
 .venue-status { font-size: .76rem; }
+.oral-badge { display: inline-block; margin-left: 8px; padding: 0 9px; border: 1px solid currentColor; border-radius: 999px; color: #b42318; font-size: .75rem; font-style: normal; font-weight: 700; }
+[data-theme="dark"] .oral-badge { color: #f87171; }
 .mj-links { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 10px; }
 .mj-links a { min-height: 30px; font-size: .8rem; text-decoration: underline; text-underline-offset: 4px; }
 /* The abstract opens on hover, or on click and tap for touch and keyboard, like the award reasons.
@@ -1002,17 +1004,32 @@ html:has(.abstract-dialog[open]) :is(.cursor-dot, .cursor-ring) { display: none;
 .act-alt-sub { font-size: .83rem; font-weight: 600; color: var(--ink); margin-top: 5px; }
 .act-alt-role { font-size: .75rem; color: var(--muted); margin-top: 3px; }
 .act-alt-desc { font-size: .73rem; color: var(--muted); line-height: 1.75; margin: 5px 0 0; }
-.presentation-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); }
+.presentation-groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px clamp(12px, 1.4vw, 18px); }
+.presentation-group { display: flex; flex-direction: column; min-width: 0; }
+.group-poster { grid-column: span 3; }
+.presentation-type { display: flex; align-items: center; gap: 9px; margin: 0 0 12px; color: var(--ink); font-size: .86rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+.presentation-type::before { content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%; background: #2f8079; }
+.presentation-type::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+.group-oral .presentation-type::before { background: #b42318; }
+[data-theme="dark"] .presentation-type::before { background: #7cc7bf; }
+[data-theme="dark"] .group-oral .presentation-type::before { background: #f87171; }
+.presentation-list { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(12px, 1.4vw, 18px); }
+.group-poster .presentation-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .presentation-entry { position: relative; display: flex; flex-direction: column; min-width: 0; background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; transition: border-color .2s, box-shadow .2s; }
 .presentation-entry.has-poster:hover { border-color: var(--accent-border); box-shadow: 0 8px 26px rgba(15,23,42,.1); }
 /* Thumbnails are 4:3 crops that start at each poster's introduction. */
 .presentation-visual { aspect-ratio: 4 / 3; overflow: hidden; background: var(--wash); border-bottom: 1px solid var(--rule); }
 .presentation-visual img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .35s ease; }
 .presentation-entry.has-poster:hover .presentation-visual img { transform: scale(1.025); }
-.presentation-visual > span { display: flex; align-items: center; justify-content: center; height: 100%; color: var(--muted); font-size: 1.15rem; font-weight: 700; }
+.presentation-visual > span > small { font-size: .82rem; font-weight: 500; }
+.presentation-visual > span { display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center; height: 100%; color: var(--muted); font-size: .88rem; font-weight: 700; line-height: 1.55; text-align: center; padding: 0 18px; }
 .presentation-copy { display: flex; flex-direction: column; flex: 1; padding: clamp(14px, 1.6vw, 18px) clamp(14px, 1.7vw, 20px); }
-.presentation-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 14px; color: var(--muted); font-size: .75rem; margin-bottom: 8px; }
-.presentation-entry h3 { font-size: 1rem; font-weight: 700; line-height: 1.5; margin-bottom: 10px; }
+.presentation-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 6px; color: var(--muted); font-size: .72rem; margin-bottom: 8px; }
+.presentation-entry h4 { font-size: .92rem; font-weight: 700; line-height: 1.5; margin: 0 0 10px; }
+.presentation-kind { color: #2f8079; font-weight: 700; }
+.is-oral .presentation-kind { color: #b42318; }
+[data-theme="dark"] .presentation-kind { color: #7cc7bf; }
+[data-theme="dark"] .is-oral .presentation-kind { color: #f87171; }
 .presentation-link { color: inherit; }
 /* The title link covers the card; the paper link sits above it. */
 .presentation-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
@@ -1028,7 +1045,11 @@ html:has(.abstract-dialog[open]) :is(.cursor-dot, .cursor-ring) { display: none;
 .presentation-more > span { display: inline-block; transition: transform .2s; }
 .presentation-entry:hover .presentation-more > span { transform: translateX(4px); }
 .presentation-resources { position: relative; z-index: 1; display: flex; gap: 14px; }
-@media (max-width: 640px) { .presentation-list { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 960px) {
+  .presentation-group { grid-column: 1 / -1; }
+  .presentation-list, .group-poster .presentation-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) { .presentation-list, .group-poster .presentation-list { grid-template-columns: minmax(0, 1fr); } }
 .patent-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
 .patent-entry { background: var(--wash); padding: 24px 28px; border-left: 3px solid var(--accent); }
 .patent-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); font-size: .78rem; margin-bottom: 10px; }

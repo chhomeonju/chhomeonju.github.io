@@ -1,11 +1,11 @@
 export interface ResourceLink { label: string; href: string }
 export interface Publication {
-  title: string; authors: string; venue: string; abstract?: string;
+  title: string; authors: string; venue: string; abstract?: string; presentation?: string;
   image: string | null; imageAlt: string | null; links: ResourceLink[];
 }
 export interface Presentation {
   status: string; title: string; authors: string; venue: string; location: string;
-  label: string; links?: ResourceLink[]; projectId?: string;
+  label: string; labelNote?: string; links?: ResourceLink[]; projectId?: string;
   poster?: { slug: string; src: string; thumbnail: string; pdf: string; width: number; height: number; alt: string; note?: string };
 }
 export interface Project {
