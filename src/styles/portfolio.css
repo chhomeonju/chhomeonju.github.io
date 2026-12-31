@@ -197,7 +197,7 @@ section, header, .project-card { scroll-margin-top: var(--section-offset, 100px)
 .hp-subjects { max-width: 46ch; margin: 0; font-size: .9rem; line-height: 1.8; color: var(--muted); }
 .hp-explore { display: inline-flex; align-items: center; gap: 12px; margin-top: clamp(14px, 2.8vh, 26px); padding: 8px 0; font-size: .88rem; font-weight: 500; color: var(--accent); }
 .hp-explore:hover { text-decoration: none; }
-.hp-explore svg { transition: transform .2s; }
+.hp-explore svg { transition: transform .2s; animation: hero-scroll-blink 2s ease-in-out infinite; }
 .hp-explore:hover svg { transform: translateY(4px); }
 .neural-scene { display: block; width: 100%; height: clamp(280px, min(40vw, 66vh), 600px); }
 @media (max-width: 760px) {
