@@ -303,7 +303,7 @@ export function posterHref(presentation: Presentation) {
 }
 
 export function Presentations() {
-  return <section id="presentations"><h2>Presentations</h2>
+  return <section id="presentations"><h2>Conference Presentations</h2>
     <div className="presentation-groups">{['Oral', 'Poster'].map(type => <div className={`presentation-group group-${type.toLowerCase()}`} key={type}><h3 className="presentation-type">{type} Presentation</h3>
     <div className="presentation-list">{portfolio.presentations.filter(p => p.status.startsWith(`${type} · `)).map(p =>
       <article className={`presentation-entry${p.poster ? ' has-poster' : ''}${p.status.startsWith('Oral') ? ' is-oral' : ''}`} key={p.title + p.status}>
