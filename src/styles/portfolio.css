@@ -1007,7 +1007,7 @@ html:has(.abstract-dialog[open]) :is(.cursor-dot, .cursor-ring) { display: none;
 .presentation-groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px clamp(12px, 1.4vw, 18px); }
 .presentation-group { display: flex; flex-direction: column; min-width: 0; }
 .group-poster { grid-column: span 3; }
-.presentation-type { display: flex; align-items: center; gap: 9px; margin: 0 0 12px; color: var(--ink); font-size: .86rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+.presentation-type { display: flex; align-items: center; gap: 9px; margin: 0 0 12px; color: var(--ink); font-size: 1rem; font-weight: 700; }
 .presentation-type::before { content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%; background: #2f8079; }
 .presentation-type::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
 .group-oral .presentation-type::before { background: #b42318; }
