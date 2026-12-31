@@ -249,6 +249,8 @@ section, header, .project-card { scroll-margin-top: var(--section-offset, 100px)
 /* Flash label for 5 s on section entry */
 .floating-toc--scrolled .ftoc-item--flash .ftoc-label { opacity: 1; color: var(--accent); font-weight: 500; }
 .floating-toc--scrolled .ftoc-item--flash .ftoc-dot { opacity: 1; }
+/* Below this width a section name would cover the page, so it shows only on hover or focus. */
+@media (max-width: 1459px) { .floating-toc:not(:hover) .ftoc-item:not(:focus-visible) .ftoc-label { opacity: 0; } }
 @media (max-width: 900px) { .floating-toc { display: none; } }
 
 /* A personal introduction, with contact information anchored to the portrait. */
@@ -1062,10 +1064,15 @@ html:has(.abstract-dialog[open]) :is(.cursor-dot, .cursor-ring) { display: none;
 .timeline td { border-bottom: 1px solid var(--rule); padding: 24px 0; vertical-align: top; }
 .timeline h3 { font-size: 1.05rem; font-weight: 700; line-height: 1.6; }
 .timeline p { font-size: .93rem; color: var(--muted); margin-top: 5px; }
-/* Degrees and majors: darker and a little heavier rather than larger. */
-#education .timeline p { color: var(--ink); font-weight: 500; }
-.timeline td:last-child { width: 205px; padding-left: 26px; text-align: right; color: var(--muted); font-size: .8rem; }
-.timeline-logo { display: block; max-width: 100%; height: auto; margin-bottom: 9px; }
+/* Roles and majors are picked out in a mid blue rather than made larger. */
+.timeline-role, .timeline-major { color: #1d4ed8; }
+.timeline-major { font-weight: 500; }
+[data-theme="dark"] .timeline-role, [data-theme="dark"] .timeline-major { color: var(--accent-border); }
+.timeline td:last-child { position: relative; width: 205px; padding-left: 26px; text-align: right; color: var(--muted); font-size: .8rem; }
+/* The logo is centred between the university and supervisor lines, whatever its own height. */
+.timeline-logo { display: block; position: absolute; right: 19px; bottom: 51px; transform: translateY(50%); max-width: 100%; height: auto; }
+/* A single line reads lower than two, so this one sits a little higher. */
+.timeline-logo[src$="brain-xai.svg"] { bottom: 60px; }
 /* Black and dark red lettering needs a light ground in dark mode. */
 [data-theme="dark"] .timeline-logo { background: #fff; border-radius: 4px; padding: 3px 6px; }
 .timeline-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
@@ -1262,6 +1269,7 @@ footer p { font-size: .76rem; color: var(--muted); letter-spacing: .01em; }
   .timeline, .timeline tbody, .timeline tr, .timeline td { display: block; width: auto; }
   .timeline td:first-child { padding: 21px 0 6px; border-bottom: 0; }
   .timeline td:last-child { width: auto; text-align: left; padding: 0 0 21px; border-top: 0; }
+  .timeline-logo { position: static; transform: none; margin: 10px 19px 0 0; }
   footer { margin-top: 48px; }
 }
 @media (prefers-reduced-motion: reduce) {
