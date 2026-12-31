@@ -6,8 +6,8 @@ import type { PageVersion, Project } from '../types';
 
 const tagOrder = [
   'EEG', 'fMRI', 'ECoG',
-  'Encoding', 'Decoding', 'Functional connectivity', 'BCI', 'Imagined Speech', 'Inner speech', 'Motor Imagery', 'Brain-to-Speech',
-  'Foundation Model', 'Cross-Modal Alignment', 'Multimodal', 'Generative AI', 'Representation learning', 'Self-supervised learning', 'LLM fine-tuning',
+  'Encoding', 'Decoding', 'Functional connectivity', 'BCI', 'Imagined Speech', 'Motor Imagery', 'Brain-to-Speech',
+  'Foundation Model', 'Cross-Modal Alignment', 'Multimodal', 'Generative AI', 'Representation learning', 'Self-supervised learning', 'Transformer', 'CNN', 'MoE', 'LLM', 'Fine-tuning',
   'Echo State Network', 'GAN', 'NLP', 'BERT', 'KoBART', 'Imitation learning', 'Robotics', 'Web', 'Mobile',
 ];
 

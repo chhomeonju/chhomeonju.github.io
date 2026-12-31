@@ -207,7 +207,7 @@ export const portfolio: PortfolioData = {
       "subtitle": "Individualized Neural Response Prediction",
       "date": "",
       "teaser": "Predicting how each individual's brain responds, using their resting-state brain networks to personalize a multimodal foundation model.",
-      "tags": ["fMRI", "Encoding", "Functional connectivity", "Foundation Model", "Multimodal"],
+      "tags": ["fMRI", "Encoding", "Functional connectivity", "Foundation Model", "Multimodal", "LLM", "Fine-tuning"],
       "goal": "",
       "steps": [],
       "code": null,
@@ -229,7 +229,9 @@ export const portfolio: PortfolioData = {
         "Decoding",
         "Cross-Modal Alignment",
         "Representation learning",
-        "LLM fine-tuning"
+        "Transformer",
+        "LLM",
+        "Fine-tuning"
       ],
       "goal": "BLPM formulates heterogeneous EEG decoding tasks as continuous semantic embedding prediction. Instead of generating answer tokens, one model predicts an answer embedding in a single forward pass and selects the closest candidate description.\n\nThe core contribution is Predictive Semantic Alignment (PSA): language-guided queries summarize complementary EEG characteristics, while projected EEG tokens preserve fine-grained information. Multi-task instruction tuning then reuses the same predictor and output head across seven tasks.",
       "contributionLabel": "Research contributions",
@@ -270,7 +272,8 @@ export const portfolio: PortfolioData = {
         "EEG",
         "Self-supervised learning",
         "Representation learning",
-        "Foundation Model"
+        "Foundation Model",
+        "Transformer"
       ],
       "goal": "Dominant EEG pretraining paradigms face two core limitations. Masked autoencoding reconstructs low-level signal details rather than learning task-relevant semantics, leaving representations sensitive to noise and subject-specific variability. Autoregressive prediction over discrete neural tokens creates a representational bottleneck — continuous neural dynamics are compressed into a finite codebook designed for text, discarding discriminative patterns critical for neural decoding.\n\nCELP (Continuous EEG Latent Predictive encoder) is the pretraining backbone of the BLPM framework. Instead of reconstructing input signals, CELP predicts the latent representations of masked EEG segments from visible context — a JEPA-inspired objective that encourages higher-level abstraction, reduces sensitivity to low-level waveform noise, and produces transferable representations that align naturally with language semantics.",
       "contributionLabel": "My Contribution",
@@ -309,7 +312,9 @@ export const portfolio: PortfolioData = {
         "ECoG",
         "Encoding",
         "Decoding",
-        "BCI"
+        "BCI",
+        "CNN",
+        "MoE"
       ],
       "goal": "Language-related neural responses unfold over different time scales. A single fixed window can miss useful context, while brain-to-text similarity alone does not check whether a candidate explains the observed neural activity.\n\nTADA combines short-, medium-, and long-window ECoG representations to predict contextual text embeddings. Encoding-Guided Reciprocal Re-ranking (EGR) then refines candidate rankings using both semantic similarity and text-to-neural consistency.",
       "contributionLabel": "Research contributions",
@@ -444,6 +449,7 @@ export const portfolio: PortfolioData = {
         "NLP",
         "BERT",
         "KoBART",
+        "Transformer",
         "Web"
       ],
       "goal": "Korean retail investors need fast, reliable access to financial sentiment — but no Korean-language tool systematically classified and summarised news in real time.\n\nWe built a web platform that crawls Korean financial news, classifies each article (Positive / Neutral / Negative) with a fine-tuned BERT model, and surfaces one-sentence summaries via KoBART, so investors can scan market mood at a glance.",
@@ -533,7 +539,8 @@ export const portfolio: PortfolioData = {
         "Decoding",
         "EEG",
         "Motor Imagery",
-        "LLM fine-tuning",
+        "LLM",
+        "Fine-tuning",
         "BCI"
       ],
       "goal": "Large language models have shown remarkable pattern recognition capabilities across diverse domains beyond natural language. This project investigates whether an LLM — originally trained on text — can be adapted to classify EEG signals recorded during motor imagery tasks, where participants imagine performing movements (e.g., left hand, right hand, feet, tongue) without physically moving.\n\nThe key challenge is the modality gap: EEG signals are continuous multichannel time series, not text. We addressed this by designing a structured conversion pipeline that serialises extracted EEG features into a JSON-formatted text representation that the LLM can process. An OpenAI language model was then fine-tuned on these structured representations to predict the intended motor imagery class.",
@@ -604,11 +611,11 @@ export const portfolio: PortfolioData = {
       "datasetExperience": [
         {
           "title": "External dataset",
-          "description": "Due to noise from electronic devices in the recording environment, the self-collected data showed limited quality. A public inner-speech EEG dataset was incorporated to validate the pipeline on cleaner, higher-density recordings.",
+          "description": "Due to noise from electronic devices in the recording environment, the self-collected data showed limited quality. A public imagined-speech EEG dataset was incorporated to validate the pipeline on cleaner, higher-density recordings.",
           "datasets": [
             {
               "name": "Nieto et al. (2022) — \"Thinking out loud\"",
-              "task": "Inner speech recognition · 136-ch EEG (128 EEG + 8 EXG), downsampled to 256 Hz, task vs. rest epochs (sub-01)"
+              "task": "Imagined speech recognition · 136-ch EEG (128 EEG + 8 EXG), downsampled to 256 Hz, task vs. rest epochs (sub-01)"
             }
           ],
           "source": {
@@ -643,30 +650,30 @@ export const portfolio: PortfolioData = {
     {
       "id": "project-inner-speech",
       "type": "Research",
-      "name": "Inner Speech EEG·fMRI",
-      "category": "Multimodal inner speech analysis",
-      "subtitle": "Decoding & Functional Connectivity with EEG and fMRI",
+      "name": "Imagined Speech EEG·fMRI Analysis",
+      "category": "Multimodal imagined speech analysis",
+      "subtitle": "Decoding & Functional Connectivity Analysis with Multimodal Neuroimaging",
       "date": "Apr. 2025 – Jul. 2025",
-      "teaser": "Inner-speech decoding and functional connectivity across two public datasets, with a separate BOLD connectivity workflow for simultaneous EEG–fMRI recordings.",
+      "teaser": "Imagined-speech decoding and functional connectivity across two public datasets, with a separate BOLD connectivity workflow for simultaneous EEG–fMRI recordings.",
       "tags": [
         "Decoding",
         "EEG",
         "fMRI",
-        "Inner speech",
+        "Imagined Speech",
         "Functional connectivity",
         "Multimodal"
       ],
       "goal": "Built separate analysis workflows for two public OpenNeuro datasets. The EEG-only dataset (ds003626) was used for run-held-out CSP–LDA/SVM decoding, exploratory task-versus-rest EEG connectivity (wPLI², coherence, and PLV), and multitaper time-frequency analysis. The simultaneous EEG–fMRI dataset (ds006033) was used for an eight-word EEG decoding workflow with session-held-out evaluation, paired alpha-band connectivity, and multitaper power. For fMRI, implemented a workflow that uses fMRIPrep derivatives and Nilearn to estimate task-regressed BOLD connectivity between regions.",
       "cardHighlights": [
-        "Implemented run-held-out CSP-LDA/SVM decoding and compared alpha-band EEG connectivity during inner speech and inter-trial rest.",
+        "Implemented run-held-out CSP-LDA/SVM decoding and compared alpha-band EEG connectivity during imagined speech and inter-trial rest.",
         "Developed an fMRI workflow using fMRIPrep outputs and Nilearn to estimate BOLD correlations between brain regions after regressing out task effects."
       ],
       "contributionLabel": "Implementation",
       "contributions": [
-        "Built a full EEG preprocessing pipeline: bandpass filtering, resampling, ICA-based artefact rejection, and paired epoch quality control on the public EEG-only inner-speech dataset (ds003626).",
-        "Implemented run-held-out CSP with LDA and SVM classifiers for inner-speech category decoding; evaluated with held-out-run cross-validation to avoid data leakage.",
+        "Built a full EEG preprocessing pipeline: bandpass filtering, resampling, ICA-based artefact rejection, and paired epoch quality control on the public EEG-only imagined-speech dataset (ds003626).",
+        "Implemented run-held-out CSP with LDA and SVM classifiers for imagined-speech category decoding; evaluated with held-out-run cross-validation to avoid data leakage.",
         "Computed task-vs-rest functional connectivity using wPLI², coherence, and PLV across canonical frequency bands (delta, theta, alpha, beta, gamma).",
-        "Generated multitaper time-frequency representations to characterise oscillatory dynamics time-locked to inner-speech onset."
+        "Generated multitaper time-frequency representations to characterise oscillatory dynamics time-locked to imagined-speech onset."
       ],
       "steps": [
         "EEG preprocessing — bandpass filtering, resampling, ICA, paired QC",
@@ -687,10 +694,10 @@ export const portfolio: PortfolioData = {
         "fMRIPrep",
         "Nilearn"
       ],
-      "image": { "src": "/assets/images/inner-speech-connectivity.png", "alt": "Exploratory alpha-band EEG connectivity matrices for one participant: task, inter-trial rest, and task minus rest for debiased wPLI squared, coherence, and PLV.", "caption": "Alpha-band (8–13 Hz) EEG functional connectivity during inner speech and inter-trial rest." },
+      "image": { "src": "/assets/images/inner-speech-connectivity.png", "alt": "Exploratory alpha-band EEG connectivity matrices for one participant: task, inter-trial rest, and task minus rest for debiased wPLI squared, coherence, and PLV.", "caption": "Alpha-band (8–13 Hz) EEG functional connectivity during imagined speech and inter-trial rest." },
       "datasetExperience": [
         {
-          "title": "EEG-only inner speech (ds003626)",
+          "title": "EEG-only imagined speech (ds003626)",
           "description": "Nieto et al. (2022), Thinking out loud. Used EEG from 10 participants for direction decoding and exploratory EEG connectivity.",
           "datasets": [{ "name": "Thinking out loud", "task": "Direction decoding and task-versus-rest EEG connectivity" }],
           "source": {
@@ -699,8 +706,8 @@ export const portfolio: PortfolioData = {
           }
         },
         {
-          "title": "Simultaneous EEG–fMRI inner speech (ds006033)",
-          "description": "Three participants performed an eight-word inner-speech task during simultaneous EEG and fMRI. Used the EEG for decoding and spectral connectivity and developed a separate workflow for BOLD ROI connectivity.",
+          "title": "Simultaneous EEG–fMRI imagined speech (ds006033)",
+          "description": "Three participants performed an eight-word imagined-speech task during simultaneous EEG and fMRI. Used the EEG for decoding and spectral connectivity and developed a separate workflow for BOLD ROI connectivity.",
           "datasets": [{ "name": "Synchronous EEG and fMRI dataset on inner speech", "task": "Eight-word EEG decoding, spectral connectivity, and a BOLD ROI connectivity workflow" }],
           "source": {
             "href": "https://openneuro.org/datasets/ds006033/versions/1.0.0",
@@ -1053,7 +1060,7 @@ export const portfolio: PortfolioData = {
     },
     {
       title: 'Multi-Paradigm Neural Decoding',
-      description: 'Developing and evaluating neural decoders across imagined speech, inner speech, motor imagery, and natural speech comprehension, with applications in speech reconstruction and brain-to-text retrieval.',
+      description: 'Developing and evaluating neural decoders across imagined speech, motor imagery, and natural speech comprehension, with applications in speech reconstruction and brain-to-text retrieval.',
       methods: ['Echo State Networks', 'LDA', 'SVM', 'Generative AI', 'GAN-based Speech Synthesis', 'Multi-scale Temporal Fusion', 'Domain Adaptation'],
       projects: ['project-neurodecoder', 'project-inner-speech', 'project-neuralspeech', 'project-eeg-llm', 'project-tada'],
     },
