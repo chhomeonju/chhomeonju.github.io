@@ -1017,6 +1017,9 @@ export const portfolio: PortfolioData = {
     }
   ],
   "news": [
+    { "date": "Dec. 2026", "category": "Paper", "title": "Accepted for Oral Presentation at IEEE BCI 2027", "detail": "Multi-Scale Temporal Fusion Network with Encoding-Guided Reciprocal Re-ranking for ECoG-to-Text Semantic Decoding." },
+    { "date": "Dec. 2026", "category": "Paper", "title": "Committed to NAACL 2027", "detail": "Continuous Latent Predictive Modeling with Predictive Semantic Alignment for EEG-Language Foundation Models." },
+    { "date": "Nov. 2026", "category": "Paper", "title": "Submitted to the Winter Conference on BCI (IEEE BCI 2027)", "detail": "Multi-Scale Temporal Fusion Network with Encoding-Guided Reciprocal Re-ranking for ECoG-to-Text Semantic Decoding." },
     { "date": "Oct. 2026", "category": "Paper", "title": "Submitted to ACL ARR October 2026", "detail": "Continuous Latent Predictive Modeling with Predictive Semantic Alignment for EEG-Language Foundation Models." },
     { "date": "Jan. 2026", "category": "Paper", "title": "Korean patent application filed", "detail": "Apparatus and Method for Learning Universal EEG Representations Based on Functional Connectivity Reconstruction." },
     { "date": "Sep. 2025", "category": "Education", "title": "Started M.S. at Korea University", "detail": "Brain and Cognitive Engineering · PRML Lab · Supervised by Prof. Seong-Whan Lee." },
