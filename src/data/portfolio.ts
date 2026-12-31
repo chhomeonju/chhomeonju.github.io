@@ -650,7 +650,7 @@ export const portfolio: PortfolioData = {
     {
       "id": "project-inner-speech",
       "type": "Research",
-      "name": "Imagined Speech EEG·fMRI Analysis",
+      "name": "NeuroConnect",
       "category": "Multimodal imagined speech analysis",
       "subtitle": "Decoding & Functional Connectivity Analysis with Multimodal Neuroimaging",
       "date": "Apr. 2025 – Jul. 2025",
@@ -1019,8 +1019,9 @@ export const portfolio: PortfolioData = {
       "title": "Undergraduate Researcher · Brain-inspired eXpainable Artificial Intelligence (BXAI) Lab",
       "description": "Pukyong National University · Prof. Hoon-Hee Kim",
       "date": "Mar. 2023 – Feb. 2025",
-      "url": "https://sites.google.com/view/brainxai",
-      "logo": "/assets/images/logos/brain-xai.svg"
+      "url": "https://sites.google.com/view/nextailab",
+      "logo": "/assets/images/logos/brain-xai.svg",
+      "renamedTo": "Next-Generation AI Lab"
     }
   ],
   "news": [

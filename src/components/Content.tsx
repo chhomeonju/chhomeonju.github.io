@@ -479,10 +479,10 @@ export function Awards() {
   );
 }
 
-/** "M.S. in X" keeps its plain lead-in; only the major is coloured. */
+/** "M.S. in X": the degree is bold in the text colour, the major is coloured, "in" stays plain. */
 function Degree({ children }: { children: string }) {
-  const [, lead, major] = children.match(/^([MB]\.[SE]\. in )(.+)$/) ?? [];
-  return major ? <>{lead}<span className="timeline-major">{major}</span></> : <>{children}</>;
+  const [, degree, major] = children.match(/^([MB]\.[SE]\.) in (.+)$/) ?? [];
+  return major ? <><span className="timeline-degree">{degree}</span> in <span className="timeline-major">{major}</span></> : <>{children}</>;
 }
 
 export function Timeline({ id, title, entries, supervisor }: { id: string; title: string; entries: TimelineEntry[]; supervisor?: boolean }) {
@@ -493,7 +493,7 @@ export function Timeline({ id, title, entries, supervisor }: { id: string; title
       {parts && parts.length > 1
         ? <><p><UniversityLinks>{parts[0]}</UniversityLinks></p><p className="timeline-supervisor"><span>Supervisor:</span> {parts.slice(1).join(' · ')}</p></>
         : <p><Degree>{entry.description}</Degree></p>}
-    </td><td><div className="timeline-meta">{entry.date}{entry.location && <span className="timeline-location">{entry.location}</span>}{entry.logo && <img className="timeline-logo" src={entry.logo} alt="" />}</div></td></tr>;
+    </td><td><div className="timeline-meta">{entry.date}{entry.location && <span className="timeline-location">{entry.location}</span>}{entry.logo && <img className="timeline-logo" src={entry.logo} alt="" />}{entry.renamedTo && <a className="university-link timeline-renamed" href={entry.url} target="_blank" rel="noopener noreferrer">Renamed to {entry.renamedTo}</a>}</div></td></tr>;
   })}</tbody></table></section>;
 }
 
