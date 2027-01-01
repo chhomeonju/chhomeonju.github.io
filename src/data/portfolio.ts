@@ -1066,10 +1066,16 @@ export const portfolio: PortfolioData = {
       projects: ['project-neurodecoder', 'project-inner-speech', 'project-neuralspeech', 'project-eeg-llm', 'project-tada'],
     },
     {
-      title: 'Foundation Modeling & Large Language Model',
+      title: 'Neural Encoding',
+      description: 'Modeling how the brain responds to stimuli, from lag-resolved encoding analysis of ECoG to predicting individual brain responses with multimodal encoders.',
+      methods: ['Neural Encoding Models', 'Lag-resolved Encoding Analysis', 'Encoding-Guided Re-ranking', 'Hierarchical Multimodal Encoder', 'Personalized Intrinsic Map', 'Resting-state fMRI'],
+      projects: ['project-himap', 'project-tada'],
+    },
+    {
+      title: 'Foundation Model & Large Language Model',
       description: 'Learning general representations from unlabeled EEG, instruction-tuning LLMs for multi-task neural decoding, and fine-tuning pretrained language models for text analysis.',
       methods: ['Large Language Models', 'Multimodal LLMs', 'Latent Predictive Modeling (JEPA)', 'Dual-branch Patch Embedding', 'Knowledge Distillation', 'Structured Multi-block Masking', 'LLM Adaptation', 'Pretrained Language Model Fine-tuning', 'Backbone Transfer'],
-      projects: ['project-celp', 'project-blpm', 'project-essenti'],
+      projects: ['project-himap', 'project-celp', 'project-blpm', 'project-essenti'],
     },
     {
       title: 'Multimodal Learning & Cross-modal Alignment',

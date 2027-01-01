@@ -126,7 +126,7 @@ function CompetencyPanel() {
   }, [active, seen, hovered, focused]);
 
   const projectMap = Object.fromEntries(portfolio.projects.map(p => [p.id, p]));
-  return <div className="cs-split" ref={split}
+  return <div className="cs-split" ref={split} style={{ gridTemplateRows: `repeat(${portfolio.competencies.length}, 1fr)` }}
     onPointerEnter={event => { if (event.pointerType === 'mouse') setHovered(true); }} onPointerLeave={() => setHovered(false)}
     onFocus={event => setFocused(event.target.matches(':focus-visible'))} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}>{portfolio.competencies.map((c, i) => {
     const number = String(i + 1).padStart(2, '0');
