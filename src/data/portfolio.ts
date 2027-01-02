@@ -53,15 +53,15 @@ export const portfolio: PortfolioData = {
   futureDirections: [
     {
       label: 'A',
-      title: 'Decoding Human Cognition',
-      description: 'Developing generalizable neural representation models that decode cognitive information across subjects, tasks, and recording modalities — integrating EEG, ECoG, and fMRI signals alongside brain network dynamics and functional connectivity patterns toward a unified framework for brain–language alignment.',
-      tags: ['Neural Decoding', 'Foundation Models', 'Cross-modal Alignment', 'Brain Network Dynamics'],
+      title: 'Brain Dynamics & Network Neuroscience',
+      description: 'Characterizing how functional connectivity and latent brain states reconfigure over time, and how these network dynamics relate to cognition and behavior across individuals.',
+      tags: ['Dynamic Functional Connectivity', 'Latent Brain States', 'Network Reconfiguration'],
     },
     {
       label: 'B',
-      title: 'Understanding & Modulating Neural Mechanisms',
-      description: 'Investigating how distributed neural dynamics, functional connectivity, and brain network interactions shape human cognition and behavior — and leveraging neuromodulation techniques such as TMS and tDCS to causally probe and modulate these mechanisms, moving from predictive models toward a mechanistic and causal understanding of how the brain computes.',
-      tags: ['Network Neuroscience', 'Brain Dynamics', 'Neuromodulation', 'Causal Neuroscience'],
+      title: 'Neural Mechanisms & Neuromodulation',
+      description: 'Investigating how neural activity and network interactions give rise to cognition, emotion, and behavior, and using neuromodulation such as TMS and tDCS to causally test these mechanisms and their effects on brain dynamics and mental health.',
+      tags: ['Neural Mechanisms', 'Neuromodulation', 'Causal Neuroscience', 'Mental Health'],
     },
   ],
   "publications": [
@@ -1042,13 +1042,13 @@ export const portfolio: PortfolioData = {
   ],
   competencies: [
     {
-      title: 'Experimental Design & Data Collection',
+      title: 'Experimental Design &\u00a0Data\u00a0Collection',
       description: 'Designing and running EEG studies, from defining task conditions and participant protocols to collecting recordings and assessing data quality.',
       methods: ['Study Protocol Design', 'Imagined & Spoken Speech Paradigms', '16 channels EEG (OpenBCI)', '130 channels EEG (BEL AMP)', 'ICLabel Artifact Rejection', 'DTW', 'Multi-condition Recording'],
       projects: ['project-neurodecoder', 'project-neuralspeech'],
     },
     {
-      title: 'Neural Signal Processing & Analysis',
+      title: 'Neural Signal Processing &\u00a0Analysis',
       description: 'Preparing EEG, ECoG, and fMRI data for analysis and extracting features to characterize neural activity and functional connectivity.',
       methods: ['CSP', 'ICA', 'Band-power', 'wPLI² (debiased)', 'PLV', 'Coherence', 'Shared Response Model', 'Cross-Subject Functional Alignment', 'fMRIPrep', 'SPM', 'MNE-Python', 'EEGLAB'],
       projects: ['project-inner-speech', 'project-neuralspeech', 'project-celp', 'project-blpm', 'project-tada'],
@@ -1066,22 +1066,28 @@ export const portfolio: PortfolioData = {
       projects: ['project-neurodecoder', 'project-inner-speech', 'project-neuralspeech', 'project-eeg-llm', 'project-tada'],
     },
     {
-      title: 'Neural Encoding',
+      title: 'Neural Encoding & Computational Modeling',
       description: 'Modeling how the brain responds to stimuli, from lag-resolved encoding analysis of ECoG to predicting individual brain responses with multimodal encoders.',
       methods: ['Neural Encoding Models', 'Lag-resolved Encoding Analysis', 'Encoding-Guided Re-ranking', 'Hierarchical Multimodal Encoder', 'Personalized Intrinsic Map', 'Resting-state fMRI'],
       projects: ['project-himap', 'project-tada'],
     },
     {
-      title: 'Foundation Model & Large Language Model',
-      description: 'Learning general representations from unlabeled EEG, instruction-tuning LLMs for multi-task neural decoding, and fine-tuning pretrained language models for text analysis.',
+      title: 'Foundation Model & Large\u00a0Language\u00a0Model',
+      description: 'Learning general representations from unlabeled neural signals, instruction-tuning LLMs for multi-task neural decoding, building on multimodal brain foundation models, and fine-tuning pretrained language models for text analysis.',
       methods: ['Large Language Models', 'Multimodal LLMs', 'Latent Predictive Modeling (JEPA)', 'Dual-branch Patch Embedding', 'Knowledge Distillation', 'Structured Multi-block Masking', 'LLM Adaptation', 'Pretrained Language Model Fine-tuning', 'Backbone Transfer'],
       projects: ['project-himap', 'project-celp', 'project-blpm', 'project-essenti'],
     },
     {
-      title: 'Multimodal Learning & Cross-modal Alignment',
-      description: 'Aligning EEG representations with language semantics so a shared model can use natural-language instructions across multiple neural decoding tasks, and bringing together complementary modalities such as EEG and fMRI.',
-      methods: ['EEG–Language Alignment', 'Multimodal EEG–fMRI Analysis', 'Multimodal Foundation Models', 'Representation Learning', 'Cross-Attention', 'Multi-Query Feature Extraction', 'Semantic Decomposition', 'Multi-task Instruction Tuning', 'Parameter-efficient Fine-tuning', 'Llama 3.2', 'Hugging Face'],
-      projects: ['project-himap', 'project-inner-speech', 'project-blpm'],
+      title: 'Multimodal Learning &\u00a0Alignment',
+      description: 'Aligning neural representations from EEG and ECoG with language semantics for decoding, and working across complementary modalities, from EEG–fMRI analysis to multimodal encoders that predict brain responses.',
+      methods: ['Neural–Language Alignment', 'Contextual Text Embedding Retrieval', 'Multimodal EEG–fMRI Analysis', 'Multimodal Foundation Models', 'Representation Learning', 'Cross-Attention', 'Multi-Query Feature Extraction', 'Semantic Decomposition', 'Multi-task Instruction Tuning', 'Parameter-efficient Fine-tuning', 'Llama 3.2', 'Hugging Face'],
+      projects: ['project-himap', 'project-inner-speech', 'project-blpm', 'project-tada'],
+    },
+    {
+      title: 'Applied AI & Software Development',
+      description: 'Connecting deep learning models and large language models to working services, and building web and mobile applications with automated data pipelines, from fine-tuning transformers to integrating LLM APIs with structured, checkable outputs.',
+      methods: ['LLM API Integration (OpenAI, Claude)', 'Structured Outputs', 'Source-quote Verification', 'Transformer Fine-tuning (BERT, KoBART)', 'Batch Inference to Database', 'Python Scrapers', 'GitHub Actions', 'Supabase Edge Functions', 'Node.js', 'React', 'React Native (Expo)', 'TypeScript'],
+      projects: ['project-essenti', 'project-research-project-page-kit', 'project-daylog', 'project-paperly', 'project-paperseason'],
     },
   ],
 };

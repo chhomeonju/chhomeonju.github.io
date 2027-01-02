@@ -2586,31 +2586,29 @@ html:has(.ri-card:focus) { overflow-anchor: none; }
 .project-soon { display: flex; align-items: center; justify-content: center; min-height: 140px; }
 .project-soon, .project-soon-note { font-size: .78rem; font-weight: 500; color: var(--muted); }
 
-/* Version 1 competencies: titles in the first column, the chosen panel beside them at the height of its own content. */
-.cs-split { display: grid; grid-template-columns: minmax(0, 270px) minmax(0, 1fr); column-gap: 28px; padding-top: 6px; }
-.cs-tab { grid-column: 1; display: grid; margin: 0; }
-.cs-pick { display: grid; grid-template-columns: auto 1fr; align-content: center; align-items: baseline; gap: 14px; width: 100%; padding: 8px 14px; border: 0; border-left: 2px solid var(--rule); background: none; color: var(--muted); font: inherit; font-size: .97rem; font-weight: 700; line-height: 1.45; text-align: left; cursor: pointer; transition: color .2s, background .2s, border-color .2s; }
-.cs-pick span { color: var(--accent); font-size: .76rem; font-variant-numeric: tabular-nums; }
-.cs-pick.is-active { border-left-color: var(--accent); background: rgba(37,99,235,.07); color: var(--ink); }
-.cs-panel { grid-column: 2; grid-row: 1 / -1; align-self: stretch; min-width: 0; padding: 22px 26px; border: 1px solid var(--rule); border-radius: 10px; visibility: hidden; opacity: 0; transform: translateX(6px); transition: opacity .25s ease, transform .25s ease, visibility .25s; }
+/* Version 1 competencies: titles as tiles, four to a row, and the chosen panel under them across the full width. */
+.cs-split { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 960px; margin-inline: auto; padding-top: 14px; }
+.cs-tab { display: grid; margin: 0; }
+.cs-pick { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 12px; border: 1px solid var(--rule); border-radius: 8px; background: none; color: var(--muted); font: inherit; font-size: .86rem; font-weight: 700; line-height: 1.35; text-align: left; cursor: pointer; transition: color .2s, background .2s, border-color .2s; }
+.cs-pick span[aria-hidden] { color: var(--accent); font-size: .72rem; font-variant-numeric: tabular-nums; }
+.cs-pick.is-active { border-color: var(--accent); background: rgba(37,99,235,.07); color: var(--ink); }
+.cs-panel { grid-column: 1 / -1; grid-row: 3; align-self: start; min-width: 0; padding: 22px 26px; border: 1px solid var(--rule); border-radius: 10px; visibility: hidden; opacity: 0; transform: translateY(6px); transition: opacity .25s ease, transform .25s ease, visibility .25s; }
 .cs-panel.is-active { visibility: visible; opacity: 1; transform: none; }
-/* All panels share one place, so the box and the list keep the height of the tallest whichever is open. */
+/* The hidden ones stay rendered, so their pictures are ready, but take no room: the box fits the open one. */
+.cs-panel:not(.is-active) { height: 0; padding-block: 0; border-width: 0; overflow: hidden; }
 .cs-panel-desc { margin: 0 0 18px; color: var(--ink); font-size: .95rem; line-height: 1.75; }
 .cs-panel .cs-methods { margin: 6px 0 18px; gap: 6px; }
 .cs-panel .cs-methods li { padding: 3px 10px; font-size: .8rem; }
-/* Wide enough for both columns: the list takes what its longest title needs, so none wraps. */
-@media (min-width: 900px) {
-  .cs-split { grid-template-columns: max-content minmax(0, 1fr); }
-  .cs-pick { white-space: nowrap; }
-}
 @media (max-width: 760px) {
   .cs-split { display: block; }
+  .cs-tab { margin-top: 6px; }
+  .cs-pick { gap: 12px; }
   .cs-panel { display: none; margin: 6px 0 10px; padding: 16px; }
   .cs-panel.is-active { display: block; }
 }
 @media (prefers-reduced-motion: reduce) { .cs-panel { transition: none; } }
 
-/* Related projects as pictures, all one size: a fifth of the row, which fits the longest list. */
+/* Related projects as pictures, all one size. */
 .cs-panel { display: flex; flex-direction: column; }
 .cs-panel .cs-label { margin-bottom: 0; }
 .cs-thumbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
@@ -2627,9 +2625,7 @@ html:has(.ri-card:focus) { overflow-anchor: none; }
   .cs-thumb-image { aspect-ratio: 16 / 10; }
 }
 @media (prefers-reduced-motion: reduce) { .cs-thumb { transition: none; } }
-/* Compact panel, so that seven competencies stay about one box tall. */
-.cs-split { column-gap: 22px; }
-.cs-pick { font-size: .92rem; }
+/* Compact panel, so that the tiles and the open one fit on a screen. */
 .cs-panel { padding: 18px 22px; transition: none; }
 /* Only the panel coming in fades: the one leaving shares its place and would show through. */
 .cs-panel.is-active { transition: opacity .25s ease, transform .25s ease; }
@@ -2639,3 +2635,18 @@ html:has(.ri-card:focus) { overflow-anchor: none; }
 .cs-panel .cs-thumbs { margin-top: 6px; }
 .cs-panel .cs-thumb-image { aspect-ratio: 16 / 9; }
 @media (prefers-reduced-motion: reduce) { .cs-panel.is-active { transition: none; } }
+/* Wide enough for two columns: the words on the left and the projects beside them, which keeps the panel short. */
+@media (min-width: 900px) {
+  .cs-panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; column-gap: 28px; }
+  .cs-panel .cs-methods { margin-bottom: 0; }
+  /* The projects take only the width they need, three to a row and four as two by two, all one width, and a short last row sits in the middle. */
+  .cs-panel .cs-thumbs { display: flex; flex-wrap: wrap; justify-content: center; max-width: 404px; }
+  .cs-panel .cs-thumbs:has(> :nth-child(4):last-child) { max-width: 266px; }
+  .cs-panel .cs-thumb { flex: 0 0 128px; }
+  .cs-panel .cs-thumb-image { aspect-ratio: auto; height: 60px; }
+}
+/* Four tiles to a row are too narrow for their titles here, so they go two to a row and the panel below all four rows. */
+@media (min-width: 761px) and (max-width: 899px) {
+  .cs-split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-panel { grid-row: 5; }
+}

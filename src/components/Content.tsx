@@ -92,6 +92,8 @@ function KeepWhole({ parts, separator = '' }: { parts: string[]; separator?: str
 }
 
 const COMPETENCY_SECONDS = 15;
+/** How long the mouse rests on a title before it opens, so passing over the second row to the panel changes nothing. */
+const HOVER_DELAY_MS = 180;
 
 /** A sortable number for the month a "Mon. YYYY – Mon. YYYY" range ends. */
 function endMonth(range: string) {
@@ -101,7 +103,7 @@ function endMonth(range: string) {
 }
 
 /**
- * Version 1 shows the competencies as a list on the left and the chosen one's details on the right.
+ * Version 1 shows the competencies as tiles, four to a row, and the chosen one's details under them.
  * Left alone on screen it moves on by itself; the mouse or keyboard focus holds it on one.
  */
 function CompetencyPanel() {
@@ -110,6 +112,9 @@ function CompetencyPanel() {
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const split = useRef<HTMLDivElement>(null);
+  const hoverTimer = useRef<number | undefined>(undefined);
+  const cancelHover = () => window.clearTimeout(hoverTimer.current);
+  useEffect(() => cancelHover, []);
 
   useEffect(() => {
     if (!split.current) return;
@@ -126,24 +131,26 @@ function CompetencyPanel() {
   }, [active, seen, hovered, focused]);
 
   const projectMap = Object.fromEntries(portfolio.projects.map(p => [p.id, p]));
-  return <div className="cs-split" ref={split} style={{ gridTemplateRows: `repeat(${portfolio.competencies.length}, 1fr)` }}
+  return <div className="cs-split" ref={split}
     onPointerEnter={event => { if (event.pointerType === 'mouse') setHovered(true); }} onPointerLeave={() => setHovered(false)}
     onFocus={event => setFocused(event.target.matches(':focus-visible'))} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}>{portfolio.competencies.map((c, i) => {
     const number = String(i + 1).padStart(2, '0');
     const projects = (c.projects ?? []).flatMap(id => projectMap[id] ?? []).sort((a, b) => endMonth(b.date) - endMonth(a.date));
     const on = i === active;
     return <Fragment key={c.title}>
-      <h3 className="cs-tab"><button type="button" className={`cs-pick${on ? ' is-active' : ''}`} aria-expanded={on} aria-controls={`competency-panel-${number}`} onClick={() => setActive(i)} onFocus={() => setActive(i)} onPointerEnter={event => { if (event.pointerType === 'mouse') setActive(i); }}><span aria-hidden="true">{number}</span>{c.title}</button></h3>
+      <h3 className="cs-tab"><button type="button" className={`cs-pick${on ? ' is-active' : ''}`} aria-expanded={on} aria-controls={`competency-panel-${number}`} onClick={() => { cancelHover(); setActive(i); }} onFocus={() => setActive(i)} onPointerEnter={event => { if (event.pointerType !== 'mouse') return; cancelHover(); hoverTimer.current = window.setTimeout(() => setActive(i), HOVER_DELAY_MS); }} onPointerLeave={cancelHover}><span aria-hidden="true">{number}</span><span><KeepWhole parts={c.title.split(' ').map(part => part.replaceAll('\u00a0', ' '))} /></span></button></h3>
       <div className={`cs-panel${on ? ' is-active' : ''}`} id={`competency-panel-${number}`}>
-        <p className="cs-panel-desc">{c.description}</p>
-        <p className="cs-label">Methods &amp; tools</p>
-        <ul className="cs-methods" aria-label="Methods">{c.methods.map(m => <li key={m}>{m}</li>)}</ul>
-        {projects.length > 0 && <><p className="cs-label">Related projects</p>
+        <div>
+          <p className="cs-panel-desc">{c.description}</p>
+          <p className="cs-label">Methods &amp; tools</p>
+          <ul className="cs-methods" aria-label="Methods">{c.methods.map(m => <li key={m}>{m}</li>)}</ul>
+        </div>
+        {projects.length > 0 && <div><p className="cs-label">Related projects</p>
           <div className="cs-thumbs">{projects.map(p => {
             const image = p.tileImage ?? p.cardImage ?? p.image;
             const body = <>{image ? <span className="cs-thumb-image"><img src={image.src} alt="" loading="lazy" /></span> : <span className="cs-thumb-image cs-thumb-soon">Coming soon</span>}<span className="cs-thumb-name">{p.name}</span></>;
             return p.comingSoon ? <span key={p.id} className="cs-thumb is-soon">{body}</span> : <a key={p.id} className="cs-thumb" href={projectHref(p)}>{body}</a>;
-          })}</div></>}
+          })}</div></div>}
       </div>
     </Fragment>;
   })}</div>;

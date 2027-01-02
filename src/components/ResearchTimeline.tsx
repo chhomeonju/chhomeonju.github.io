@@ -25,7 +25,7 @@ const phases = [
   {
     num: '02',
     label: 'REPRESENTATION',
-    sublabel: 'Neural Representation Learning',
+    sublabel: 'Neural Representation Learning & Foundation Models',
     period: '2026 – Present',
     question: 'Can we learn generalizable representations that bridge brain activity and language to enable unified decoding?',
     entries: [
@@ -43,6 +43,7 @@ const phases = [
     question: 'How does the brain encode cognitive information, and can encoding models improve decoding?',
     entries: [
       { year: '2026', projectId: 'project-tada', desc: 'Encoding-guided re-ranking via forward neural response models' },
+      { year: '2026', projectId: 'project-himap', desc: 'Predicting individual brain responses with personalized intrinsic maps' },
     ],
     keywords: ['Neural Encoding', 'Stimulus-Evoked Responses', 'fMRI', 'Individual Variability'],
     future: false,
@@ -50,7 +51,7 @@ const phases = [
 ];
 
 /* ── Original Feed layout (accordion + integrated future directions) ── */
-function FeedLayout({ projectMap }: { projectMap: Record<string, { name: string }> }) {
+function FeedLayout({ projectMap }: { projectMap: Record<string, { name: string; comingSoon?: boolean }> }) {
   const [open, setOpen] = useState<Record<string, boolean>>({ '01': true, '02': true, '03': true });
   const toggle = (num: string) => setOpen(prev => ({ ...prev, [num]: !prev[num] }));
 
@@ -85,10 +86,10 @@ function FeedLayout({ projectMap }: { projectMap: Record<string, { name: string 
                           <span className="rt-nf-year">{e.year}</span>
                           <span className="rt-nf-tick" aria-hidden="true" />
                           <div className="rt-nf-entry-content">
-                            {p ? (
+                            {p && !p.comingSoon ? (
                               <a href={projectHrefById(e.projectId)} className="rt-nf-proj-link">{p.name}</a>
                             ) : (
-                              <span className="rt-nf-proj-name">{e.projectId}</span>
+                              <span className="rt-nf-proj-name">{p?.name ?? e.projectId}</span>
                             )}
                             <span className="rt-nf-desc">{e.desc}</span>
                           </div>
@@ -146,7 +147,7 @@ const futureCard: FutureCard = {
 };
 
 /* ── Phases layout (interactive card + detail panel, future as single 04 card) ── */
-function PhasesLayout({ projectMap }: { projectMap: Record<string, { name: string }> }) {
+function PhasesLayout({ projectMap }: { projectMap: Record<string, { name: string; comingSoon?: boolean }> }) {
   const [selected, setSelected] = useState(0);
   const allItems: AnyItem[] = [...phases, futureCard];
   const item = allItems[selected];
@@ -207,10 +208,10 @@ function PhasesLayout({ projectMap }: { projectMap: Record<string, { name: strin
                       <span className="rt-nf-year">{e.year}</span>
                       <span className="rt-nf-tick" aria-hidden="true" />
                       <div className="rt-nf-entry-content">
-                        {p ? (
+                        {p && !p.comingSoon ? (
                           <a href={projectHrefById(e.projectId)} className="rt-nf-proj-link">{p.name}</a>
                         ) : (
-                          <span className="rt-nf-proj-name">{e.projectId}</span>
+                          <span className="rt-nf-proj-name">{p?.name ?? e.projectId}</span>
                         )}
                         <span className="rt-nf-desc">{e.desc}</span>
                       </div>
@@ -230,7 +231,7 @@ function PhasesLayout({ projectMap }: { projectMap: Record<string, { name: strin
 }
 
 /* ── Timeline layout (year-axis timeline) ── */
-function SpineLayout({ projectMap }: { projectMap: Record<string, { name: string }> }) {
+function SpineLayout({ projectMap }: { projectMap: Record<string, { name: string; comingSoon?: boolean }> }) {
   return (
     <div className="rt-tl-wrap">
       <div className="rt-tl-body">
@@ -254,9 +255,9 @@ function SpineLayout({ projectMap }: { projectMap: Record<string, { name: string
                     <span className="rt-tl-year">{e.year}</span>
                     <div className="rt-tl-dot" aria-hidden="true" />
                     <div className="rt-tl-entry-body">
-                      {p
+                      {p && !p.comingSoon
                         ? <a href={projectHrefById(e.projectId)} className="rt-tl-proj">{p.name}</a>
-                        : <span className="rt-tl-proj">{e.projectId}</span>}
+                        : <span className="rt-tl-proj">{p?.name ?? e.projectId}</span>}
                       <span className="rt-tl-desc">{e.desc}</span>
                     </div>
                   </div>
