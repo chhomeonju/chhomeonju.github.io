@@ -1048,7 +1048,7 @@ export const portfolio: PortfolioData = {
       projects: ['project-neurodecoder', 'project-neuralspeech'],
     },
     {
-      title: 'Neural Signal Processing &\u00a0Analysis',
+      title: 'Neural Signal Processing\u00a0&\u00a0Analysis',
       description: 'Preparing EEG, ECoG, and fMRI data for analysis and extracting features to characterize neural activity and functional connectivity.',
       methods: ['CSP', 'ICA', 'Band-power', 'wPLI² (debiased)', 'PLV', 'Coherence', 'Shared Response Model', 'Cross-Subject Functional Alignment', 'fMRIPrep', 'SPM', 'MNE-Python', 'EEGLAB'],
       projects: ['project-inner-speech', 'project-neuralspeech', 'project-celp', 'project-blpm', 'project-tada'],
@@ -1057,7 +1057,7 @@ export const portfolio: PortfolioData = {
       title: 'Large-scale Multi-modal Data Engineering',
       description: 'Building scalable data and training pipelines that bring together heterogeneous neural datasets for joint training across tasks and GPUs.',
       methods: ['Multi-modal Neuroimaging (EEG / ECoG / fMRI)', 'Multi-task Instruction Tuning', 'NeuralSet', 'NeuralBench', 'LMDB (Fast I/O)', 'Cross-dataset Generalization', 'Distributed Training (Multi-GPU)'],
-      projects: ['project-celp', 'project-blpm'],
+      projects: ['project-himap', 'project-celp', 'project-blpm'],
     },
     {
       title: 'Multi-Paradigm Neural Decoding',
@@ -1066,7 +1066,7 @@ export const portfolio: PortfolioData = {
       projects: ['project-neurodecoder', 'project-inner-speech', 'project-neuralspeech', 'project-eeg-llm', 'project-tada'],
     },
     {
-      title: 'Neural Encoding & Computational Modeling',
+      title: 'Neural Encoding & Computational\u00a0Modeling',
       description: 'Modeling how the brain responds to stimuli, from lag-resolved encoding analysis of ECoG to predicting individual brain responses with multimodal encoders.',
       methods: ['Neural Encoding Models', 'Lag-resolved Encoding Analysis', 'Encoding-Guided Re-ranking', 'Hierarchical Multimodal Encoder', 'Personalized Intrinsic Map', 'Resting-state fMRI'],
       projects: ['project-himap', 'project-tada'],
@@ -1078,13 +1078,13 @@ export const portfolio: PortfolioData = {
       projects: ['project-himap', 'project-celp', 'project-blpm', 'project-essenti'],
     },
     {
-      title: 'Multimodal Learning &\u00a0Alignment',
+      title: 'Multimodal Learning &\u00a0Modality\u00a0Alignment',
       description: 'Aligning neural representations from EEG and ECoG with language semantics for decoding, and working across complementary modalities, from EEG–fMRI analysis to multimodal encoders that predict brain responses.',
       methods: ['Neural–Language Alignment', 'Contextual Text Embedding Retrieval', 'Multimodal EEG–fMRI Analysis', 'Multimodal Foundation Models', 'Representation Learning', 'Cross-Attention', 'Multi-Query Feature Extraction', 'Semantic Decomposition', 'Multi-task Instruction Tuning', 'Parameter-efficient Fine-tuning', 'Llama 3.2', 'Hugging Face'],
       projects: ['project-himap', 'project-inner-speech', 'project-blpm', 'project-tada'],
     },
     {
-      title: 'Applied AI & Software Development',
+      title: 'Applied AI & Software\u00a0Development',
       description: 'Connecting deep learning models and large language models to working services, and building web and mobile applications with automated data pipelines, from fine-tuning transformers to integrating LLM APIs with structured, checkable outputs.',
       methods: ['LLM API Integration (OpenAI, Claude)', 'Structured Outputs', 'Source-quote Verification', 'Transformer Fine-tuning (BERT, KoBART)', 'Batch Inference to Database', 'Python Scrapers', 'GitHub Actions', 'Supabase Edge Functions', 'Node.js', 'React', 'React Native (Expo)', 'TypeScript'],
       projects: ['project-essenti', 'project-research-project-page-kit', 'project-daylog', 'project-paperly', 'project-paperseason'],

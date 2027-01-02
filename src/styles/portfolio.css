@@ -2587,7 +2587,7 @@ html:has(.ri-card:focus) { overflow-anchor: none; }
 .project-soon, .project-soon-note { font-size: .78rem; font-weight: 500; color: var(--muted); }
 
 /* Version 1 competencies: titles as tiles, four to a row, and the chosen panel under them across the full width. */
-.cs-split { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 960px; margin-inline: auto; padding-top: 14px; }
+.cs-split { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding-top: 14px; }
 .cs-tab { display: grid; margin: 0; }
 .cs-pick { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 12px; border: 1px solid var(--rule); border-radius: 8px; background: none; color: var(--muted); font: inherit; font-size: .86rem; font-weight: 700; line-height: 1.35; text-align: left; cursor: pointer; transition: color .2s, background .2s, border-color .2s; }
 .cs-pick span[aria-hidden] { color: var(--accent); font-size: .72rem; font-variant-numeric: tabular-nums; }
@@ -2649,4 +2649,10 @@ html:has(.ri-card:focus) { overflow-anchor: none; }
 @media (min-width: 761px) and (max-width: 899px) {
   .cs-split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cs-panel { grid-row: 5; }
+}
+/* Wherever the titles are tiles, each is centred under its number, and the numbers line up along the top. */
+@media (min-width: 761px) {
+  .cs-pick { flex-direction: column; justify-content: flex-start; gap: 3px; padding: 12px 10px; text-align: center; }
+  /* One measure for every title, so wide tiles break them at the same places as narrow ones. */
+  .cs-pick > span:last-child { max-width: 13.2em; }
 }
